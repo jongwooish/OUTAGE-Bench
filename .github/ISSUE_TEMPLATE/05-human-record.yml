@@ -1,0 +1,22 @@
+name: 🧑‍💻 Human record
+description: Submit your own record for the human league.
+labels: [human-record]
+body:
+  - type: textarea
+    id: file
+    attributes:
+      label: Record file
+      description: Drop the record file created by OUTAGE-Bench here.
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed (if you used a public seed)
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I solved it myself without looking at the scenario files or answers.
+          required: true
