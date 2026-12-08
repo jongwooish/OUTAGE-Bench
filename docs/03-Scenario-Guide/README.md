@@ -14,8 +14,8 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 | 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." |
 | 🟡 n1 | "Since this morning nobody in the office can open our website. The developers say they changed nothing and that it works fine from the server room." |
 | 🔴 h1 | "After last night's maintenance everything is weird. The photo gallery page starts loading and then never finishes …" |
-| 🟢 | *(coming in M2)* |
-| 🟡 | *(coming in M2)* |
+| 🟢 e2 | "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. …" |
+| 🟡 n2 | "Yesterday the network team swapped some hardware in the server room. Now the website doesn't work from the office PC. …" |
 
 ## 🏢 Nightshift Corp.
 | | Ticket |
