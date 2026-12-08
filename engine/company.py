@@ -76,9 +76,12 @@ class Company:
             text = (self.folder / "config" / src).read_text(encoding="utf-8")
             target = self.run_dir / fill(dst, values, strict=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(fill(text, values, strict=True), encoding="utf-8")
-            # A scenario may have changed permissions in the last game: always restore them.
+            # A scenario may have changed permissions in the last game: restore them
+            # before writing, or a non-root user could not overwrite the file.
             target.parent.chmod(0o755)
+            if target.exists():
+                target.chmod(0o644)
+            target.write_text(fill(text, values, strict=True), encoding="utf-8")
             target.chmod(0o644)
         return self.topo_file
 
