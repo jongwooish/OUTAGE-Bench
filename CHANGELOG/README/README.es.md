@@ -12,3 +12,8 @@ Aquí se registran los cambios importantes. Las versiones se publican como GitHu
 - `lab/02-smoke-test`: dos routers FRR conectados por OSPF y una comprobación automática (`verify.sh`).
 - `lab/03-first-outage`: la primera avería de práctica con ticket, pistas y respuesta.
 - CI: comprobación de privacidad (secretos, tokens, rutas propias de una máquina), shellcheck, YAML, reglas de documentación.
+- Comando `outage` y motor: construir una empresa virtual, inyectar una avería, comprobar, pistas, puntuación, postmortem.
+- Garage Labs (router, switch, web, DNS, base de datos, PC de oficina) con cinco escenarios difíciles (2 easy, 2 normal, 1 hard).
+- Planes de direcciones y dominios por semilla, tiempo libre por dificultad, comprobaciones ocultas de escenario.
+- Registro de comandos (`outage shell`, `outage run`) y −100 puntos por comando peligroso.
+- `tools/check_scenarios.py` y `examples/custom-scenario`.
