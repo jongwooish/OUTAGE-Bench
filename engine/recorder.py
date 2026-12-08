@@ -6,6 +6,7 @@ back when the shell closes) or `outage run`. Commands typed straight into
 """
 
 HISTFILE = "/tmp/.outage_history"
+IGNORE = {"exit", "logout"}   # leaving the shell is not an action
 
 
 def risky_match(cmd, risky):
@@ -18,7 +19,7 @@ def record(session, scenario, node, commands):
     n = 0
     for cmd in commands:
         cmd = cmd.strip()
-        if not cmd:
+        if not cmd or cmd in IGNORE:
             continue
         n += 1
         session.log("cmd", f"{node}$ {cmd}")
