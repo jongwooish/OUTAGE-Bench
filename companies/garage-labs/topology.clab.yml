@@ -38,9 +38,15 @@ topology:
       image: nicolaka/netshoot:latest
       cmd: sleep infinity
 
+  # containerlab defaults to MTU 9500 on links; a real office network uses 1500.
   links:
     - endpoints: ["gw:eth1", "sw:eth1"]
+      mtu: 1500
     - endpoints: ["web:eth1", "sw:eth2"]
+      mtu: 1500
     - endpoints: ["dns:eth1", "sw:eth3"]
+      mtu: 1500
     - endpoints: ["db:eth1", "sw:eth4"]
+      mtu: 1500
     - endpoints: ["gw:eth2", "pc1:eth1"]
+      mtu: 1500
