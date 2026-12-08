@@ -106,3 +106,42 @@ AI 참가자는 **격리된 가상 회사 안에서만** 명령을 실행해요.
 ## 📄 라이선스
 
 [MIT](../LICENSE)
+
+## 📝 이슈 작성법
+
+버그를 찾았거나, 시나리오 아이디어가 있거나, 테스트하고 싶은 모델이 있나요? 이슈를 남겨 주시면 큰 도움이 돼요.
+
+**1. 먼저 검색하기.** [기존 이슈](https://github.com/jongwooish/OUTAGE-Bench/issues)에 이미 같은 내용이 있는지 확인해 주세요.
+
+**2. 알맞은 양식 고르기.** **Issues → New issue**에서 하나를 골라요.
+
+| 양식 | 이럴 때 |
+|---|---|
+| 🐞 Bug report | 문서대로 했는데 동작하지 않을 때 |
+| 🧩 Scenario idea | 장애 시나리오를 제안하고 싶을 때 |
+| 🤖 Model test request | 테스트하고 싶은 모델이 있지만 직접 돌릴 수 없을 때 |
+| 📊 Result submission | 벤치마크 결과를 리더보드에 올리고 싶을 때 |
+| 🧑‍💻 Human record | 내 기록을 사람 리그에 올리고 싶을 때 |
+
+**3. 제목은 알아보기 쉽게.** `[영역] 무슨 일이 있었나` — 예: `[lab/02-smoke-test] verify.sh에서 OSPF가 Full이 안 됨`
+
+**4. 다시 재현할 수 있는 정보 적기** (버그일 때):
+- 실행한 명령과 에러 메시지 **전체** (스크린샷만 말고 텍스트도 복사해 주세요)
+- 원래 어떻게 될 거라고 예상했는지
+- 환경 정보:
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. 도움이 되면 스크린샷 첨부.** 개인 정보는 먼저 흐리게 가려 주세요.
+
+**6. 이슈 하나에 문제 하나.** 서로 다른 문제 두 개 → 이슈 두 개.
+
+> ⚠️ API 키, 비밀번호, 토큰, 내 네트워크의 실제 IP는 **절대 붙여 넣지 마세요.** 랩 주소(예: `10.0.12.1`)는 괜찮아요.
+> 보안 문제는 공개 이슈로 올리지 말고 [SECURITY.md](../.github/SECURITY.md)를 봐 주세요.
+
+자세한 내용: [이슈 가이드](../.github/issue-guide/README/README.ko.md)
