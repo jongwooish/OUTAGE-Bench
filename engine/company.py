@@ -77,6 +77,9 @@ class Company:
             target = self.run_dir / fill(dst, values, strict=True)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(fill(text, values, strict=True), encoding="utf-8")
+            # A scenario may have changed permissions in the last game: always restore them.
+            target.parent.chmod(0o755)
+            target.chmod(0o644)
         return self.topo_file
 
     def deploy(self, runner, extra=None):
