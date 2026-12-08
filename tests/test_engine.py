@@ -1,0 +1,187 @@
+"""Engine tests with a fake lab (no Docker needed). Run: python3 -m unittest -v"""
+import io
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+from engine import cli, company, paths, scenario, score, session
+from engine.runner import Result
+
+
+class FakeLab:
+    """Pretends to be a running Garage Labs. `nginx_up` flips when the scenario breaks it."""
+
+    def __init__(self):
+        self.nginx_up = True
+        self.calls = []
+
+    def host(self, argv, timeout=600, root=True, live=False):
+        self.calls.append(("host", argv))
+        return Result(0, "")
+
+    def require(self, *tools):
+        pass
+
+    def running(self, container):
+        return True
+
+    def ns(self, container, cmd, timeout=60):
+        self.calls.append(("ns", container, cmd))
+        return Result(0, "")
+
+    def exec(self, container, cmd, timeout=60):
+        self.calls.append(("exec", container, cmd))
+        if cmd == "nginx -s stop":
+            self.nginx_up = False
+            return Result(0, "")
+        if "dig +short" in cmd:
+            return Result(0, "10.0.2.10\n")
+        if "http_code" in cmd:
+            return Result(0, "200" if self.nginx_up else "000")
+        if "nc -z" in cmd:
+            return Result(0, "open\n")
+        return Result(0, "")
+
+    def interactive(self, container, shell="sh"):
+        self.calls.append(("interactive", container, shell))
+
+
+class StateDir(unittest.TestCase):
+    """Redirect .outage/ into a temp folder for every test."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.patches = [
+            mock.patch.object(paths, "STATE", root),
+            mock.patch.object(paths, "RUN", root / "run"),
+            mock.patch.object(paths, "REPORTS", root / "reports"),
+            mock.patch.object(paths, "SESSION", root / "session.json"),
+            mock.patch("time.sleep", lambda s: None),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_cli(self, *argv, lab=None):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli.main(list(argv), runner=lab)
+        return rc, buf.getvalue()
+
+
+class TestCompany(StateDir):
+    def test_load_and_render(self):
+        c = company.load("garage-labs")
+        topo = c.render()
+        text = topo.read_text()
+        self.assertIn("name: outage-garage-labs", text)
+        self.assertNotIn("$run", text)
+        zone = (c.run_dir / "dns" / "db.garage.lan").read_text()
+        self.assertIn("$TTL 300", zone)
+        self.assertIn("web     IN A    10.0.2.10", zone)
+        nginx = (c.run_dir / "web" / "default.conf").read_text()
+        self.assertIn("try_files $uri $uri/ =404;", nginx)
+
+    def test_render_never_touches_repository(self):
+        c = company.load("garage-labs")
+        c.render()
+        self.assertTrue(str(c.run_dir).startswith(self.tmp.name))
+
+    def test_checks_are_filled(self):
+        c = company.load("garage-labs")
+        names = [ch.name for ch in c.checks()]
+        self.assertIn("web.garage.lan resolves to 10.0.2.10", names)
+        self.assertTrue(all("$" not in ch.run.replace("'%{http_code}'", "") for ch in c.checks()))
+
+    def test_setup_keeps_shell_variables(self):
+        c = company.load("garage-labs")
+        lab = FakeLab()
+        c.configure(lab)
+        sw = [cmd for kind, cont, cmd in [x for x in lab.calls if x[0] == "ns"] if cont.endswith("-sw")][0]
+        self.assertIn("ip link set $i master br0", sw)
+
+    def test_check_expectations(self):
+        chk = company.Check(name="x", node="pc1", run="true", expect="200")
+        self.assertTrue(chk.passed(Result(0, "200\n")))
+        self.assertFalse(chk.passed(Result(0, "000")))
+        chk = company.Check(name="x", node="pc1", run="true")
+        self.assertTrue(chk.passed(Result(0, "")))
+        self.assertFalse(chk.passed(Result(1, "")))
+
+
+class TestScenario(StateDir):
+    def test_all_scenarios_load(self):
+        for name in company.available():
+            for sc in scenario.for_company(name):
+                self.assertTrue(sc.ticket and sc.hints and sc.rootcause, sc.key)
+
+    def test_pick_by_level_is_seeded(self):
+        a = scenario.pick("garage-labs", level="easy", seed=42)
+        b = scenario.pick("garage-labs", level="easy", seed=42)
+        self.assertEqual(a.id, b.id)
+
+
+class TestScore(unittest.TestCase):
+    def test_score(self):
+        self.assertEqual(score.score(30, 0), (1000, "S"))
+        self.assertEqual(score.score(60 + 200, 0)[0], 900)
+        self.assertEqual(score.score(30, 1), (850, "A"))
+        self.assertEqual(score.score(30, 0, recovered=False), (0, "F"))
+        self.assertEqual(score.fmt_time(151), "2m 31s")
+
+
+class TestGame(StateDir):
+    def test_full_game(self):
+        lab = FakeLab()
+        rc, out = self.run_cli("play", "garage-labs", "--scenario", "e1", "--seed", "7", lab=lab)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("The website won't open.", out)
+        self.assertFalse(lab.nginx_up)
+
+        rc, out = self.run_cli("check", lab=lab)
+        self.assertEqual(rc, 1)
+        self.assertIn("3/4 checks passing", out)
+
+        rc, out = self.run_cli("hint", lab=lab)
+        self.assertIn("Hint 1/3", out)
+
+        lab.nginx_up = True  # the player starts nginx
+        rc, out = self.run_cli("check", lab=lab)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RECOVERED!", out)
+
+        s = session.load()
+        self.assertEqual(s.status, "recovered")
+        self.assertEqual(s.hints_used, 1)
+        report_text = Path(s.report).read_text()
+        self.assertIn("## Root cause", report_text)
+        self.assertIn("nginx", report_text)
+
+    def test_giveup(self):
+        lab = FakeLab()
+        self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
+        rc, out = self.run_cli("giveup", lab=lab)
+        self.assertEqual(rc, 0)
+        self.assertIn("Root cause:", out)
+        self.assertEqual(session.load().rank, "F")
+
+    def test_answer_is_not_printed_when_playing(self):
+        lab = FakeLab()
+        _, out = self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
+        self.assertNotIn("nginx", out)
+
+    def test_unknown_company(self):
+        rc, out = self.run_cli("play", "nowhere", lab=FakeLab())
+        self.assertEqual(rc, 1)
+        self.assertIn("unknown company", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
