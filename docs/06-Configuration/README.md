@@ -1,0 +1,118 @@
+**English** | [한국어](README/README.ko.md) | [日本語](README/README.ja.md) | [简体中文](README/README.zh-CN.md) | [Français](README/README.fr.md) | [Español](README/README.es.md)
+
+# 06 · Configuration
+
+Step by step from an empty PC to your first practice outage.
+
+## Step 1 · Create the VM
+
+VMware Workstation → **Create a New Virtual Machine**
+
+| Item | Value |
+|---|---|
+| Installer | Debian 13 netinst ISO (amd64) |
+| CPU | 4 or more |
+| Memory | 8 GB or more (16 GB recommended) |
+| Disk | 60 GB or more |
+| Network | NAT |
+
+Then open **VM Settings → Processors** and enable **Virtualize Intel VT-x/EPT or AMD-V/RVI**. It is not needed yet, but later Windows Server nodes will use it.
+
+## Step 2 · Install Debian 13
+
+- **Leave the root password empty.** The first user then gets `sudo` automatically.
+  (If you set a root password, that's fine too: the lab scripts also run as `root`.)
+- The small **netinst** image is recommended. If you install from a DVD/BD image, a `cdrom:` package source is left behind; `setup-host.sh` disables it for you.
+- In *Software selection* choose **SSH server** and **standard system utilities**. A desktop is optional.
+
+After installation, log in and check:
+
+```bash
+grep -E 'PRETTY_NAME|VERSION_CODENAME' /etc/os-release   # Debian 13 / trixie
+sudo whoami                                             # root
+ip -br a                                                # the VM's IP address
+```
+
+## Step 3 · Get OUTAGE-Bench
+
+```bash
+sudo apt-get install -y git
+git clone https://github.com/jongwooish/OUTAGE-Bench.git
+cd OUTAGE-Bench
+```
+
+> Tip: you can work from your own PC over SSH: `ssh <user>@<VM-IP>`.
+
+## Step 4 · Install Docker and containerlab
+
+```bash
+bash lab/01-host-setup/setup-host.sh
+```
+
+| Order | What the script does |
+|---|---|
+| 1 | installs base tools (curl, jq, git, tcpdump, dig …) |
+| 2 | installs **Docker Engine** from the official Docker repository (signed) |
+| 3 | adds your user to the `docker` group |
+| 4 | installs **containerlab** from the official containerlab apt repository |
+| 5 | pulls the FRR router image |
+| 6 | prints a version summary |
+
+> The containerlab repository is added with `[trusted=yes]`, as the official containerlab install guide shows. It means the repository signature is not verified. The Docker repository is verified with its signing key.
+
+**Log out and log back in**, then check:
+
+```bash
+docker run --rm hello-world   # works without sudo
+containerlab version
+```
+
+## Step 5 · Smoke test (two routers, OSPF)
+
+```
+   [ r1 ]  lo 1.1.1.1                    [ r2 ]  lo 2.2.2.2
+      eth1 10.0.12.1/30 ─────────────── eth1 10.0.12.2/30
+                      OSPF area 0
+```
+
+```bash
+bash lab/02-smoke-test/deploy.sh
+bash lab/02-smoke-test/verify.sh
+```
+
+| # | Check |
+|---|---|
+| 1 | both containers are running |
+| 2 | OSPF neighbor state is **Full** |
+| 3 | each router learned the other's loopback via OSPF |
+| 4 | ping 1.1.1.1 → 2.2.2.2 works |
+
+Expected result: **PASS 6 / FAIL 0**. This check is a small version of the OUTAGE-Bench checker.
+
+Look inside a router:
+
+```bash
+sudo docker exec -it clab-outage-smoke-r1 vtysh
+show ip ospf neighbor
+show ip route
+```
+
+## Step 6 · Your first outage
+
+```bash
+bash lab/03-first-outage/break.sh   # a ticket arrives
+# find the cause and fix it
+bash lab/03-first-outage/check.sh   # recovered? how long did it take?
+```
+
+Hints: `lab/03-first-outage/hints.md` · Answer (after you recover): `lab/03-first-outage/answer.md`
+
+Start again from a clean state: `bash lab/02-smoke-test/deploy.sh` (it redeploys with `--reconfigure`).
+
+## Step 7 · Clean up
+
+```bash
+bash lab/02-smoke-test/destroy.sh
+```
+
+Something went wrong? → [08 Troubleshooting](../../docs/08-Troubleshooting/README.md)
