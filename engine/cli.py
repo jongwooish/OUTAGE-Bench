@@ -155,6 +155,9 @@ def cmd_check(args, runner):
     if not s or s.status != "running":
         c = current_company(args.company)
         c.use_seed(c.lab_seed())
+        if not c.is_up(runner):
+            say(f"No game in progress, and {c.title} is not running. Start it:  ./outage lab up {c.name}")
+            return 1
         say(f"No game in progress - checking {c.title} health:")
         print_health(c.run_checks(runner))
         return 0
