@@ -115,4 +115,30 @@ bash lab/03-first-outage/check.sh   # 恢复了吗？用了多久？
 bash lab/02-smoke-test/destroy.sh
 ```
 
+## Step 8 · 第一家公司：Garage Labs
+
+```
+[pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
+ 办公室 LAN        路由器  交换机 ├── [dns] 10.0.2.53  BIND9 (garage.lan)
+                                  └── [db]  10.0.2.20  PostgreSQL
+```
+
+```bash
+./outage lab up garage-labs           # 第一次需要拉取 4 个镜像，会花几分钟
+```
+
+预期结果：`Health: 4/4`
+
+玩一个场景。命令请 **逐行** 执行，等上一条结束后再执行下一条：
+
+```bash
+./outage play garage-labs --level easy
+./outage check                         # 显示哪些检查是红色
+./outage shell pc1                     # 调查并修复
+./outage hint                          # 卡住时才用 (−150 分)
+./outage check                         # RECOVERED! → 分数和等级
+./outage report                        # 事后复盘：原因、修复、预防
+./outage lab down
+```
+
 遇到问题？ → [08 故障排除](../../../docs/08-Troubleshooting/README/README.zh-CN.md)
