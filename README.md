@@ -63,15 +63,23 @@ bash lab/02-smoke-test/verify.sh        # expect: PASS 6 / FAIL 0
 bash lab/03-first-outage/break.sh       # your first outage
 ```
 
+Then build your first virtual company and play:
+
+```bash
+./outage lab up garage-labs            # expect: Health 4/4
+./outage play garage-labs --level easy # a ticket arrives
+./outage check                         # fixed yet?
+```
+
 Step-by-step guide: [Configuration](docs/06-Configuration/README.md)
 
 ## 🗺 Roadmap
 
 | Stage | Content | Status |
 |---|---|---|
-| M0 | Repository skeleton, lab foundation | 🟢 in progress |
-| M1 | Lab engine + Garage Labs + CLI for people | ⬜ |
-| M2 | Scenario format, seeds, scoring, postmortem + 5 scenarios | ⬜ |
+| M0 | Repository skeleton, lab foundation | ✅ done |
+| M1 | Lab engine + Garage Labs + CLI for people | ✅ done |
+| M2 | Scenario format, seeds, scoring, postmortem + 5 scenarios | 🟢 in progress |
 | M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | ⬜ |
 | M4 | Web screen, result submission, leaderboard, replay viewer | ⬜ |
 | M5 | Remaining 3 companies + 15 scenarios + real alerts | ⬜ |
