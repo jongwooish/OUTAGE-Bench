@@ -14,8 +14,8 @@
 | 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (サイトが落ちて、お客さんから電話が鳴りっぱなし。1時間前は動いていた。) |
 | 🟡 n1 | "Since this morning nobody in the office can open our website. …" (今朝からオフィスの誰もサイトを開けない。開発者は何も変えていないし、サーバールームからは問題ないと言う。) |
 | 🔴 h1 | "After last night's maintenance everything is weird. …" (昨夜のメンテナンス以降すべてがおかしい。写真ギャラリーのページが最後まで表示されない …) |
-| 🟢 | *(M2 で追加)* |
-| 🟡 | *(M2 で追加)* |
+| 🟢 e2 | "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. …" (今朝のデプロイ以降、すべての訪問者にサイトの代わりに 'Forbidden' ページが出る。開発者は新しいトップページを上げただけだと言う。) |
+| 🟡 n2 | "Yesterday the network team swapped some hardware in the server room. Now the website doesn't work from the office PC. …" (昨日ネットワークチームがサーバールームの機器を交換した。それ以降オフィスの PC からサイトが使えない。チームは DNS を2回確認したと言う。) |
 
 ## 🏢 Nightshift Corp.
 | | チケット |
