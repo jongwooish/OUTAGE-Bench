@@ -18,6 +18,7 @@
 | `./outage giveup` | termine la partie et affiche la cause |
 | `./outage report` | affiche le postmortem de la dernière partie terminée |
 | `./outage shell <node>` | ouvre un shell sur un nœud (pc1, gw, sw, web, dns, db) |
+| `./outage run <node> <commande>` | lance une commande sur un nœud (enregistrée) |
 | `./outage status` | affiche la partie en cours |
 
 ### Score
@@ -28,9 +29,12 @@
 | Temps gratuit | 🟢 easy 5 min · 🟡 normal 10 min · 🔴 hard 15 min |
 | Ensuite | −1 point toutes les 2 secondes |
 | Chaque indice | −150 points |
+| Chaque commande risquée | −100 points |
 | Rang | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D en dessous · F abandon |
 
 Si le laboratoire est reconstruit pendant une partie (`lab up` / `lab reset`), la partie ne compte pas.
+
+Les commandes lancées via `./outage shell` ou `./outage run` sont enregistrées dans la chronologie du postmortem. Chaque partie tire son plan d'adressage et son domaine de la graine ; utilisez `--seed` pour rejouer la même partie.
 
 ## Bases du laboratoire (v0.0)
 
