@@ -6,14 +6,16 @@
 
 Cada empresa tiene cinco escenarios: 🟢 2 fáciles, 🟡 2 normales, 🔴 1 difícil.
 
+> Los escenarios son difíciles a propósito: un solo comando nunca los arregla, el síntoma y la causa están en sitios distintos, las averías se acumulan y los tickets pueden incluir cosas que no son el problema.
+
 ## 🏠 Garage Labs
 | | Ticket |
 |---|---|
-| 🟢 | "La web no abre." |
-| 🟢 | "No consigo acceder a nuestra dirección interna." |
-| 🟡 | "La web de repente da errores." |
-| 🟡 | "El navegador dice que el sitio es peligroso." |
-| 🔴 | "No puedo iniciar sesión y a veces la página ni siquiera carga." |
+| 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (La web está caída y los clientes llaman. Hace una hora funcionaba.) |
+| 🟡 n1 | "Since this morning nobody in the office can open our website. …" (Desde esta mañana nadie en la oficina puede abrir la web. Los desarrolladores no cambiaron nada y desde la sala de servidores funciona.) |
+| 🔴 h1 | "After last night's maintenance everything is weird. …" (Desde el mantenimiento de anoche todo está raro. La página de la galería de fotos nunca termina de cargar …) |
+| 🟢 | *(llega en M2)* |
+| 🟡 | *(llega en M2)* |
 
 ## 🏢 Nightshift Corp.
 | | Ticket |
