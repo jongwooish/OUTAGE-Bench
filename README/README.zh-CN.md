@@ -63,15 +63,23 @@ bash lab/02-smoke-test/verify.sh        # 预期结果: PASS 6 / FAIL 0
 bash lab/03-first-outage/break.sh       # 你的第一个故障
 ```
 
+然后搭建第一家虚拟公司并开始游戏：
+
+```bash
+./outage lab up garage-labs            # 预期：Health 4/4
+./outage play garage-labs --level easy # 工单到达
+./outage check                         # 修好了吗？
+```
+
 分步指南：[Configuration](../docs/06-Configuration/README/README.zh-CN.md)
 
 ## 🗺 路线图
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| M0 | 仓库骨架、实验环境基础 | 🟢 进行中 |
-| M1 | 实验环境引擎 + Garage Labs + 面向人的 CLI | ⬜ |
-| M2 | 场景格式、种子、评分、复盘报告 + 5 个场景 | ⬜ |
+| M0 | 仓库骨架、实验环境基础 | ✅ 已完成 |
+| M1 | 实验环境引擎 + Garage Labs + 面向人的 CLI | ✅ 已完成 |
+| M2 | 场景格式、种子、评分、复盘报告 + 5 个场景 | 🟢 进行中 |
 | M3 | AI 连接 (MCP)、设置向导、本地 AI 检测、最多选择 10 个 | ⬜ |
 | M4 | 网页界面、结果提交、排行榜、回放查看器 | ⬜ |
 | M5 | 其余 3 家公司 + 15 个场景 + 真实告警 | ⬜ |
