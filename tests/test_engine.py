@@ -17,6 +17,7 @@ class FakeLab:
         self.nginx_up = True
         self.calls = []
         self.generation = 1          # bumps when the lab is rebuilt
+        self.history = []            # what the player "typed" in outage shell
 
     def host(self, argv, timeout=600, root=True, live=False):
         self.calls.append(("host", argv))
@@ -39,6 +40,10 @@ class FakeLab:
         if cmd == "nginx -s stop":
             self.nginx_up = False
             return Result(0, "")
+        if cmd.startswith("cat /tmp/.outage_history"):
+            return Result(0, "".join(line + "\n" for line in self.history))
+        if cmd.startswith("command -v bash"):
+            return Result(1, "")
         if "dig +short" in cmd:
             return Result(0, self.dns_answer(cmd.split()[-1]))
         if "http_code" in cmd:
@@ -63,8 +68,9 @@ class FakeLab:
                     return parts[3] + "\n"
         return ""
 
-    def interactive(self, container, shell="sh"):
-        self.calls.append(("interactive", container, shell))
+    def interactive(self, container, shell="sh", env=None):
+        self.calls.append(("interactive", container, shell, env))
+        return 0
 
 
 class StateDir(unittest.TestCase):
@@ -235,6 +241,9 @@ class TestScore(unittest.TestCase):
         self.assertEqual(score.score(30, 0, recovered=False), (0, "F"))
         self.assertEqual(score.fmt_time(151), "2m 31s")
 
+    def test_risky(self):
+        self.assertEqual(score.score(30, 0, risky=2)[0], 800)
+
     def test_grace(self):
         self.assertEqual(score.score(300, 0, grace=300)[0], 1000)
         self.assertEqual(score.score(400, 0, grace=300)[0], 950)
@@ -289,6 +298,31 @@ class TestGame(StateDir):
         self.assertEqual(rc, 1)
         self.assertIn("does not count", out)
         self.assertEqual(session.load().status, "void")
+
+    def test_shell_history_is_recorded_and_risky_costs_points(self):
+        lab = FakeLab()
+        self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
+        lab.history = ["ps", "rm -rf /tmp/cache"]
+        _, out = self.run_cli("shell", "web", lab=lab)
+        self.assertIn("2 commands recorded", out)
+        lab.history += ["nginx -t"]
+        self.run_cli("shell", "web", lab=lab)      # only the new line is added
+        s = session.load()
+        self.assertEqual([e["msg"] for e in s.events if e["type"] == "cmd"],
+                         ["web$ ps", "web$ rm -rf /tmp/cache", "web$ nginx -t"])
+        self.assertEqual(s.risky, ["web$ rm -rf /tmp/cache"])
+        lab.nginx_up = True
+        _, out = self.run_cli("check", lab=lab)
+        self.assertIn("Risky: 1", out)
+        self.assertEqual(session.load().points, 900)
+        self.assertIn("| Risky actions | 1 |", Path(session.load().report).read_text())
+
+    def test_run_command_is_recorded(self):
+        lab = FakeLab()
+        self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
+        self.run_cli("run", "web", "nginx", "-t", lab=lab)
+        self.assertIn(("exec", "clab-outage-garage-labs-web", "nginx -t"), lab.calls)
+        self.assertIn("web$ nginx -t", [e["msg"] for e in session.load().events])
 
     def test_unknown_company(self):
         rc, out = self.run_cli("play", "nowhere", lab=FakeLab())
