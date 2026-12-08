@@ -2,29 +2,52 @@
 
 # 02 · 使い方
 
-> 🚧 *予定* と書かれたコマンドは v0.1 の開発中に追加されます。
+> 🚧 *予定* と書かれたコマンドは v0.1 の開発中に追加されます。すべてのコマンドはリポジトリのフォルダ(`~/OUTAGE-Bench`)で **1行ずつ** 実行してください。
 
-## 今使えるもの
+## 今使えるもの — `outage` コマンド
+
+| コマンド | 内容 |
+|---|---|
+| `./outage list` | 会社とシナリオの一覧 (チケットだけ表示し、原因は隠す) |
+| `./outage lab up [company]` | 仮想の会社を作り、正常になるまで待つ |
+| `./outage lab down` · `lab reset` · `lab status` | 削除 · きれいに作り直す · 状態を見る |
+| `./outage play <company> --level easy\|normal\|hard` | 会社を初期化し、その難易度の障害を入れてチケットを表示 |
+| `./outage play <company> --scenario e1 --seed 42` | 決まったシナリオを1つプレイ。同じシードなら同じゲーム |
+| `./outage check` | 採点係に復旧したか確認 (まだ赤いチェック名を表示) |
+| `./outage hint` | 次のヒントを見る (1つ −150点) |
+| `./outage giveup` | ゲームを終えて原因を見る |
+| `./outage report` | 最後に終わったゲームのポストモーテムを見る |
+| `./outage shell <node>` | ノードでシェルを開く (pc1, gw, sw, web, dns, db) |
+| `./outage status` | 現在のゲームを見る |
+
+### 採点
+
+| ルール | 値 |
+|---|---|
+| 開始 | 1000点 |
+| 減点なしの時間 | 🟢 easy 5分 · 🟡 normal 10分 · 🔴 hard 15分 |
+| その後 | 2秒ごとに −1点 |
+| ヒント1つ | −150点 |
+| ランク | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D それ未満 · F ギブアップ |
+
+ゲーム中にラボを作り直すと(`lab up` / `lab reset`)、その回は無効です。
+
+## ラボの基本 (v0.0)
 
 | コマンド | 内容 |
 |---|---|
 | `bash lab/01-host-setup/setup-host.sh` | Docker と containerlab をインストール |
 | `bash lab/02-smoke-test/deploy.sh` | 仮想ルーター2台を起動 |
-| `bash lab/02-smoke-test/verify.sh` | ラボをチェック (期待値 PASS 6 / FAIL 0) |
+| `bash lab/02-smoke-test/verify.sh` | ラボを確認 (期待値 PASS 6 / FAIL 0) |
 | `bash lab/02-smoke-test/destroy.sh` | ラボを削除 |
-| `bash lab/03-first-outage/break.sh` | 練習障害を開始 |
+| `bash lab/03-first-outage/break.sh` | 練習用の障害を開始 |
 | `bash lab/03-first-outage/check.sh` | 復旧を確認し、かかった時間を表示 |
 
 ## 予定 (v0.1)
 
 | コマンド | 内容 |
 |---|---|
-| `outage lab up <会社>` | 仮想の会社を起動 |
-| `outage play <会社> --level easy` | シナリオをプレイ |
 | `outage play --random` | ランダム出動: どの会社のどの障害か分からないまま開始 |
-| `outage hint` | 次のヒントを表示 (減点) |
-| `outage check` | 採点者に復旧したか確認 |
-| `outage report` | ポストモーテムを表示 |
 | `outage model add` | ウィザードで AI モデルを追加 (コーディング不要) |
-| `outage bench --pick` | 最大10モデルを選んでベンチマークを実行 |
+| `outage bench --pick` | 最大10個のモデルを選んでベンチマークを実行 |
 | `outage web` | ブラウザで Web 画面を開く |
