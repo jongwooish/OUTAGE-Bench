@@ -115,4 +115,30 @@ bash lab/03-first-outage/check.sh   # 復旧した？ どれくらいかかっ�
 bash lab/02-smoke-test/destroy.sh
 ```
 
+## Step 8 · 最初の会社: Garage Labs
+
+```
+[pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
+ オフィス LAN      ルーター スイッチ ├── [dns] 10.0.2.53  BIND9 (garage.lan)
+                                  └── [db]  10.0.2.20  PostgreSQL
+```
+
+```bash
+./outage lab up garage-labs           # 初回はイメージ4つを取得するので数分かかります
+```
+
+期待値: `Health: 4/4`
+
+シナリオを1つプレイします。コマンドは **1行ずつ**、前のコマンドが終わってから実行してください。
+
+```bash
+./outage play garage-labs --level easy
+./outage check                         # どのチェックが赤いか表示
+./outage shell pc1                     # 調べて直す
+./outage hint                          # 詰まったときだけ (−150点)
+./outage check                         # RECOVERED! → スコアとランク
+./outage report                        # ポストモーテム: 原因、対処、再発防止
+./outage lab down
+```
+
 うまくいかない？ → [08 トラブルシューティング](../../../docs/08-Troubleshooting/README/README.ja.md)
