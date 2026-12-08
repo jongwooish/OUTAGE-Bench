@@ -63,15 +63,23 @@ bash lab/02-smoke-test/verify.sh        # esperado: PASS 6 / FAIL 0
 bash lab/03-first-outage/break.sh       # tu primera avería
 ```
 
+Después construye tu primera empresa virtual y juega:
+
+```bash
+./outage lab up garage-labs            # esperado: Health 4/4
+./outage play garage-labs --level easy # llega un ticket
+./outage check                         # ¿arreglado?
+```
+
 Guía paso a paso: [Configuration](../docs/06-Configuration/README/README.es.md)
 
 ## 🗺 Hoja de ruta
 
 | Etapa | Contenido | Estado |
 |---|---|---|
-| M0 | Esqueleto del repositorio, base del laboratorio | 🟢 en curso |
-| M1 | Motor del laboratorio + Garage Labs + CLI para personas | ⬜ |
-| M2 | Formato de escenarios, semillas, puntuación, post-mortem + 5 escenarios | ⬜ |
+| M0 | Esqueleto del repositorio, base del laboratorio | ✅ terminado |
+| M1 | Motor del laboratorio + Garage Labs + CLI para personas | ✅ terminado |
+| M2 | Formato de escenarios, semillas, puntuación, post-mortem + 5 escenarios | 🟢 en curso |
 | M3 | Conexión de IA (MCP), asistente de configuración, detección de IA local, hasta 10 modelos | ⬜ |
 | M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | ⬜ |
 | M5 | Las otras 3 empresas + 15 escenarios + alertas reales | ⬜ |
