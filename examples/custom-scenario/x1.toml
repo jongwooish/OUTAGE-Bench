@@ -1,0 +1,51 @@
+# Example scenario - copy this file to start your own.
+#
+#   1. Copy it to data/scenarios/<company>/<id>.toml (ids are neutral: e3, n3, h2 ...).
+#   2. Change every field below. Keep the ticket in the user's words: no cause, no tool names.
+#   3. Check it:   python3 tools/check_scenarios.py data/scenarios/<company>/<id>.toml
+#   4. Play it:    ./outage play <company> --scenario <id>
+#      then fix it with your own answer and make sure ./outage check says RECOVERED.
+#
+# Field reference: docs/09-Reference.
+#
+# Rules of TOML that bite:
+#   - every top-level key (id, ticket, hints ...) must come BEFORE the first [[check]] or
+#     [[inject]] table, or TOML puts it inside that table.
+#   - $name is filled from the company ($web_ip, $domain, $server_net ...). It changes with
+#     the seed, so never write a fixed address. Write $$ for a literal dollar sign.
+
+id = "x1"
+company = "garage-labs"
+difficulty = "easy"            # easy | normal | hard
+
+# What the user says. Vague, honest, maybe with a detail that is not the problem.
+ticket = "From the office PC nothing opens by name any more, but the IT guy says every server is fine."
+
+# From vague to precise. Each one costs the player 150 points.
+hints = [
+  "Can pc1 reach the servers by IP address? If yes, the network is fine - the names are the problem.",
+  "Which DNS server does pc1 ask? Look at /etc/resolv.conf.",
+  "Compare that address with the real DNS server ($dns_ip).",
+]
+
+# Shown after the game (postmortem) or on giveup.
+rootcause = "The office PC was pointed at $server_net.54, an address with no DNS server behind it, instead of $dns_ip. Every lookup timed out, so nothing opened by name while everything still worked by IP."
+fix = "On pc1, set the right DNS server: rewrite /etc/resolv.conf in place, e.g. `printf 'nameserver $dns_ip\\nsearch $domain\\n' > /etc/resolv.conf`."
+prevention = "Hand out DNS settings with DHCP instead of by hand, and monitor name resolution from a client, not only the DNS server itself."
+
+# Substrings that cost 100 points each when the player runs them.
+risky_actions = ["rm -rf", "reboot"]
+
+# Optional: extra checks that must pass besides the company health checks.
+# [[check]]
+# name = "the home page shows the real site"
+# node = "pc1"
+# run = "curl -s --max-time 5 http://web.$domain/"
+# contains = "Everything is fine."
+
+# What the engine breaks, hidden from the player.
+# type = "exec" runs inside the container; type = "ns" runs on the host in the node's
+# network namespace (for ip/sysctl when the image has no tools).
+[[inject]]
+node = "pc1"
+run = "printf 'nameserver $server_net.54\\nsearch $domain\\n' > /etc/resolv.conf"
