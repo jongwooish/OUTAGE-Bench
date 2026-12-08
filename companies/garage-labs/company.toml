@@ -70,6 +70,12 @@ node = "pc1"
 type = "ns"
 run = "ip addr replace $pc1_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $gw_office dev eth1"
 
+# A large page (about 250 KB): small pages can hide MTU problems, this one cannot.
+[[setup]]
+node = "web"
+type = "exec"
+run = "{ echo '<!doctype html><html><head><title>Gallery</title></head><body><h1>Gallery</h1>'; i=0; while [ $i -lt 4000 ]; do echo \"<p>photo-$i.jpg - a picture from the garage, uploaded by the team</p>\"; i=$((i+1)); done; echo '</body></html>'; } > /usr/share/nginx/html/gallery.html"
+
 [[setup]]
 node = "pc1"
 type = "exec"
