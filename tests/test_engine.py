@@ -83,10 +83,10 @@ class TestCompany(StateDir):
         text = topo.read_text()
         self.assertIn("name: outage-garage-labs", text)
         self.assertNotIn("$run", text)
-        zone = (c.run_dir / "dns" / "db.garage.lan").read_text()
+        zone = (c.run_dir / "dns" / "zones" / "db.garage.lan").read_text()
         self.assertIn("$TTL 300", zone)
         self.assertIn("web     IN A    10.0.2.10", zone)
-        nginx = (c.run_dir / "web" / "default.conf").read_text()
+        nginx = (c.run_dir / "web" / "conf.d" / "default.conf").read_text()
         self.assertIn("try_files $uri $uri/ =404;", nginx)
 
     def test_render_never_touches_repository(self):
