@@ -1,0 +1,31 @@
+name: 📊 Result submission
+description: Submit a benchmark result for the leaderboard.
+labels: [result]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Drag and drop the **submission file** created by OUTAGE-Bench below. A bot turns it into a pull request and runs the automatic checks.
+        Your GitHub user name will be shown on the leaderboard.
+  - type: textarea
+    id: file
+    attributes:
+      label: Submission file
+      description: Drop the .zip / .json file here.
+    validations:
+      required: true
+  - type: input
+    id: model_id
+    attributes:
+      label: Exact model ID
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The file contains no API keys, passwords or tokens.
+          required: true
+        - label: I did not change the scenario pack or the results by hand.
+          required: true
