@@ -10,6 +10,8 @@ from pathlib import Path
 from . import paths
 
 LEVELS = {"easy": "🟢", "normal": "🟡", "hard": "🔴"}
+# Free time before time penalties start, per difficulty (seconds).
+GRACE = {"easy": 300, "normal": 600, "hard": 900}
 
 
 @dataclass
@@ -25,6 +27,8 @@ class Scenario:
     prevention: str = ""
     risky: list = field(default_factory=list)
     break_wait: float = 2.0
+    grace: int = 0
+    checks: list = field(default_factory=list)
     file: Path | None = None
 
     @property
@@ -54,6 +58,8 @@ def load_file(path):
         prevention=d.get("prevention", ""),
         risky=d.get("risky_actions", []),
         break_wait=float(d.get("break_wait", 2.0)),
+        grace=int(d.get("grace", GRACE[d["difficulty"]])),
+        checks=d.get("check", []),
         file=Path(path),
     )
 
