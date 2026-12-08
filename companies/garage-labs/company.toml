@@ -1,0 +1,103 @@
+# Garage Labs - a small startup
+#
+#   [pc1] 10.0.1.10 --- eth2 [gw] eth1 --- [sw] --+-- [web] 10.0.2.10  (nginx)
+#          office LAN   10.0.1.1   10.0.2.1  bridge +-- [dns] 10.0.2.53  (BIND9, zone garage.lan)
+#                                                   +-- [db]  10.0.2.20  (PostgreSQL)
+#
+# Template variables ($name) are filled in from [vars] when the lab is built.
+# Rendered files go to .outage/run/garage-labs/ so the repository is never modified.
+
+name = "garage-labs"
+title = "Garage Labs"
+description = "A small startup: one router, a web server, DNS and a database."
+lab = "outage-garage-labs"          # containerlab lab name -> containers clab-<lab>-<node>
+topology = "topology.clab.yml"      # template inside this folder
+shell_nodes = ["pc1", "gw", "web", "dns", "db"]
+
+[vars]
+domain = "garage.lan"
+office_net = "10.0.1"
+server_net = "10.0.2"
+gw_office = "10.0.1.1"
+gw_server = "10.0.2.1"
+pc1_ip = "10.0.1.10"
+web_ip = "10.0.2.10"
+dns_ip = "10.0.2.53"
+db_ip = "10.0.2.20"
+
+# Files rendered from config/ into the run folder (source -> run-relative path).
+[files]
+"gw/daemons" = "gw/daemons"
+"gw/frr.conf" = "gw/frr.conf"
+"gw/vtysh.conf" = "gw/vtysh.conf"
+"web/default.conf" = "web/default.conf"
+"web/index.html" = "web/index.html"
+"dns/named.conf" = "dns/named.conf"
+"dns/db.zone" = "dns/db.$domain"
+
+# --- network setup after deploy ---------------------------------------------
+# type "ns":   runs on the host inside the node's network namespace (nsenter),
+#              so it works even when the image has no network tools.
+# type "exec": runs inside the container (docker exec).
+
+[[setup]]
+node = "sw"
+type = "ns"
+run = "ip link add br0 type bridge 2>/dev/null; ip link set br0 up; for i in eth1 eth2 eth3 eth4; do ip link set $i master br0; ip link set $i up; done"
+
+[[setup]]
+node = "gw"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1"
+
+[[setup]]
+node = "web"
+type = "ns"
+run = "ip addr replace $web_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $gw_server dev eth1"
+
+[[setup]]
+node = "dns"
+type = "ns"
+run = "ip addr replace $dns_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $gw_server dev eth1"
+
+[[setup]]
+node = "db"
+type = "ns"
+run = "ip addr replace $db_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $gw_server dev eth1"
+
+[[setup]]
+node = "pc1"
+type = "ns"
+run = "ip addr replace $pc1_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $gw_office dev eth1"
+
+[[setup]]
+node = "pc1"
+type = "exec"
+run = "printf 'nameserver $dns_ip\nsearch $domain\n' > /etc/resolv.conf"
+
+# --- healthy state ----------------------------------------------------------
+# The checker runs these. A scenario is recovered when all of them pass again.
+# expect = exact stdout (trimmed); contains = substring; neither = exit code 0.
+
+[[health]]
+name = "pc1 reaches the server network through the router"
+node = "pc1"
+run = "ping -c 1 -W 2 $web_ip"
+
+[[health]]
+name = "web.$domain resolves to $web_ip"
+node = "pc1"
+run = "dig +short +time=2 +tries=1 web.$domain"
+expect = "$web_ip"
+
+[[health]]
+name = "website answers with HTTP 200"
+node = "pc1"
+run = "curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://web.$domain/"
+expect = "200"
+
+[[health]]
+name = "database accepts connections"
+node = "pc1"
+run = "nc -z -w 3 db.$domain 5432 && echo open"
+expect = "open"
