@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Issue guide (6 languages)
+    url: https://github.com/jongwooish/OUTAGE-Bench/blob/main/.github/issue-guide/README.md
+    about: Which form to use, and what never to paste (keys, passwords, tokens).
+  - name: 🔒 Security issue
+    url: https://github.com/jongwooish/OUTAGE-Bench/blob/main/.github/SECURITY.md
+    about: Please report security problems privately, not as a public issue.
