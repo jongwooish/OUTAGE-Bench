@@ -30,10 +30,10 @@ db_ip = "10.0.2.20"
 "gw/daemons" = "gw/daemons"
 "gw/frr.conf" = "gw/frr.conf"
 "gw/vtysh.conf" = "gw/vtysh.conf"
-"web/default.conf" = "web/default.conf"
-"web/index.html" = "web/index.html"
+"web/default.conf" = "web/conf.d/default.conf"
+"web/index.html" = "web/html/index.html"
 "dns/named.conf" = "dns/named.conf"
-"dns/db.zone" = "dns/db.$domain"
+"dns/db.zone" = "dns/zones/db.$domain"
 
 # --- network setup after deploy ---------------------------------------------
 # type "ns":   runs on the host inside the node's network namespace (nsenter),
