@@ -4,7 +4,7 @@ import random
 import sys
 import time
 
-from . import __version__, company, paths, report, scenario, session
+from . import __version__, company, paths, recorder, report, scenario, session
 from .company import fill
 from .runner import CommandMissing, Runner
 from .score import fmt_time, score
@@ -134,9 +134,10 @@ def cmd_play(args, runner):
         + ticket_lines(sc.ticket)
         + ["", "Find the cause and fix it."])
     say()
-    say(f"  Nodes:    {', '.join(c.shell_nodes)}   ->  ./outage shell <node>")
+    say(f"  Nodes:    {', '.join(c.shell_nodes)}   ->  ./outage shell <node>  or  ./outage run <node> <cmd>")
     say("  Fixed?    ./outage check")
     say("  Stuck?    ./outage hint        (costs points)")
+    say("  Careful:  commands are recorded; risky ones (rm -rf, reboot ...) cost points")
     say("  Give up:  ./outage giveup")
     return 0
 
@@ -173,12 +174,12 @@ def cmd_check(args, runner):
     if passed == len(results):
         s.finished_at = time.time()
         s.status = "recovered"
-        s.points, s.rank = score(s.elapsed(), s.hints_used, grace=sc.grace)
+        s.points, s.rank = score(s.elapsed(), s.hints_used, grace=sc.grace, risky=len(s.risky))
         s.log("recovered", f"all {len(results)} checks passed")
         s.report = str(report.write(s, sc, c))
         s.save()
         say()
-        box([f"RECOVERED!   Time: {fmt_time(s.elapsed())}   Hints: {s.hints_used}",
+        box([f"RECOVERED!   Time: {fmt_time(s.elapsed())}   Hints: {s.hints_used}   Risky: {len(s.risky)}",
              f"Score: {s.points}   Rank: {s.rank}"])
         say(f"\n  Postmortem: ./outage report   ({s.report})")
         return 0
@@ -265,8 +266,44 @@ def cmd_shell(args, runner):
         return 2
     if args.node == "gw":
         say("tip: type 'vtysh' for the router CLI, 'exit' to leave")
-    runner.interactive(c.container(args.node), "sh")
+    container = c.container(args.node)
+    shell = "bash" if runner.exec(container, "command -v bash >/dev/null").ok else "sh"
+    env = {"HISTFILE": recorder.HISTFILE}
+    if shell == "bash":
+        env["PROMPT_COMMAND"] = "history -a"   # write each command as soon as it runs
+    runner.interactive(container, shell, env)
+    s = _game_on(c)
+    if s:
+        sc = scenario.pick(s.company, s.scenario)
+        n = recorder.record(s, sc, args.node, recorder.new_history(runner, container, s, args.node))
+        s.save()
+        if n:
+            say(f"  ({n} command{'s' if n != 1 else ''} recorded for the postmortem)")
     return 0
+
+
+def cmd_run(args, runner):
+    c = current_company(args.company)
+    if args.node not in c.shell_nodes:
+        say(f"unknown node '{args.node}'. Nodes: {', '.join(c.shell_nodes)}")
+        return 2
+    cmd = " ".join(args.command)
+    r = runner.exec(c.container(args.node), cmd, timeout=120)
+    if r.out:
+        print(r.out, end="" if r.out.endswith("\n") else "\n")
+    if r.err:
+        print(r.err, end="" if r.err.endswith("\n") else "\n", file=sys.stderr)
+    s = _game_on(c)
+    if s:
+        recorder.record(s, scenario.pick(s.company, s.scenario), args.node, [cmd])
+        s.save()
+    return r.rc
+
+
+def _game_on(c):
+    """The running game on this company, if any."""
+    s = session.load()
+    return s if s and s.status == "running" and s.company == c.name else None
 
 
 # --- parser ------------------------------------------------------------------
@@ -298,6 +335,12 @@ def build_parser():
         sp = sub.add_parser(name, help=help_)
         sp.add_argument("--company")
         sp.set_defaults(fn=fn)
+
+    run = sub.add_parser("run", help="run one command on a node (recorded)")
+    run.add_argument("node")
+    run.add_argument("command", nargs=argparse.REMAINDER)
+    run.add_argument("--company")
+    run.set_defaults(fn=cmd_run)
 
     sh = sub.add_parser("shell", help="open a shell on a node")
     sh.add_argument("node")
