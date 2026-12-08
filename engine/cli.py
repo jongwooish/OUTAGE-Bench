@@ -57,7 +57,7 @@ def cmd_lab(args, runner):
         say(f"==> Building {c.title} (this can take a minute the first time)")
         c.deploy(runner)
         say("==> Waiting for services")
-        ok, results = c.wait_healthy(runner, more=sc.checks)
+        ok, results = c.wait_healthy(runner)
         print_health(results)
         return 0 if ok else 1
     if args.action == "down":
