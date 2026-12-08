@@ -1,4 +1,6 @@
 """A virtual company: render its files, deploy it with containerlab, check its health."""
+import json
+import random
 import string
 import time
 import tomllib
@@ -45,6 +47,8 @@ class Company:
     setup: list
     health: list = field(default_factory=list)
     shell_nodes: list = field(default_factory=list)
+    random: dict = field(default_factory=dict)
+    seed: int | None = None
 
     # --- naming -------------------------------------------------------------
     def container(self, node):
@@ -58,12 +62,37 @@ class Company:
     def topo_file(self):
         return self.run_dir / "topology.clab.yml"
 
+    # --- seed -----------------------------------------------------------------
+    def use_seed(self, seed):
+        """Pick addresses and names for this seed. No seed = the first choice of each list."""
+        self.seed = seed
+        return self
+
+    def picks(self):
+        rng = random.Random(self.seed) if self.seed is not None else None
+        return {k: (rng.choice(c) if rng else c[0]) for k, c in sorted(self.random.items())}
+
     def values(self, extra=None):
-        v = dict(self.vars)
+        v = self.picks()
+        v.update(self.vars)
+        # vars may build on picks and on each other ("$net.2", "$server_net.1")
+        for _ in range(6):
+            v = {k: string.Template(str(x)).safe_substitute(v) for k, x in v.items()}
         v["run"] = str(self.run_dir)
         if extra:
             v.update(extra)
         return v
+
+    @property
+    def lab_file(self):
+        return self.run_dir / "lab.json"
+
+    def lab_seed(self):
+        """Seed the running lab was built with (None if unknown or built without one)."""
+        try:
+            return json.loads(self.lab_file.read_text())["seed"]
+        except (OSError, ValueError, KeyError):
+            return None
 
     # --- build --------------------------------------------------------------
     def render(self, extra=None):
@@ -92,6 +121,7 @@ class Company:
         if not r.ok:
             raise RuntimeError("containerlab deploy failed")
         self.configure(runner, extra)
+        self.lab_file.write_text(json.dumps({"seed": self.seed}))
 
     def destroy(self, runner):
         if not self.topo_file.exists():
@@ -172,6 +202,7 @@ def load(name):
         setup=d.get("setup", []),
         health=[Check(**h) for h in d.get("health", [])],
         shell_nodes=d.get("shell_nodes", []),
+        random=d.get("random", {}),
     )
 
 
