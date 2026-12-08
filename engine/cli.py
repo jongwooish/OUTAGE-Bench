@@ -57,7 +57,7 @@ def cmd_lab(args, runner):
         say(f"==> Building {c.title} (this can take a minute the first time)")
         c.deploy(runner)
         say("==> Waiting for services")
-        ok, results = c.wait_healthy(runner)
+        ok, results = c.wait_healthy(runner, more=sc.checks)
         print_health(results)
         return 0 if ok else 1
     if args.action == "down":
@@ -95,7 +95,7 @@ def cmd_play(args, runner):
     else:
         say(f"==> Resetting {c.title} to a clean state")
         c.deploy(runner)
-    ok, results = c.wait_healthy(runner)
+    ok, results = c.wait_healthy(runner, more=sc.checks)
     if not ok:
         say("The company is not healthy before the outage, so the game cannot start:")
         print_health(results)
@@ -110,7 +110,7 @@ def cmd_play(args, runner):
             say(f"inject failed on {step['node']}: {r.err.strip()}")
             return 1
     time.sleep(sc.break_wait)
-    if all(ok for _, ok in c.run_checks(runner)):
+    if all(ok for _, ok in c.run_checks(runner, more=sc.checks)):
         say("(note: the outage is not visible yet - it may take a little time)")
 
     s = session.Session(company=c.name, scenario=sc.id, seed=seed, started_at=time.time())
@@ -146,12 +146,12 @@ def cmd_check(args, runner):
         return 0
     c = company.load(s.company)
     sc = scenario.pick(s.company, s.scenario)
-    results = c.run_checks(runner)
+    results = c.run_checks(runner, more=sc.checks)
     passed = sum(ok for _, ok in results)
     if passed == len(results):
         s.finished_at = time.time()
         s.status = "recovered"
-        s.points, s.rank = score(s.elapsed(), s.hints_used)
+        s.points, s.rank = score(s.elapsed(), s.hints_used, grace=sc.grace)
         s.log("recovered", f"all {len(results)} checks passed")
         s.report = str(report.write(s, sc, c))
         s.save()
