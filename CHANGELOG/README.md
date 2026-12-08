@@ -12,3 +12,8 @@ All notable changes are recorded here. Versions are published as GitHub Releases
 - `lab/02-smoke-test`: two FRR routers with OSPF and an automatic checker (`verify.sh`).
 - `lab/03-first-outage`: the first practice outage with a ticket, hints and an answer.
 - CI: privacy check (secrets, tokens, machine-specific paths), shellcheck, YAML, docs rules.
+- `outage` command and engine: build a virtual company, inject an outage, check, hint, score, postmortem.
+- Garage Labs (router, switch, web, DNS, database, office PC) with five hard scenarios (2 easy, 2 normal, 1 hard).
+- Seeded address plans and domain names, per-difficulty free time, hidden scenario checks.
+- Command recorder (`outage shell`, `outage run`) and a −100 point penalty for risky commands.
+- `tools/check_scenarios.py` and `examples/custom-scenario`.
