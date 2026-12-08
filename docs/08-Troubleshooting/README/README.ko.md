@@ -11,6 +11,11 @@ OUTAGE-Bench를 만들면서 발견한 문제를 여기에 모아요. 프로젝�
 | `E: The repository 'cdrom://[Debian GNU/Linux ...]' does not have a Release file.` | Debian을 DVD/BD 이미지로 설치해서 `/etc/apt/sources.list`에 `cdrom:` 저장소가 남아 있어요. 현재 `setup-host.sh`는 이 줄을 자동으로 끄고 공식 미러를 추가해요. 직접 고치려면 `deb cdrom:` 줄 앞에 `#`을 붙이고, 인터넷 저장소가 없으면 `deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware` 같은 한 줄 형식으로 추가한 뒤 `apt-get update`를 실행하세요. |
 | `E: Malformed entry 1 in sources file /etc/apt/sources.list.d/debian.sources (URI)` | `.sources` 파일을 입력하거나 붙여 넣는 중에 오타나 줄 앞 공백이 들어갔어요. 파일을 지우고 `/etc/apt/sources.list`에 한 줄 형식(`deb http://...`)으로 넣으세요. 명령은 VMware 화면 대신 SSH로 붙여 넣는 게 좋아요. |
 | containerlab 설치 중 `usermod: user '' does not exist` (`root`로 실행 시) | 무시해도 돼요. containerlab 패키지가 실행한 사용자를 `clab_admins` 그룹에 넣으려다가, `root`라서 대상 사용자가 없을 뿐이에요. `root`는 그대로 containerlab을 쓸 수 있어요. |
+| `./outage: No such file or directory` | 저장소 폴더에서 실행하세요(`cd ~/OUTAGE-Bench`). `git pull`로 최신 버전을 받았는지도 확인하세요. |
+| 0초 만에 `RECOVERED`가 나오거나, 고치는 명령이 check보다 먼저 실행된 것 같음 | 여러 줄을 한꺼번에 붙여 넣었어요. 명령은 한 줄씩, 앞 명령이 끝난 뒤에 실행하세요. |
+| nginx를 켤 때 `bind() to 0.0.0.0:80 failed (98: Address in use)` | nginx가 이미 실행 중이에요. 다시 켜기 전에 `ps`로 확인하세요. |
+| `The lab was rebuilt during the game … does not count` | 게임 중에 `lab up`이나 `lab reset`을 실행해서 장애가 초기화됐어요. 시나리오를 다시 시작하세요. |
+| `./outage lab up`이 `Health: 3/4` 이하로 끝남 | 1분 기다린 뒤 `./outage check`를 실행하세요. 계속 빨간색이면 `./outage lab reset`. |
 | `permission denied ... docker.sock` | `setup-host.sh` 후 다시 로그인하지 않았어요. 로그아웃 후 재로그인하거나 재부팅하세요. |
 | FRR 이미지를 받지 못함 | VM에 인터넷(NAT)이 필요해요. `ping -c 3 1.1.1.1`을 해 보고, `docker pull quay.io/frrouting/frr:10.4.1`로 에러를 확인하세요. |
 | `containerlab: command not found` | `lab/01-host-setup/setup-host.sh`를 다시 실행하고 요약을 확인하세요. |
