@@ -47,7 +47,9 @@ def cmd_list(args, runner):
         c = company.load(name)
         say(f"{c.name}  —  {c.title}: {c.description}")
         for sc in scenario.for_company(name):
-            say(f"   {sc.icon} {sc.id:<4} \"{sc.ticket}\"")
+            first = wrap(sc.ticket, 60)[0]
+            more = "..." if len(sc.ticket) > len(first) else ""
+            say(f"   {sc.icon} {sc.id:<4} \"{first}{more}\"")
     return 0
 
 
