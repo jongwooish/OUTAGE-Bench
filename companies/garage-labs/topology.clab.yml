@@ -1,4 +1,5 @@
 # Garage Labs topology template. The run placeholder is replaced with the run folder path.
+# Folders (not single files) are mounted so files can be edited in place with any editor.
 name: outage-garage-labs
 
 topology:
@@ -19,14 +20,14 @@ topology:
       image: nginx:1.27-alpine
       cmd: sh -c "nginx && tail -f /dev/null"
       binds:
-        - $run/web/default.conf:/etc/nginx/conf.d/default.conf
-        - $run/web/index.html:/usr/share/nginx/html/index.html
+        - $run/web/conf.d:/etc/nginx/conf.d
+        - $run/web/html:/usr/share/nginx/html
     dns:
       kind: linux
       image: ubuntu/bind9:latest
       binds:
         - $run/dns/named.conf:/etc/bind/named.conf
-        - $run/dns/db.$domain:/etc/bind/db.$domain
+        - $run/dns/zones:/etc/bind/zones
     db:
       kind: linux
       image: postgres:16-alpine
