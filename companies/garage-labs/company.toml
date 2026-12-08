@@ -12,7 +12,7 @@ title = "Garage Labs"
 description = "A small startup: one router, a web server, DNS and a database."
 lab = "outage-garage-labs"          # containerlab lab name -> containers clab-<lab>-<node>
 topology = "topology.clab.yml"      # template inside this folder
-shell_nodes = ["pc1", "gw", "web", "dns", "db"]
+shell_nodes = ["pc1", "gw", "sw", "web", "dns", "db"]
 
 [vars]
 domain = "garage.lan"
