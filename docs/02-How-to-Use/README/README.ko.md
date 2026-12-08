@@ -2,9 +2,37 @@
 
 # 02 · 사용 방법
 
-> 🚧 *예정*으로 표시된 명령은 v0.1 개발 중에 추가돼요.
+> 🚧 *예정*으로 표시된 명령은 v0.1 개발 중에 추가돼요. 모든 명령은 저장소 폴더(`~/OUTAGE-Bench`)에서 **한 줄씩** 실행하세요.
 
-## 지금 사용 가능
+## 지금 사용 가능 — `outage` 명령
+
+| 명령 | 하는 일 |
+|---|---|
+| `./outage list` | 회사와 시나리오 목록 (티켓만 보여 주고 원인은 숨김) |
+| `./outage lab up [company]` | 가상 회사를 만들고 정상 상태가 될 때까지 대기 |
+| `./outage lab down` · `lab reset` · `lab status` | 삭제 · 깨끗하게 다시 만들기 · 상태 보기 |
+| `./outage play <company> --level easy\|normal\|hard` | 회사를 초기화하고 그 난이도의 장애를 넣은 뒤 티켓 표시 |
+| `./outage play <company> --scenario e1 --seed 42` | 정해진 시나리오 하나를 플레이. 같은 시드면 같은 게임 |
+| `./outage check` | 채점관에게 복구 여부 확인 (아직 빨간 체크 이름 표시) |
+| `./outage hint` | 다음 힌트 보기 (하나에 −150점) |
+| `./outage giveup` | 게임을 끝내고 원인 보기 |
+| `./outage report` | 마지막으로 끝난 게임의 포스트모템 보기 |
+| `./outage shell <node>` | 노드에 셸 열기 (pc1, gw, sw, web, dns, db) |
+| `./outage status` | 현재 게임 상태 보기 |
+
+### 점수
+
+| 규칙 | 값 |
+|---|---|
+| 시작 | 1000점 |
+| 감점 없는 시간 | 🟢 easy 5분 · 🟡 normal 10분 · 🔴 hard 15분 |
+| 그 이후 | 2초마다 −1점 |
+| 힌트 하나 | −150점 |
+| 등급 | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D 그 아래 · F 포기 |
+
+게임 중에 랩을 다시 만들면(`lab up` / `lab reset`) 그 판은 무효예요.
+
+## 랩 기초 (v0.0)
 
 | 명령 | 하는 일 |
 |---|---|
@@ -19,12 +47,7 @@
 
 | 명령 | 하는 일 |
 |---|---|
-| `outage lab up <회사>` | 가상 회사 시작 |
-| `outage play <회사> --level easy` | 시나리오 플레이 |
 | `outage play --random` | 랜덤 출동: 어떤 회사, 어떤 장애인지 모르고 시작 |
-| `outage hint` | 다음 힌트 보기 (감점) |
-| `outage check` | 채점관에게 복구 여부 확인 |
-| `outage report` | 포스트모템 보기 |
 | `outage model add` | 마법사로 AI 모델 추가 (코딩 없음) |
 | `outage bench --pick` | 최대 10개 모델을 골라 벤치마크 실행 |
 | `outage web` | 브라우저로 웹 화면 열기 |
