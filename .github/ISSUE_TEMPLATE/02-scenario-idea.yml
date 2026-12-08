@@ -1,0 +1,50 @@
+name: 🧩 Scenario idea
+description: Suggest a new outage scenario.
+labels: [scenario]
+body:
+  - type: dropdown
+    id: company
+    attributes:
+      label: Company
+      options:
+        - Garage Labs (startup)
+        - Nightshift Corp. (HQ + branch)
+        - Maple High (school)
+        - CloudNine Hosting (data center)
+        - new company
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options: [easy, normal, hard]
+    validations:
+      required: true
+  - type: input
+    id: ticket
+    attributes:
+      label: Ticket (what the user reports)
+      placeholder: '"The website won''t open."'
+    validations:
+      required: true
+  - type: textarea
+    id: fault
+    attributes:
+      label: The fault and how to inject it
+      description: This will be hidden from players. Describe what breaks and how.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How to check it is fixed
+    validations:
+      required: true
+  - type: checkboxes
+    id: original
+    attributes:
+      label: Originality
+      options:
+        - label: This scenario is my own work and is not copied from a competition task, exam or course material.
+          required: true
