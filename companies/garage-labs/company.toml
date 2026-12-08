@@ -4,7 +4,7 @@
 #          office LAN   10.0.1.1   10.0.2.1  bridge +-- [dns] 10.0.2.53  (BIND9, zone garage.lan)
 #                                                   +-- [db]  10.0.2.20  (PostgreSQL)
 #
-# Template variables ($name) are filled in from [vars] when the lab is built.
+# Template variables ($name) are filled in from [random] and [vars] when the lab is built.
 # Rendered files go to .outage/run/garage-labs/ so the repository is never modified.
 
 name = "garage-labs"
@@ -14,16 +14,24 @@ lab = "outage-garage-labs"          # containerlab lab name -> containers clab-<
 topology = "topology.clab.yml"      # template inside this folder
 shell_nodes = ["pc1", "gw", "sw", "web", "dns", "db"]
 
+# Picked by the game seed, so the same scenario never looks the same twice.
+# `lab up` without a seed uses the first value of each list (the addresses drawn above).
+[random]
+net = ["10.0", "10.10", "10.42", "172.16", "192.168"]
+web_host = ["10", "15", "80", "120"]
+db_host = ["20", "25", "60", "200"]
+domain = ["garage.lan", "garagelabs.internal", "garage.corp"]
+
+# Built from the picks above ($net, $web_host, ...) and from each other.
 [vars]
-domain = "garage.lan"
-office_net = "10.0.1"
-server_net = "10.0.2"
-gw_office = "10.0.1.1"
-gw_server = "10.0.2.1"
-pc1_ip = "10.0.1.10"
-web_ip = "10.0.2.10"
-dns_ip = "10.0.2.53"
-db_ip = "10.0.2.20"
+office_net = "$net.1"
+server_net = "$net.2"
+gw_office = "$office_net.1"
+gw_server = "$server_net.1"
+pc1_ip = "$office_net.10"
+web_ip = "$server_net.$web_host"
+dns_ip = "$server_net.53"
+db_ip = "$server_net.$db_host"
 
 # Files rendered from config/ into the run folder (source -> run-relative path).
 [files]
