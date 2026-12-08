@@ -1,0 +1,53 @@
+name: 🐞 Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste API keys, passwords, tokens or the real IP addresses of your own network.**
+        Lab addresses such as `10.0.12.1` are fine.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - lab/01-host-setup
+        - lab/02-smoke-test
+        - lab/03-first-outage
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and the full error message.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of the commands below.
+      value: |
+        grep PRETTY_NAME /etc/os-release
+        nproc; free -h | head -n2
+        docker --version
+        containerlab version | head -n 8
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Hide anything personal before uploading.
