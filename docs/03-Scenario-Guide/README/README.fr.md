@@ -14,8 +14,8 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 | 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (Le site est en panne et les clients appellent. Il marchait il y a une heure.) |
 | 🟡 n1 | "Since this morning nobody in the office can open our website. …" (Depuis ce matin, personne au bureau ne peut ouvrir le site. Les développeurs n'ont rien changé et tout marche depuis la salle serveurs.) |
 | 🔴 h1 | "After last night's maintenance everything is weird. …" (Depuis la maintenance d'hier soir, tout est bizarre. La page de la galerie photo ne finit jamais de charger …) |
-| 🟢 | *(prévu en M2)* |
-| 🟡 | *(prévu en M2)* |
+| 🟢 e2 | "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. …" (Depuis le déploiement de ce matin, chaque visiteur voit une page 'Forbidden' au lieu du site. Le développeur jure n'avoir envoyé que la nouvelle page d'accueil.) |
+| 🟡 n2 | "Yesterday the network team swapped some hardware in the server room. Now the website doesn't work from the office PC. …" (Hier, l'équipe réseau a remplacé du matériel en salle serveurs. Depuis, le site ne marche plus depuis le PC du bureau. L'équipe dit avoir vérifié le DNS deux fois.) |
 
 ## 🏢 Nightshift Corp.
 | | Ticket |
