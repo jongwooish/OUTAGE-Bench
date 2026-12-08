@@ -12,3 +12,8 @@
 - `lab/02-smoke-test`: OSPF로 연결된 FRR 라우터 2대와 자동 검사(`verify.sh`)
 - `lab/03-first-outage`: 민원, 힌트, 정답이 있는 첫 연습 장애
 - CI: 개인정보 검사(비밀 정보, 토큰, PC 고유 경로), shellcheck, YAML, 문서 규칙
+- `outage` 명령과 엔진: 가상 회사 구축, 장애 주입, 검사, 힌트, 점수, 포스트모템.
+- Garage Labs (라우터, 스위치, 웹, DNS, DB, 사무실 PC)와 어려운 시나리오 5개 (easy 2, normal 2, hard 1).
+- 시드로 바뀌는 IP 대역과 도메인, 난이도별 감점 없는 시간, 숨은 시나리오 체크.
+- 명령 기록기(`outage shell`, `outage run`)와 위험한 명령 −100점.
+- `tools/check_scenarios.py`와 `examples/custom-scenario`.
