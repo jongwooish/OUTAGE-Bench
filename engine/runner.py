@@ -32,10 +32,12 @@ class Runner:
     def host(self, argv, timeout=600, root=True, live=False):
         argv = (self.sudo if root else []) + list(argv)
         if live:  # stream output to the terminal (deploy logs etc.)
-            rc = subprocess.call(argv)
+            rc = subprocess.call(argv, stdin=subprocess.DEVNULL)
             return Result(rc, "")
         try:
-            p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+            # stdin is closed so a child never swallows commands the user pasted ahead.
+            p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout,
+                               stdin=subprocess.DEVNULL)
         except subprocess.TimeoutExpired:
             return Result(124, "", "timeout")
         return Result(p.returncode, p.stdout, p.stderr)
