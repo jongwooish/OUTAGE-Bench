@@ -11,6 +11,11 @@ OUTAGE-Bench を作る中で見つかった問題をここにまとめます。�
 | `E: The repository 'cdrom://[Debian GNU/Linux ...]' does not have a Release file.` | Debian を DVD/BD イメージからインストールしたため、`/etc/apt/sources.list` に `cdrom:` のソースが残っています。現在の `setup-host.sh` はこれを自動で無効にし、公式ミラーを追加します。手動で直す場合は `deb cdrom:` の行を `#` でコメントアウトし、オンラインのソースがなければ `deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware` のような1行形式で追加してから `apt-get update` を実行してください。 |
 | `E: Malformed entry 1 in sources file /etc/apt/sources.list.d/debian.sources (URI)` | `.sources` ファイルの入力や貼り付けで誤字や行頭の空白が入りました。ファイルを削除し、`/etc/apt/sources.list` に1行形式 (`deb http://...`) で追加してください。コマンドは VMware のコンソールではなく SSH で貼り付けるのがおすすめです。 |
 | containerlab のインストール中に `usermod: user '' does not exist` (`root` で実行時) | 無視して問題ありません。containerlab のパッケージが実行ユーザーを `clab_admins` グループに追加しようとしますが、`root` なので対象のユーザーがいないだけです。`root` はそのまま containerlab を使えます。 |
+| `./outage: No such file or directory` | リポジトリのフォルダで実行してください(`cd ~/OUTAGE-Bench`)。`git pull` で最新版を取得したかも確認してください。 |
+| 0秒で `RECOVERED` になる、または直すコマンドが check より先に動いたように見える | 複数行をまとめて貼り付けています。コマンドは1行ずつ、前のコマンドが終わってから実行してください。 |
+| nginx の起動時に `bind() to 0.0.0.0:80 failed (98: Address in use)` | nginx はすでに動いています。もう一度起動する前に `ps` で確認してください。 |
+| `The lab was rebuilt during the game … does not count` | ゲーム中に `lab up` か `lab reset` を実行したため、障害がリセットされました。シナリオをやり直してください。 |
+| `./outage lab up` が `Health: 3/4` 以下で終わる | 1分待ってから `./outage check` を実行してください。赤いままなら `./outage lab reset`。 |
 | `permission denied ... docker.sock` | `setup-host.sh` の後に再ログインしていません。ログアウトして再ログインするか、再起動してください。 |
 | FRR イメージを取得できない | VM にインターネット (NAT) が必要です。`ping -c 3 1.1.1.1` を試し、`docker pull quay.io/frrouting/frr:10.4.1` でエラーを確認してください。 |
 | `containerlab: command not found` | `lab/01-host-setup/setup-host.sh` をもう一度実行し、概要を確認してください。 |
