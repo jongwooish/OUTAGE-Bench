@@ -115,4 +115,30 @@ bash lab/03-first-outage/check.sh   # 복구됐나? 얼마나 걸렸나?
 bash lab/02-smoke-test/destroy.sh
 ```
 
+## Step 8 · 첫 회사: Garage Labs
+
+```
+[pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
+ 사무실 LAN        라우터  스위치 ├── [dns] 10.0.2.53  BIND9 (garage.lan)
+                                  └── [db]  10.0.2.20  PostgreSQL
+```
+
+```bash
+./outage lab up garage-labs           # 처음엔 이미지 4개를 받아서 몇 분 걸려요
+```
+
+기대 결과: `Health: 4/4`
+
+시나리오를 하나 플레이해요. 명령은 **한 줄씩**, 앞 명령이 끝난 뒤에 실행하세요.
+
+```bash
+./outage play garage-labs --level easy
+./outage check                         # 어떤 체크가 빨간지 보여 줘요
+./outage shell pc1                     # 조사하고 고치기
+./outage hint                          # 막혔을 때만 (−150점)
+./outage check                         # RECOVERED! → 점수와 등급
+./outage report                        # 포스트모템: 원인, 해결, 재발 방지
+./outage lab down
+```
+
 문제가 생겼나요? → [08 트러블슈팅](../../../docs/08-Troubleshooting/README/README.ko.md)
