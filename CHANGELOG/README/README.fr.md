@@ -12,3 +12,8 @@ Les changements notables sont consignés ici. Les versions sont publiées sous f
 - `lab/02-smoke-test` : deux routeurs FRR reliés en OSPF et un contrôle automatique (`verify.sh`).
 - `lab/03-first-outage` : la première panne d'entraînement avec ticket, indices et réponse.
 - CI : contrôle de confidentialité (secrets, jetons, chemins propres à une machine), shellcheck, YAML, règles de documentation.
+- Commande `outage` et moteur : construire une entreprise virtuelle, injecter une panne, vérifier, indices, score, postmortem.
+- Garage Labs (routeur, switch, web, DNS, base de données, PC de bureau) avec cinq scénarios difficiles (2 easy, 2 normal, 1 hard).
+- Plans d'adressage et domaines tirés d'une graine, temps gratuit par difficulté, vérifications de scénario cachées.
+- Enregistreur de commandes (`outage shell`, `outage run`) et −100 points par commande risquée.
+- `tools/check_scenarios.py` et `examples/custom-scenario`.
