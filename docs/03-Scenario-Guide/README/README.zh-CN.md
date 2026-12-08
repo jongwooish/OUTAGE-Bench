@@ -14,8 +14,8 @@
 | 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (网站挂了，客户电话不断。一小时前还好好的。) |
 | 🟡 n1 | "Since this morning nobody in the office can open our website. …" (从今早开始办公室里谁都打不开网站。开发人员说什么都没改，在机房访问一切正常。) |
 | 🔴 h1 | "After last night's maintenance everything is weird. …" (昨晚维护之后一切都很奇怪。照片图库页面总是加载不完 …) |
-| 🟢 | *(M2 加入)* |
-| 🟡 | *(M2 加入)* |
+| 🟢 e2 | "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. …" (今早部署之后，所有访客看到的都是 'Forbidden' 页面而不是网站。开发人员说他只上传了新主页。) |
+| 🟡 n2 | "Yesterday the network team swapped some hardware in the server room. Now the website doesn't work from the office PC. …" (昨天网络团队更换了机房的一些硬件。之后办公室电脑就打不开网站了。团队说 DNS 已经检查过两遍。) |
 
 ## 🏢 Nightshift Corp.
 | | 工单 |
