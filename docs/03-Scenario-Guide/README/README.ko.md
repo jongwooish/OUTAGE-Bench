@@ -14,8 +14,8 @@
 | 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (웹사이트가 다운됐어요. 고객 전화가 빗발쳐요. 한 시간 전엔 됐어요.) |
 | 🟡 n1 | "Since this morning nobody in the office can open our website. …" (오늘 아침부터 사무실에서 아무도 웹사이트를 못 열어요. 개발자들은 바꾼 게 없고 서버실에선 잘 된대요.) |
 | 🔴 h1 | "After last night's maintenance everything is weird. …" (어젯밤 점검 이후로 다 이상해요. 사진 갤러리 페이지가 끝까지 안 떠요 …) |
-| 🟢 | *(M2에서 추가)* |
-| 🟡 | *(M2에서 추가)* |
+| 🟢 e2 | "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. …" (오늘 아침 배포 이후 모든 방문자에게 웹사이트 대신 'Forbidden' 페이지가 떠요. 개발자는 새 홈페이지만 올렸대요.) |
+| 🟡 n2 | "Yesterday the network team swapped some hardware in the server room. Now the website doesn't work from the office PC. …" (어제 네트워크 팀이 서버실 장비를 교체했어요. 그 뒤로 사무실 PC에서 웹사이트가 안 돼요. 팀은 DNS는 두 번이나 확인했대요.) |
 
 ## 🏢 Nightshift Corp.
 | | 민원 |
