@@ -59,7 +59,7 @@ fi
 say "Installing base tools"
 ${SUDO} apt-get update -y
 ${SUDO} apt-get install -y ca-certificates curl gnupg jq git unzip \
-  iproute2 iputils-ping dnsutils tcpdump
+  iproute2 iputils-ping dnsutils tcpdump python3
 
 # --- Docker Engine --------------------------------------------------------
 if command -v docker >/dev/null 2>&1 && docker --version | grep -qi 'docker version'; then
