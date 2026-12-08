@@ -11,6 +11,11 @@ Problems found while building OUTAGE-Bench are collected here. Screenshots will 
 | `E: The repository 'cdrom://[Debian GNU/Linux ...]' does not have a Release file.` | Debian was installed from a DVD/BD image and a `cdrom:` package source is left in `/etc/apt/sources.list`. Current `setup-host.sh` disables it and adds the official mirror automatically. To fix it by hand: comment out the `deb cdrom:` line, add one-line sources such as `deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware` if none exist, and run `apt-get update`. |
 | `E: Malformed entry 1 in sources file /etc/apt/sources.list.d/debian.sources (URI)` | The `.sources` file was typed or pasted with a typo or leading spaces. Delete it and use the one-line `deb http://...` format in `/etc/apt/sources.list`. Paste commands over SSH instead of the VMware console. |
 | `usermod: user '' does not exist` while containerlab installs (as `root`) | Harmless. The containerlab package tries to add the invoking user to the `clab_admins` group; as `root` there is no such user. `root` can run containerlab anyway. |
+| `./outage: No such file or directory` | Run it from the repository folder (`cd ~/OUTAGE-Bench`) and `git pull` to get the latest version. |
+| `RECOVERED` after 0 seconds, or a fix seems to run before the check | You pasted several lines at once. Run the commands one at a time and wait for each one to finish. |
+| `bind() to 0.0.0.0:80 failed (98: Address in use)` when starting nginx | nginx is already running. Check with `ps` before starting it again. |
+| `The lab was rebuilt during the game … does not count` | `lab up` or `lab reset` ran during a game, which resets the outage. Start the scenario again. |
+| `./outage lab up` ends with `Health: 3/4` or less | Wait a minute and run `./outage check`. If it stays red, run `./outage lab reset`. |
 | `permission denied ... docker.sock` | You did not log in again after `setup-host.sh`. Log out and back in, or reboot. |
 | FRR image cannot be pulled | The VM needs internet access (NAT). Try `ping -c 3 1.1.1.1`, then `docker pull quay.io/frrouting/frr:10.4.1` and read the error. |
 | `containerlab: command not found` | Run `lab/01-host-setup/setup-host.sh` again and check its summary. |
