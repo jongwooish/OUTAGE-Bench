@@ -105,6 +105,12 @@ class Company:
         nodes = {s["node"] for s in self.setup} | {c.node for c in self.health}
         return bool(nodes) and all(runner.running(self.container(n)) for n in nodes)
 
+    def lab_id(self, runner):
+        """Container IDs of all nodes. They change whenever the lab is rebuilt."""
+        nodes = sorted({s["node"] for s in self.setup} | {c.node for c in self.health})
+        r = runner.host(["docker", "inspect", "-f", "{{.Id}}"] + [self.container(n) for n in nodes], timeout=30)
+        return r.out.strip() if r.ok else ""
+
     # --- health -------------------------------------------------------------
     def checks(self, extra=None, more=()):
         """Company health checks plus any extra checks a scenario adds (`more`)."""
