@@ -6,14 +6,16 @@
 
 每家公司 5 个场景：🟢 简单 2、🟡 普通 2、🔴 困难 1
 
+> 场景是故意设计得很难的：一条命令解决不了，症状和原因不在同一个地方，故障会叠加，工单里也可能混有并不是问题的内容。
+
 ## 🏠 Garage Labs
 | | 工单 |
 |---|---|
-| 🟢 | "网站打不开了。" |
-| 🟢 | "访问不了公司内部地址。" |
-| 🟡 | "网站突然报错。" |
-| 🟡 | "浏览器提示这是危险网站。" |
-| 🔴 | "登录不了，有时页面也打不开。" |
+| 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (网站挂了，客户电话不断。一小时前还好好的。) |
+| 🟡 n1 | "Since this morning nobody in the office can open our website. …" (从今早开始办公室里谁都打不开网站。开发人员说什么都没改，在机房访问一切正常。) |
+| 🔴 h1 | "After last night's maintenance everything is weird. …" (昨晚维护之后一切都很奇怪。照片图库页面总是加载不完 …) |
+| 🟢 | *(M2 加入)* |
+| 🟡 | *(M2 加入)* |
 
 ## 🏢 Nightshift Corp.
 | | 工单 |
