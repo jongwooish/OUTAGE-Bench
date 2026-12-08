@@ -341,7 +341,7 @@ class TestGame(StateDir):
     def test_shell_history_is_recorded_and_risky_costs_points(self):
         lab = FakeLab()
         self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
-        lab.history = ["ps", "rm -rf /tmp/cache"]
+        lab.history = ["ps", "rm -rf /tmp/cache", "exit"]
         _, out = self.run_cli("shell", "web", lab=lab)
         self.assertIn("2 commands recorded", out)
         lab.history += ["nginx -t"]
