@@ -12,3 +12,8 @@
 - `lab/02-smoke-test`：通过 OSPF 互联的两台 FRR 路由器和自动检查 (`verify.sh`)
 - `lab/03-first-outage`：带工单、提示和答案的第一个练习故障
 - CI：隐私检查 (密钥、令牌、机器特定路径)、shellcheck、YAML、文档规则
+- `outage` 命令和引擎：搭建虚拟公司、注入故障、检查、提示、计分、事后复盘。
+- Garage Labs (路由器、交换机、Web、DNS、数据库、办公室电脑) 及 5 个高难度场景 (easy 2, normal 2, hard 1)。
+- 随种子变化的地址段和域名、按难度的免扣分时间、隐藏的场景检查。
+- 命令记录器(`outage shell`、`outage run`)及危险命令 −100 分。
+- `tools/check_scenarios.py` 和 `examples/custom-scenario`。
