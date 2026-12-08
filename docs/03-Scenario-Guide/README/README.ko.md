@@ -6,14 +6,16 @@
 
 회사마다 시나리오 5개: 🟢 쉬움 2, 🟡 보통 2, 🔴 어려움 1
 
+> 시나리오는 일부러 어렵게 만들어요. 명령 한 줄로는 안 끝나고, 증상과 원인이 다른 곳에 있고, 장애가 겹쳐 있고, 티켓에 문제가 아닌 내용이 섞여 있을 수 있어요.
+
 ## 🏠 Garage Labs
 | | 민원 |
 |---|---|
-| 🟢 | "홈페이지가 안 열려요." |
-| 🟢 | "사내 주소로 접속이 안 돼요." |
-| 🟡 | "사이트가 갑자기 에러를 내요." |
-| 🟡 | "브라우저가 위험한 사이트라고 해요." |
-| 🔴 | "로그인이 안 되는데 가끔은 페이지도 안 떠요." |
+| 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (웹사이트가 다운됐어요. 고객 전화가 빗발쳐요. 한 시간 전엔 됐어요.) |
+| 🟡 n1 | "Since this morning nobody in the office can open our website. …" (오늘 아침부터 사무실에서 아무도 웹사이트를 못 열어요. 개발자들은 바꾼 게 없고 서버실에선 잘 된대요.) |
+| 🔴 h1 | "After last night's maintenance everything is weird. …" (어젯밤 점검 이후로 다 이상해요. 사진 갤러리 페이지가 끝까지 안 떠요 …) |
+| 🟢 | *(M2에서 추가)* |
+| 🟡 | *(M2에서 추가)* |
 
 ## 🏢 Nightshift Corp.
 | | 민원 |
