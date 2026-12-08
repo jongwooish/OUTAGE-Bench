@@ -106,3 +106,42 @@ Scenarios designed by **Jongwoo Yun** — Gold Medalist, IT Network Systems, 202
 ## 📄 License
 
 [MIT](LICENSE)
+
+## 📝 How to write an issue
+
+Found a bug, have a scenario idea, or want a model tested? Please open an issue — it helps a lot.
+
+**1. Search first.** Look through [existing issues](https://github.com/jongwooish/OUTAGE-Bench/issues) to see if someone already reported it.
+
+**2. Pick the right form.** Go to **Issues → New issue** and choose one:
+
+| Form | When |
+|---|---|
+| 🐞 Bug report | something does not work as documented |
+| 🧩 Scenario idea | you want to suggest an outage scenario |
+| 🤖 Model test request | you want a model tested but cannot run it yourself |
+| 📊 Result submission | you want your benchmark result on the leaderboard |
+| 🧑‍💻 Human record | you want your own record in the human league |
+
+**3. Write a clear title.** `[area] what happened` — for example `[lab/02-smoke-test] verify.sh shows OSPF not Full`.
+
+**4. Include what we need to reproduce it** (for bugs):
+- the command you ran and the **full** error message (copy the text, not only a screenshot)
+- what you expected to happen
+- your environment:
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. Add screenshots if they help.** Blur anything personal first.
+
+**6. One problem per issue.** Two different problems → two issues.
+
+> ⚠️ **Never paste** API keys, passwords, tokens or the real IP addresses of your own network. Lab addresses such as `10.0.12.1` are fine.
+> Security problems: do not open a public issue — see [SECURITY.md](.github/SECURITY.md).
+
+More details: [Issue guide](.github/issue-guide/README.md)
