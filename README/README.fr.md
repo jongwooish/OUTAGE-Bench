@@ -107,3 +107,42 @@ Scénarios conçus par **Jongwoo Yun** — Gold Medalist, IT Network Systems, 20
 ## 📄 Licence
 
 [MIT](../LICENSE)
+
+## 📝 Comment rédiger une issue
+
+Vous avez trouvé un bug, une idée de scénario ou un modèle à tester ? Ouvrez une issue, cela aide beaucoup.
+
+**1. Cherchez d'abord.** Parcourez les [issues existantes](https://github.com/jongwooish/OUTAGE-Bench/issues) pour voir si quelqu'un l'a déjà signalé.
+
+**2. Choisissez le bon formulaire.** Allez dans **Issues → New issue** et choisissez :
+
+| Formulaire | Quand |
+|---|---|
+| 🐞 Bug report | quelque chose ne fonctionne pas comme indiqué |
+| 🧩 Scenario idea | vous voulez proposer un scénario de panne |
+| 🤖 Model test request | vous voulez faire tester un modèle sans pouvoir le lancer vous-même |
+| 📊 Result submission | vous voulez votre résultat de benchmark au classement |
+| 🧑‍💻 Human record | vous voulez votre record dans la ligue humaine |
+
+**3. Écrivez un titre clair.** `[zone] ce qui s'est passé` — par exemple `[lab/02-smoke-test] verify.sh indique qu'OSPF n'est pas Full`.
+
+**4. Donnez ce qu'il faut pour reproduire** (pour un bug) :
+- la commande lancée et le message d'erreur **complet** (copiez le texte, pas seulement une capture)
+- ce que vous attendiez
+- votre environnement :
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. Ajoutez des captures si elles aident.** Floutez d'abord toute information personnelle.
+
+**6. Un problème par issue.** Deux problèmes différents → deux issues.
+
+> ⚠️ **Ne collez jamais** de clé d'API, de mot de passe, de jeton ni les adresses IP réelles de votre réseau. Les adresses du laboratoire comme `10.0.12.1` ne posent pas de problème.
+> Problèmes de sécurité : n'ouvrez pas d'issue publique — voir [SECURITY.md](../.github/SECURITY.md).
+
+Plus de détails : [Guide des issues](../.github/issue-guide/README/README.fr.md)
