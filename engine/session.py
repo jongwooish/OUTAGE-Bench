@@ -20,6 +20,8 @@ class Session:
     report: str | None = None
     events: list = field(default_factory=list)
     lab_id: str = ""                # container IDs when the outage was injected
+    risky: list = field(default_factory=list)   # risky commands the player ran
+    seen: dict = field(default_factory=dict)    # history lines already recorded, per node
 
     def log(self, kind, msg, now=None):
         self.events.append({"t": now if now is not None else time.time(), "type": kind, "msg": msg})
