@@ -63,15 +63,23 @@ bash lab/02-smoke-test/verify.sh        # 期待値: PASS 6 / FAIL 0
 bash lab/03-first-outage/break.sh       # 最初の障害
 ```
 
+次に最初の仮想の会社を作ってプレイします。
+
+```bash
+./outage lab up garage-labs            # 期待値: Health 4/4
+./outage play garage-labs --level easy # チケットが届く
+./outage check                         # 直った?
+```
+
 手順ガイド: [Configuration](../docs/06-Configuration/README/README.ja.md)
 
 ## 🗺 ロードマップ
 
 | 段階 | 内容 | 状態 |
 |---|---|---|
-| M0 | リポジトリの骨組み、ラボの基盤 | 🟢 進行中 |
-| M1 | ラボエンジン + Garage Labs + 人向け CLI | ⬜ |
-| M2 | シナリオ形式、シード、採点、ポストモーテム + シナリオ5つ | ⬜ |
+| M0 | リポジトリの骨組み、ラボの基盤 | ✅ 完了 |
+| M1 | ラボエンジン + Garage Labs + 人向け CLI | ✅ 完了 |
+| M2 | シナリオ形式、シード、採点、ポストモーテム + シナリオ5つ | 🟢 進行中 |
 | M3 | AI 接続 (MCP)、セットアップウィザード、ローカル AI 検出、最大10個選択 | ⬜ |
 | M4 | Web 画面、結果の提出、リーダーボード、リプレイビューア | ⬜ |
 | M5 | 残り3社 + シナリオ15個 + 本物のアラート | ⬜ |
