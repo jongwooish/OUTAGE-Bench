@@ -3,8 +3,9 @@
 Scenario IDs are neutral (e1, n1, h1) so the list does not give the cause away.
 """
 import random
+import string
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import paths
@@ -38,6 +39,12 @@ class Scenario:
     @property
     def icon(self):
         return LEVELS.get(self.difficulty, "⚪")
+
+    def filled(self, values):
+        """The texts a player reads, with this game's addresses and names ($web_ip, $domain)."""
+        f = lambda t: string.Template(t).safe_substitute(values)
+        return replace(self, ticket=f(self.ticket), hints=[f(h) for h in self.hints],
+                       rootcause=f(self.rootcause), fix=f(self.fix), prevention=f(self.prevention))
 
 
 def load_file(path):
