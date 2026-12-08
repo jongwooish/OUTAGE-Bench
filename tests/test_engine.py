@@ -40,7 +40,7 @@ class FakeLab:
             self.nginx_up = False
             return Result(0, "")
         if "dig +short" in cmd:
-            return Result(0, "10.0.2.10\n")
+            return Result(0, self.dns_answer(cmd.split()[-1]))
         if "http_code" in cmd:
             return Result(0, "200" if self.nginx_up else "000")
         if "gallery.html" in cmd:
@@ -50,6 +50,18 @@ class FakeLab:
         if "nc -z" in cmd:
             return Result(0, "open\n")
         return Result(0, "")
+
+    @staticmethod
+    def dns_answer(name):
+        """Answer like the lab DNS would: read the A record from the rendered zone file."""
+        host, _, domain = name.partition(".")
+        zone = paths.RUN / "garage-labs" / "dns" / "zones" / f"db.{domain}"
+        if zone.exists():
+            for line in zone.read_text().splitlines():
+                parts = line.split()
+                if parts[:3] == [host, "IN", "A"]:
+                    return parts[3] + "\n"
+        return ""
 
     def interactive(self, container, shell="sh"):
         self.calls.append(("interactive", container, shell))
@@ -125,6 +137,11 @@ class TestCompany(StateDir):
         sw = [cmd for kind, cont, cmd in [x for x in lab.calls if x[0] == "ns"] if cont.endswith("-sw")][0]
         self.assertIn("ip link set $i master br0", sw)
 
+    def test_deploy_remembers_the_seed(self):
+        c = company.load("garage-labs").use_seed(1234)
+        c.deploy(FakeLab())
+        self.assertEqual(company.load("garage-labs").lab_seed(), 1234)
+
     def test_every_node_is_cut_off_from_management(self):
         c = company.load("garage-labs")
         lab = FakeLab()
@@ -132,6 +149,24 @@ class TestCompany(StateDir):
         down = {cont.rsplit("-", 1)[1] for kind, cont, cmd in [x for x in lab.calls if x[0] == "ns"]
                 if cmd == "ip link set eth0 down"}
         self.assertEqual(down, {"pc1", "gw", "sw", "web", "dns", "db"})
+
+    def test_seed_changes_the_address_plan(self):
+        c = company.load("garage-labs")
+        plain = c.use_seed(None).values()
+        self.assertEqual(plain["web_ip"], "10.0.2.10")
+        seen = {company.load("garage-labs").use_seed(n).values()["web_ip"] for n in range(30)}
+        self.assertGreater(len(seen), 3)
+        a = company.load("garage-labs").use_seed(5).values()
+        b = company.load("garage-labs").use_seed(5).values()
+        self.assertEqual(a, b)
+
+    def test_seeded_render_uses_seeded_names(self):
+        c = company.load("garage-labs").use_seed(99)
+        v = c.values()
+        c.render()
+        zone = (c.run_dir / "dns" / "zones" / f"db.{v['domain']}").read_text()
+        self.assertIn(v["web_ip"], zone)
+        self.assertNotIn("$", zone.replace("$TTL", ""))
 
     def test_check_expectations(self):
         chk = company.Check(name="x", node="pc1", run="true", expect="200")
@@ -168,6 +203,17 @@ class TestScenario(StateDir):
         self.assertIn("10.0.2.100", dns)
         self.assertIn("/etc/bind/zones/db.garage.lan", dns)
         self.assertIn("${p#/proc/}", dns)
+
+    def test_texts_use_the_game_addresses(self):
+        c = company.load("garage-labs").use_seed(99)
+        v = c.values()
+        n1 = scenario.pick("garage-labs", "n1").filled(v)
+        self.assertIn(f"{v['web_ip']}/32", n1.fix)
+        self.assertNotIn("10.0.2.10", n1.fix)
+        for sc in scenario.for_company("garage-labs"):
+            f = sc.filled(v)
+            for text in [f.rootcause, f.fix, *f.hints]:
+                self.assertNotIn("$", text, sc.key)
 
     def test_tickets_do_not_name_the_cause(self):
         words = ["nginx", "mtu", "blackhole", "route", "zone", "semicolon", "permission", "chmod", "arp", "mac ", "hosts", "neighbor"]
