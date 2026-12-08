@@ -180,7 +180,12 @@ def cmd_check(args, runner):
         return 0
     s.log("check", f"{passed}/{len(results)} checks passing")
     s.save()
-    say(f"\n  Not recovered yet ({passed}/{len(results)} checks passing). Keep going.\n")
+    say(f"\n  Not recovered yet ({passed}/{len(results)} checks passing). Keep going.")
+    # Like a monitoring dashboard: show which checks are red, never why.
+    for chk, ok in results:
+        if not ok:
+            say(f"  [FAIL] {chk.name}")
+    say()
     return 1
 
 
