@@ -115,4 +115,30 @@ Empezar de nuevo desde un estado limpio: `bash lab/02-smoke-test/deploy.sh` (vue
 bash lab/02-smoke-test/destroy.sh
 ```
 
+## Paso 8 · Tu primera empresa: Garage Labs
+
+```
+[pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
+ LAN de oficina    router  switch ├── [dns] 10.0.2.53  BIND9 (garage.lan)
+                                  └── [db]  10.0.2.20  PostgreSQL
+```
+
+```bash
+./outage lab up garage-labs           # la primera vez descarga 4 imágenes (unos minutos)
+```
+
+Esperado: `Health: 4/4`.
+
+Juega un escenario. Ejecuta los comandos **de uno en uno** y espera a que termine cada uno:
+
+```bash
+./outage play garage-labs --level easy
+./outage check                         # muestra qué comprobaciones están en rojo
+./outage shell pc1                     # investiga y arréglalo
+./outage hint                          # solo si te atascas (−150)
+./outage check                         # RECOVERED! → puntuación y rango
+./outage report                        # postmortem: causa, arreglo, prevención
+./outage lab down
+```
+
 ¿Algo salió mal? → [08 Solución de problemas](../../../docs/08-Troubleshooting/README/README.es.md)
