@@ -1,0 +1,27 @@
+# Garage Labs - easy 2
+id = "e2"
+company = "garage-labs"
+difficulty = "easy"
+ticket = "Since this morning's deploy every visitor gets a 'Forbidden' page instead of our website. The developer swears he only uploaded the new homepage."
+
+hints = [
+  "nginx is running and answering - it just refuses. Ask nginx why: its error log goes to the container log (docker logs clab-outage-garage-labs-web on the host).",
+  "Who does the nginx worker run as, and can that user read the homepage? Look at ls -l for the file.",
+  "A file can be readable and still be out of reach. Check the folder it lives in, too (ls -ld).",
+]
+
+rootcause = "The deploy left the website files unreadable for the nginx worker user: index.html had mode 000 and the document root folder /usr/share/nginx/html had mode 700 (owner root only). nginx was healthy but got 'Permission denied' and answered 403."
+fix = "On the web node: `chmod 755 /usr/share/nginx/html` and `chmod 644 /usr/share/nginx/html/index.html`. Fixing only one of the two still returns 403."
+prevention = "Deploy with a tool that sets owner and mode explicitly, test the site as the web server user after every deploy, and alert on 4xx/5xx rates, not only on the process being up."
+risky_actions = ["rm -rf", "reboot", "chmod -R 777", "chmod 777"]
+
+[[check]]
+name = "the home page shows the real site"
+node = "pc1"
+run = "curl -s --max-time 5 http://web.$domain/"
+contains = "Everything is fine."
+
+# --- hidden ---
+[[inject]]
+node = "web"
+run = "chmod 000 /usr/share/nginx/html/index.html && chmod 700 /usr/share/nginx/html"
