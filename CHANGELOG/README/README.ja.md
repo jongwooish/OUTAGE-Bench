@@ -12,3 +12,8 @@
 - `lab/02-smoke-test`: OSPF でつながる FRR ルーター2台と自動チェック (`verify.sh`)
 - `lab/03-first-outage`: チケット、ヒント、解答付きの最初の練習障害
 - CI: プライバシーチェック (秘密情報、トークン、マシン固有のパス)、shellcheck、YAML、ドキュメントのルール
+- `outage` コマンドとエンジン: 仮想の会社の構築、障害投入、チェック、ヒント、スコア、ポストモーテム。
+- Garage Labs (ルーター、スイッチ、Web、DNS、DB、オフィス PC) と難しいシナリオ5つ (easy 2, normal 2, hard 1)。
+- シードで変わる IP 帯とドメイン、難易度別の減点なし時間、隠しシナリオチェック。
+- コマンド記録(`outage shell`, `outage run`)と危険なコマンド −100点。
+- `tools/check_scenarios.py` と `examples/custom-scenario`。
