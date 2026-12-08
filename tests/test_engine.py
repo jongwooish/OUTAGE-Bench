@@ -125,6 +125,14 @@ class TestCompany(StateDir):
         sw = [cmd for kind, cont, cmd in [x for x in lab.calls if x[0] == "ns"] if cont.endswith("-sw")][0]
         self.assertIn("ip link set $i master br0", sw)
 
+    def test_every_node_is_cut_off_from_management(self):
+        c = company.load("garage-labs")
+        lab = FakeLab()
+        c.configure(lab)
+        down = {cont.rsplit("-", 1)[1] for kind, cont, cmd in [x for x in lab.calls if x[0] == "ns"]
+                if cmd == "ip link set eth0 down"}
+        self.assertEqual(down, {"pc1", "gw", "sw", "web", "dns", "db"})
+
     def test_check_expectations(self):
         chk = company.Check(name="x", node="pc1", run="true", expect="200")
         self.assertTrue(chk.passed(Result(0, "200\n")))
