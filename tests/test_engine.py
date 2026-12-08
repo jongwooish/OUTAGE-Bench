@@ -90,6 +90,7 @@ class TestCompany(StateDir):
         text = topo.read_text()
         self.assertIn("name: outage-garage-labs", text)
         self.assertNotIn("$run", text)
+        self.assertEqual(text.count("mtu: 1500"), 5)
         zone = (c.run_dir / "dns" / "zones" / "db.garage.lan").read_text()
         self.assertIn("$TTL 300", zone)
         self.assertIn("web     IN A    10.0.2.10", zone)
