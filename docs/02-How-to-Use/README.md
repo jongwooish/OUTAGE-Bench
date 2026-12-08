@@ -2,9 +2,37 @@
 
 # 02 · How to Use
 
-> 🚧 Commands marked *planned* arrive during v0.1 development.
+> 🚧 Commands marked *planned* arrive during v0.1 development. Run every command from the repository folder (`~/OUTAGE-Bench`), **one line at a time**.
 
-## Available now
+## Available now — the `outage` command
+
+| Command | What it does |
+|---|---|
+| `./outage list` | list companies and scenarios (tickets only, never causes) |
+| `./outage lab up [company]` | build a virtual company and wait until it is healthy |
+| `./outage lab down` · `lab reset` · `lab status` | remove it · rebuild it clean · show its state |
+| `./outage play <company> --level easy\|normal\|hard` | reset the company, break something at that level, show the ticket |
+| `./outage play <company> --scenario e1 --seed 42` | play one exact scenario; the same seed gives the same game |
+| `./outage check` | ask the checker: recovered? (shows which checks are still red) |
+| `./outage hint` | show the next hint (−150 points each) |
+| `./outage giveup` | end the game and show the root cause |
+| `./outage report` | show the postmortem of the last finished game |
+| `./outage shell <node>` | open a shell on a node (pc1, gw, sw, web, dns, db) |
+| `./outage status` | show the current game |
+
+### Scoring
+
+| Rule | Value |
+|---|---|
+| Start | 1000 points |
+| Free time | 🟢 easy 5 min · 🟡 normal 10 min · 🔴 hard 15 min |
+| After the free time | −1 point every 2 seconds |
+| Each hint | −150 points |
+| Rank | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D below · F gave up |
+
+If the lab is rebuilt during a game (`lab up` / `lab reset`), the run does not count.
+
+## Lab basics (v0.0)
 
 | Command | What it does |
 |---|---|
@@ -19,12 +47,7 @@
 
 | Command | What it will do |
 |---|---|
-| `outage lab up <company>` | start a virtual company |
-| `outage play <company> --level easy` | play a scenario |
 | `outage play --random` | random call-out: unknown company, unknown outage |
-| `outage hint` | show the next hint (costs points) |
-| `outage check` | ask the checker whether it is fixed |
-| `outage report` | show the postmortem |
 | `outage model add` | add an AI model with a wizard (no coding) |
 | `outage bench --pick` | pick up to 10 models and run the benchmark |
 | `outage web` | open the web screen in your browser |
