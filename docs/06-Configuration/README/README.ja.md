@@ -1,0 +1,118 @@
+[English](../README.md) | [한국어](README.ko.md) | **日本語** | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Español](README.es.md)
+
+# 06 · Configuration
+
+空の PC から最初の練習障害まで、手順どおりに進めます。
+
+## ステップ1 · VM を作る
+
+VMware Workstation → **Create a New Virtual Machine**
+
+| 項目 | 値 |
+|---|---|
+| インストーラー | Debian 13 netinst ISO (amd64) |
+| CPU | 4個以上 |
+| メモリ | 8 GB 以上 (16 GB 推奨) |
+| ディスク | 60 GB 以上 |
+| ネットワーク | NAT |
+
+作成後、**VM Settings → Processors** で **Virtualize Intel VT-x/EPT or AMD-V/RVI** を有効にします。今は使いませんが、後で Windows Server ノードが使います。
+
+## ステップ2 · Debian 13 をインストール
+
+- **root のパスワードは空のままにします。** すると最初に作るユーザーが自動的に `sudo` を使えます。
+  (root のパスワードを設定しても問題ありません。ラボのスクリプトは `root` でも動きます。)
+- 小さな **netinst** イメージを推奨します。DVD/BD イメージからインストールすると `cdrom:` のソースが残りますが、`setup-host.sh` が自動で無効にします。
+- *Software selection* で **SSH server** と **standard system utilities** を選びます。デスクトップは任意です。
+
+インストール後、ログインして確認します。
+
+```bash
+grep -E 'PRETTY_NAME|VERSION_CODENAME' /etc/os-release   # Debian 13 / trixie
+sudo whoami                                             # root
+ip -br a                                                # VM の IP アドレス
+```
+
+## ステップ3 · OUTAGE-Bench を取得
+
+```bash
+sudo apt-get install -y git
+git clone https://github.com/jongwooish/OUTAGE-Bench.git
+cd OUTAGE-Bench
+```
+
+> ヒント: 自分の PC から SSH で作業することもできます: `ssh <ユーザー>@<VM-IP>`
+
+## ステップ4 · Docker と containerlab をインストール
+
+```bash
+bash lab/01-host-setup/setup-host.sh
+```
+
+| 順番 | スクリプトの処理 |
+|---|---|
+| 1 | 基本ツールをインストール (curl、jq、git、tcpdump、dig …) |
+| 2 | Docker 公式リポジトリから **Docker Engine** をインストール (署名を検証) |
+| 3 | ユーザーを `docker` グループに追加 |
+| 4 | containerlab 公式 apt リポジトリから **containerlab** をインストール |
+| 5 | FRR ルーターのイメージを取得 |
+| 6 | バージョンの概要を表示 |
+
+> containerlab のリポジトリは、公式のインストール手順どおり `[trusted=yes]` で追加されます。これはリポジトリの署名を検証しないという意味です。Docker のリポジトリは署名鍵で検証されます。
+
+**一度ログアウトして再ログインしてから** 確認します。
+
+```bash
+docker run --rm hello-world   # sudo なしで動けば OK
+containerlab version
+```
+
+## ステップ5 · スモークテスト (ルーター2台、OSPF)
+
+```
+   [ r1 ]  lo 1.1.1.1                    [ r2 ]  lo 2.2.2.2
+      eth1 10.0.12.1/30 ─────────────── eth1 10.0.12.2/30
+                      OSPF area 0
+```
+
+```bash
+bash lab/02-smoke-test/deploy.sh
+bash lab/02-smoke-test/verify.sh
+```
+
+| # | チェック |
+|---|---|
+| 1 | 2つのコンテナが動いているか |
+| 2 | OSPF ネイバーの状態が **Full** か |
+| 3 | お互いのループバックを OSPF で学習したか |
+| 4 | ping 1.1.1.1 → 2.2.2.2 が成功するか |
+
+期待値: **PASS 6 / FAIL 0**。このチェックは OUTAGE-Bench の採点者の小型版です。
+
+ルーターの中をのぞく:
+
+```bash
+sudo docker exec -it clab-outage-smoke-r1 vtysh
+show ip ospf neighbor
+show ip route
+```
+
+## ステップ6 · 最初の障害
+
+```bash
+bash lab/03-first-outage/break.sh   # チケットが届く
+# 原因を探して直す
+bash lab/03-first-outage/check.sh   # 復旧した？ どれくらいかかった？
+```
+
+ヒント: `lab/03-first-outage/hints.md` · 解答 (復旧後に): `lab/03-first-outage/answer.md`
+
+きれいな状態からやり直す: `bash lab/02-smoke-test/deploy.sh` (`--reconfigure` で再デプロイします)
+
+## ステップ7 · 片付け
+
+```bash
+bash lab/02-smoke-test/destroy.sh
+```
+
+うまくいかない？ → [08 トラブルシューティング](../../../docs/08-Troubleshooting/README/README.ja.md)
