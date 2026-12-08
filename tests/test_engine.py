@@ -40,6 +40,10 @@ class FakeLab:
             return Result(0, "10.0.2.10\n")
         if "http_code" in cmd:
             return Result(0, "200" if self.nginx_up else "000")
+        if "gallery.html" in cmd:
+            return Result(0, "ok\n")
+        if cmd.startswith("curl"):
+            return Result(0, "<p>Everything is fine.</p>" if self.nginx_up else "")
         if "nc -z" in cmd:
             return Result(0, "open\n")
         return Result(0, "")
@@ -122,6 +126,29 @@ class TestScenario(StateDir):
             for sc in scenario.for_company(name):
                 self.assertTrue(sc.ticket and sc.hints and sc.rootcause, sc.key)
 
+    def test_every_level_has_a_scenario(self):
+        levels = {sc.difficulty for sc in scenario.for_company("garage-labs")}
+        self.assertEqual(levels, set(scenario.LEVELS))
+
+    def test_harder_levels_have_more_free_time(self):
+        by = {sc.difficulty: sc.grace for sc in scenario.for_company("garage-labs")}
+        self.assertLess(by["easy"], by["normal"])
+        self.assertLess(by["normal"], by["hard"])
+
+    def test_inject_fills_vars_but_keeps_shell_syntax(self):
+        c = company.load("garage-labs")
+        n1 = scenario.pick("garage-labs", "n1")
+        dns = company.fill(n1.inject[0]["run"], c.values())
+        self.assertIn("10.0.2.100", dns)
+        self.assertIn("/etc/bind/zones/db.garage.lan", dns)
+        self.assertIn("${p#/proc/}", dns)
+
+    def test_tickets_do_not_name_the_cause(self):
+        words = ["nginx", "mtu", "blackhole", "route", "zone", "semicolon"]
+        for sc in scenario.for_company("garage-labs"):
+            for w in words:
+                self.assertNotIn(w, sc.ticket.lower(), f"{sc.key}: {w}")
+
     def test_pick_by_level_is_seeded(self):
         a = scenario.pick("garage-labs", level="easy", seed=42)
         b = scenario.pick("garage-labs", level="easy", seed=42)
@@ -136,18 +163,22 @@ class TestScore(unittest.TestCase):
         self.assertEqual(score.score(30, 0, recovered=False), (0, "F"))
         self.assertEqual(score.fmt_time(151), "2m 31s")
 
+    def test_grace(self):
+        self.assertEqual(score.score(300, 0, grace=300)[0], 1000)
+        self.assertEqual(score.score(400, 0, grace=300)[0], 950)
+
 
 class TestGame(StateDir):
     def test_full_game(self):
         lab = FakeLab()
         rc, out = self.run_cli("play", "garage-labs", "--scenario", "e1", "--seed", "7", lab=lab)
         self.assertEqual(rc, 0, out)
-        self.assertIn("The website won't open.", out)
+        self.assertIn("Our website is down", out)
         self.assertFalse(lab.nginx_up)
 
         rc, out = self.run_cli("check", lab=lab)
         self.assertEqual(rc, 1)
-        self.assertIn("3/4 checks passing", out)
+        self.assertIn("3/5 checks passing", out)
 
         rc, out = self.run_cli("hint", lab=lab)
         self.assertIn("Hint 1/3", out)
