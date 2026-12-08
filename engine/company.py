@@ -106,8 +106,10 @@ class Company:
         return bool(nodes) and all(runner.running(self.container(n)) for n in nodes)
 
     # --- health -------------------------------------------------------------
-    def checks(self, extra=None):
+    def checks(self, extra=None, more=()):
+        """Company health checks plus any extra checks a scenario adds (`more`)."""
         values = self.values(extra)
+        raw = list(self.health) + [Check(**m) if isinstance(m, dict) else m for m in more]
         return [
             Check(
                 name=fill(c.name, values),
@@ -116,12 +118,12 @@ class Company:
                 expect=fill(c.expect, values) if c.expect is not None else None,
                 contains=fill(c.contains, values) if c.contains is not None else None,
             )
-            for c in self.health
+            for c in raw
         ]
 
-    def run_checks(self, runner, extra=None, checks=None):
+    def run_checks(self, runner, extra=None, checks=None, more=()):
         results = []
-        for c in checks if checks is not None else self.checks(extra):
+        for c in checks if checks is not None else self.checks(extra, more):
             try:
                 r = runner.exec(self.container(c.node), c.run, timeout=20)
                 results.append((c, c.passed(r)))
@@ -129,10 +131,10 @@ class Company:
                 results.append((c, False))
         return results
 
-    def wait_healthy(self, runner, timeout=120, interval=3, extra=None, sleep=time.sleep):
+    def wait_healthy(self, runner, timeout=120, interval=3, extra=None, sleep=time.sleep, more=()):
         deadline = time.monotonic() + timeout
         while True:
-            results = self.run_checks(runner, extra)
+            results = self.run_checks(runner, extra, more=more)
             if all(ok for _, ok in results):
                 return True, results
             if time.monotonic() >= deadline:
