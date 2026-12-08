@@ -1,0 +1,118 @@
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | **Español**
+
+# 06 · Configuration
+
+Paso a paso, desde un PC vacío hasta tu primera avería de práctica.
+
+## Paso 1 · Crear la VM
+
+VMware Workstation → **Create a New Virtual Machine**
+
+| Elemento | Valor |
+|---|---|
+| Instalador | ISO Debian 13 netinst (amd64) |
+| CPU | 4 o más |
+| Memoria | 8 GB o más (16 GB recomendados) |
+| Disco | 60 GB o más |
+| Red | NAT |
+
+Después abre **VM Settings → Processors** y activa **Virtualize Intel VT-x/EPT or AMD-V/RVI**. Todavía no hace falta, pero los futuros nodos Windows Server lo usarán.
+
+## Paso 2 · Instalar Debian 13
+
+- **Deja vacía la contraseña de root.** Así el primer usuario recibe `sudo` automáticamente.
+  (Si pusiste una contraseña de root, no pasa nada: los scripts del laboratorio también funcionan como `root`.)
+- Se recomienda la imagen pequeña **netinst**. Si instalas desde una imagen DVD/BD, queda una fuente de paquetes `cdrom:`; `setup-host.sh` la desactiva por ti.
+- En *Software selection* elige **SSH server** y **standard system utilities**. El escritorio es opcional.
+
+Tras la instalación, inicia sesión y comprueba:
+
+```bash
+grep -E 'PRETTY_NAME|VERSION_CODENAME' /etc/os-release   # Debian 13 / trixie
+sudo whoami                                             # root
+ip -br a                                                # la dirección IP de la VM
+```
+
+## Paso 3 · Obtener OUTAGE-Bench
+
+```bash
+sudo apt-get install -y git
+git clone https://github.com/jongwooish/OUTAGE-Bench.git
+cd OUTAGE-Bench
+```
+
+> Consejo: puedes trabajar desde tu PC por SSH: `ssh <usuario>@<IP-de-la-VM>`
+
+## Paso 4 · Instalar Docker y containerlab
+
+```bash
+bash lab/01-host-setup/setup-host.sh
+```
+
+| Orden | Qué hace el script |
+|---|---|
+| 1 | instala herramientas básicas (curl, jq, git, tcpdump, dig …) |
+| 2 | instala **Docker Engine** desde el repositorio oficial de Docker (firmado) |
+| 3 | añade tu usuario al grupo `docker` |
+| 4 | instala **containerlab** desde el repositorio apt oficial de containerlab |
+| 5 | descarga la imagen del router FRR |
+| 6 | muestra un resumen de versiones |
+
+> El repositorio de containerlab se añade con `[trusted=yes]`, tal como indica la guía oficial de instalación de containerlab. Significa que no se verifica la firma del repositorio. El repositorio de Docker sí se verifica con su clave de firma.
+
+**Cierra sesión y vuelve a entrar**, y luego comprueba:
+
+```bash
+docker run --rm hello-world   # funciona sin sudo
+containerlab version
+```
+
+## Paso 5 · Prueba de humo (dos routers, OSPF)
+
+```
+   [ r1 ]  lo 1.1.1.1                    [ r2 ]  lo 2.2.2.2
+      eth1 10.0.12.1/30 ─────────────── eth1 10.0.12.2/30
+                      OSPF area 0
+```
+
+```bash
+bash lab/02-smoke-test/deploy.sh
+bash lab/02-smoke-test/verify.sh
+```
+
+| # | Comprobación |
+|---|---|
+| 1 | los dos contenedores están en marcha |
+| 2 | el estado del vecino OSPF es **Full** |
+| 3 | cada router aprendió la loopback del otro por OSPF |
+| 4 | el ping 1.1.1.1 → 2.2.2.2 funciona |
+
+Resultado esperado: **PASS 6 / FAIL 0**. Esta comprobación es una versión en miniatura del evaluador de OUTAGE-Bench.
+
+Mirar dentro de un router:
+
+```bash
+sudo docker exec -it clab-outage-smoke-r1 vtysh
+show ip ospf neighbor
+show ip route
+```
+
+## Paso 6 · Tu primera avería
+
+```bash
+bash lab/03-first-outage/break.sh   # llega un ticket
+# encuentra la causa y arréglala
+bash lab/03-first-outage/check.sh   # ¿recuperado? ¿cuánto tardaste?
+```
+
+Pistas: `lab/03-first-outage/hints.md` · Respuesta (después de recuperar): `lab/03-first-outage/answer.md`
+
+Empezar de nuevo desde un estado limpio: `bash lab/02-smoke-test/deploy.sh` (vuelve a desplegar con `--reconfigure`).
+
+## Paso 7 · Limpiar
+
+```bash
+bash lab/02-smoke-test/destroy.sh
+```
+
+¿Algo salió mal? → [08 Solución de problemas](../../../docs/08-Troubleshooting/README/README.es.md)
