@@ -1,0 +1,26 @@
+name: 🤖 Model test request
+description: Ask for a model to be tested when you cannot run it yourself.
+labels: [model-request]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: Anthropic / OpenAI / Google / xAI / DeepSeek / other
+    validations:
+      required: true
+  - type: input
+    id: model_id
+    attributes:
+      label: Exact model ID (pinned, not an alias like "latest")
+      placeholder: e.g. a dated or versioned ID from the provider's docs
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the provider's model page
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should it be tested?
