@@ -107,3 +107,42 @@ AI 参赛者 **只能在隔离的虚拟公司内部** 执行命令。实验环�
 ## 📄 许可证
 
 [MIT](../LICENSE)
+
+## 📝 如何提交 Issue
+
+发现了 Bug、有场景创意，或想测试某个模型？欢迎提交 Issue，这对项目帮助很大。
+
+**1. 先搜索。** 查看 [已有的 Issue](https://github.com/jongwooish/OUTAGE-Bench/issues)，确认是否已经有人报告过。
+
+**2. 选择合适的表单。** 进入 **Issues → New issue**，选择其中一个：
+
+| 表单 | 适用情况 |
+|---|---|
+| 🐞 Bug report | 按照文档操作却无法正常工作 |
+| 🧩 Scenario idea | 想提议一个故障场景 |
+| 🤖 Model test request | 想测试某个模型但无法自己运行 |
+| 📊 Result submission | 想把基准测试结果放上排行榜 |
+| 🧑‍💻 Human record | 想把自己的记录放进人类联赛 |
+
+**3. 标题要清楚。** `[区域] 发生了什么` — 例如：`[lab/02-smoke-test] verify.sh 显示 OSPF 没有达到 Full`
+
+**4. 写明复现所需的信息** (Bug 时)：
+- 执行的命令和 **完整的** 错误信息 (除了截图，也请复制文本)
+- 你原本预期的结果
+- 环境信息：
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. 有帮助的话附上截图。** 请先把个人信息模糊处理。
+
+**6. 一个 Issue 只写一个问题。** 两个不同的问题 → 两个 Issue。
+
+> ⚠️ **绝对不要粘贴** API 密钥、密码、令牌或你自己网络的真实 IP。实验环境的地址 (例如 `10.0.12.1`) 没有问题。
+> 安全问题请不要提交公开 Issue，请查看 [SECURITY.md](../.github/SECURITY.md)。
+
+更多说明：[Issue 指南](../.github/issue-guide/README/README.zh-CN.md)
