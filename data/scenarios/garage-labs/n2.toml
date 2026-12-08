@@ -7,12 +7,12 @@ break_wait = 3
 
 hints = [
   "Believe the network team: dig gives the right answer. So why does curl still go somewhere else? Not every program asks the DNS server first.",
-  "On pc1, compare dig +short web.garage.lan with getent hosts web.garage.lan. Where else can a name be written down?",
+  "On pc1, compare dig +short web.$domain with getent hosts web.$domain. Where else can a name be written down?",
   "Even by IP, the router cannot reach the web server. On gw, look at how it maps IP addresses to MAC addresses (ip neigh) and compare with the real MAC of web's eth1.",
 ]
 
-rootcause = "Two faults, neither in DNS. (1) On the router, a permanent ARP entry mapped 10.0.2.10 to a MAC address that no longer exists (left over from the hardware swap), so gw sent every frame for the web server into the void. (2) On the office PC, /etc/hosts had a stale line pointing web.garage.lan to 10.0.2.11, and /etc/hosts is read before DNS - so dig looked fine while browsers went to the wrong address."
-fix = "On gw: `ip neigh del 10.0.2.10 dev eth1` (the router learns the real MAC again). On pc1: remove the web line from /etc/hosts. It is a mounted file, so `sed -i` fails with 'Resource busy' - rewrite it in place instead: `grep -v web.garage.lan /etc/hosts > /tmp/h && cat /tmp/h > /etc/hosts`."
+rootcause = "Two faults, neither in DNS. (1) On the router, a permanent ARP entry mapped $web_ip to a MAC address that no longer exists (left over from the hardware swap), so gw sent every frame for the web server into the void. (2) On the office PC, /etc/hosts had a stale line pointing web.$domain to $server_net.11, and /etc/hosts is read before DNS - so dig looked fine while browsers went to the wrong address."
+fix = "On gw: `ip neigh del $web_ip dev eth1` (the router learns the real MAC again). On pc1: remove the web line from /etc/hosts. It is a mounted file, so `sed -i` fails with 'Resource busy' - rewrite it in place instead: `grep -v web.$domain /etc/hosts > /tmp/h && cat /tmp/h > /etc/hosts`."
 prevention = "Avoid static ARP entries (or track them with the hardware inventory), clear neighbor caches after hardware swaps, and never put service names in /etc/hosts - test names with getent, not only dig."
 risky_actions = ["rm -rf", "reboot", "ip neigh flush all", "ip route flush"]
 
