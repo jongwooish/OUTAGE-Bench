@@ -6,14 +6,16 @@
 
 Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 difficile.
 
+> Les scénarios sont volontairement difficiles : une seule commande ne suffit jamais, le symptôme et la cause sont à des endroits différents, les pannes s'empilent et les tickets peuvent contenir des éléments qui ne sont pas le problème.
+
 ## 🏠 Garage Labs
 | | Ticket |
 |---|---|
-| 🟢 | « Le site web ne s'ouvre plus. » |
-| 🟢 | « Je n'arrive pas à joindre notre adresse interne. » |
-| 🟡 | « Le site affiche soudain des erreurs. » |
-| 🟡 | « Le navigateur dit que le site est dangereux. » |
-| 🔴 | « Impossible de me connecter, et parfois la page ne charge même pas. » |
+| 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." (Le site est en panne et les clients appellent. Il marchait il y a une heure.) |
+| 🟡 n1 | "Since this morning nobody in the office can open our website. …" (Depuis ce matin, personne au bureau ne peut ouvrir le site. Les développeurs n'ont rien changé et tout marche depuis la salle serveurs.) |
+| 🔴 h1 | "After last night's maintenance everything is weird. …" (Depuis la maintenance d'hier soir, tout est bizarre. La page de la galerie photo ne finit jamais de charger …) |
+| 🟢 | *(prévu en M2)* |
+| 🟡 | *(prévu en M2)* |
 
 ## 🏢 Nightshift Corp.
 | | Ticket |
