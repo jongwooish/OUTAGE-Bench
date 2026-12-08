@@ -1,0 +1,118 @@
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **Français** | [Español](README.es.md)
+
+# 06 · Configuration
+
+Pas à pas, d'un PC vide à votre première panne d'entraînement.
+
+## Étape 1 · Créer la VM
+
+VMware Workstation → **Create a New Virtual Machine**
+
+| Élément | Valeur |
+|---|---|
+| Installateur | ISO Debian 13 netinst (amd64) |
+| CPU | 4 ou plus |
+| Mémoire | 8 Go ou plus (16 Go recommandés) |
+| Disque | 60 Go ou plus |
+| Réseau | NAT |
+
+Ouvrez ensuite **VM Settings → Processors** et activez **Virtualize Intel VT-x/EPT or AMD-V/RVI**. Ce n'est pas encore nécessaire, mais les futurs nœuds Windows Server s'en serviront.
+
+## Étape 2 · Installer Debian 13
+
+- **Laissez le mot de passe root vide.** Le premier utilisateur reçoit alors `sudo` automatiquement.
+  (Si vous avez défini un mot de passe root, ce n'est pas grave : les scripts du laboratoire fonctionnent aussi en `root`.)
+- La petite image **netinst** est recommandée. Si vous installez depuis une image DVD/BD, une source de paquets `cdrom:` reste en place ; `setup-host.sh` la désactive pour vous.
+- Dans *Software selection*, choisissez **SSH server** et **standard system utilities**. Un bureau est facultatif.
+
+Après l'installation, connectez-vous et vérifiez :
+
+```bash
+grep -E 'PRETTY_NAME|VERSION_CODENAME' /etc/os-release   # Debian 13 / trixie
+sudo whoami                                             # root
+ip -br a                                                # l'adresse IP de la VM
+```
+
+## Étape 3 · Récupérer OUTAGE-Bench
+
+```bash
+sudo apt-get install -y git
+git clone https://github.com/jongwooish/OUTAGE-Bench.git
+cd OUTAGE-Bench
+```
+
+> Astuce : vous pouvez travailler depuis votre PC en SSH : `ssh <utilisateur>@<IP-de-la-VM>`
+
+## Étape 4 · Installer Docker et containerlab
+
+```bash
+bash lab/01-host-setup/setup-host.sh
+```
+
+| Ordre | Ce que fait le script |
+|---|---|
+| 1 | installe les outils de base (curl, jq, git, tcpdump, dig …) |
+| 2 | installe **Docker Engine** depuis le dépôt officiel Docker (signé) |
+| 3 | ajoute votre utilisateur au groupe `docker` |
+| 4 | installe **containerlab** depuis le dépôt apt officiel de containerlab |
+| 5 | télécharge l'image du routeur FRR |
+| 6 | affiche un résumé des versions |
+
+> Le dépôt containerlab est ajouté avec `[trusted=yes]`, comme l'indique le guide d'installation officiel de containerlab. Cela signifie que la signature du dépôt n'est pas vérifiée. Le dépôt Docker, lui, est vérifié avec sa clé de signature.
+
+**Déconnectez-vous puis reconnectez-vous**, puis vérifiez :
+
+```bash
+docker run --rm hello-world   # fonctionne sans sudo
+containerlab version
+```
+
+## Étape 5 · Test de fumée (deux routeurs, OSPF)
+
+```
+   [ r1 ]  lo 1.1.1.1                    [ r2 ]  lo 2.2.2.2
+      eth1 10.0.12.1/30 ─────────────── eth1 10.0.12.2/30
+                      OSPF area 0
+```
+
+```bash
+bash lab/02-smoke-test/deploy.sh
+bash lab/02-smoke-test/verify.sh
+```
+
+| # | Vérification |
+|---|---|
+| 1 | les deux conteneurs tournent |
+| 2 | l'état du voisin OSPF est **Full** |
+| 3 | chaque routeur a appris la loopback de l'autre via OSPF |
+| 4 | le ping 1.1.1.1 → 2.2.2.2 fonctionne |
+
+Résultat attendu : **PASS 6 / FAIL 0**. Cette vérification est une version miniature du correcteur d'OUTAGE-Bench.
+
+Regarder à l'intérieur d'un routeur :
+
+```bash
+sudo docker exec -it clab-outage-smoke-r1 vtysh
+show ip ospf neighbor
+show ip route
+```
+
+## Étape 6 · Votre première panne
+
+```bash
+bash lab/03-first-outage/break.sh   # un ticket arrive
+# trouvez la cause et réparez
+bash lab/03-first-outage/check.sh   # rétabli ? en combien de temps ?
+```
+
+Indices : `lab/03-first-outage/hints.md` · Réponse (après le rétablissement) : `lab/03-first-outage/answer.md`
+
+Repartir d'un état propre : `bash lab/02-smoke-test/deploy.sh` (il redéploie avec `--reconfigure`).
+
+## Étape 7 · Nettoyer
+
+```bash
+bash lab/02-smoke-test/destroy.sh
+```
+
+Un problème ? → [08 Dépannage](../../../docs/08-Troubleshooting/README/README.fr.md)
