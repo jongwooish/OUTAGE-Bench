@@ -107,3 +107,42 @@ Escenarios diseñados por **Jongwoo Yun** — Gold Medalist, IT Network Systems,
 ## 📄 Licencia
 
 [MIT](../LICENSE)
+
+## 📝 Cómo escribir una issue
+
+¿Encontraste un bug, tienes una idea de escenario o quieres que se pruebe un modelo? Abre una issue, ayuda muchísimo.
+
+**1. Busca primero.** Revisa las [issues existentes](https://github.com/jongwooish/OUTAGE-Bench/issues) por si alguien ya lo informó.
+
+**2. Elige el formulario adecuado.** Ve a **Issues → New issue** y elige uno:
+
+| Formulario | Cuándo |
+|---|---|
+| 🐞 Bug report | algo no funciona como dice la documentación |
+| 🧩 Scenario idea | quieres proponer un escenario de avería |
+| 🤖 Model test request | quieres que se pruebe un modelo pero no puedes ejecutarlo tú |
+| 📊 Result submission | quieres tu resultado del benchmark en la clasificación |
+| 🧑‍💻 Human record | quieres tu récord en la liga humana |
+
+**3. Escribe un título claro.** `[área] qué pasó` — por ejemplo `[lab/02-smoke-test] verify.sh muestra que OSPF no llega a Full`.
+
+**4. Incluye lo necesario para reproducirlo** (en un bug):
+- el comando que ejecutaste y el mensaje de error **completo** (copia el texto, no solo una captura)
+- lo que esperabas que pasara
+- tu entorno:
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. Añade capturas si ayudan.** Difumina antes cualquier dato personal.
+
+**6. Un problema por issue.** Dos problemas distintos → dos issues.
+
+> ⚠️ **Nunca pegues** claves de API, contraseñas, tokens ni las direcciones IP reales de tu red. Las direcciones del laboratorio como `10.0.12.1` no son problema.
+> Problemas de seguridad: no abras una issue pública — consulta [SECURITY.md](../.github/SECURITY.md).
+
+Más detalles: [Guía de issues](../.github/issue-guide/README/README.es.md)
