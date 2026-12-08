@@ -121,7 +121,8 @@ def cmd_play(args, runner):
     if all(ok for _, ok in c.run_checks(runner, more=sc.checks)):
         say("(note: the outage is not visible yet - it may take a little time)")
 
-    s = session.Session(company=c.name, scenario=sc.id, seed=seed, started_at=time.time())
+    s = session.Session(company=c.name, scenario=sc.id, seed=seed, started_at=time.time(),
+                        lab_id=c.lab_id(runner))
     s.log("ticket", sc.ticket)
     s.save()
 
@@ -154,6 +155,15 @@ def cmd_check(args, runner):
         return 0
     c = company.load(s.company)
     sc = scenario.pick(s.company, s.scenario)
+    if s.lab_id and c.lab_id(runner) != s.lab_id:
+        # A rebuilt lab is healthy again without anyone fixing it - that is not a recovery.
+        s.finished_at = time.time()
+        s.status = "void"
+        s.log("void", "the lab was rebuilt during the game")
+        s.save()
+        say("\n  The lab was rebuilt during the game (lab up / lab reset), so this run does not count.")
+        say(f"  Start again:  ./outage play {s.company} --scenario {s.scenario}\n")
+        return 1
     results = c.run_checks(runner, more=sc.checks)
     passed = sum(ok for _, ok in results)
     if passed == len(results):
