@@ -18,6 +18,7 @@
 | `./outage giveup` | end the game and show the root cause |
 | `./outage report` | show the postmortem of the last finished game |
 | `./outage shell <node>` | open a shell on a node (pc1, gw, sw, web, dns, db) |
+| `./outage run <node> <command>` | run one command on a node (recorded) |
 | `./outage status` | show the current game |
 
 ### Scoring
@@ -28,9 +29,12 @@
 | Free time | 🟢 easy 5 min · 🟡 normal 10 min · 🔴 hard 15 min |
 | After the free time | −1 point every 2 seconds |
 | Each hint | −150 points |
+| Each risky command | −100 points |
 | Rank | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D below · F gave up |
 
 If the lab is rebuilt during a game (`lab up` / `lab reset`), the run does not count.
+
+Commands you run through `./outage shell` or `./outage run` are recorded in the postmortem timeline. Every game picks its own address plan and domain from the seed; use `--seed` to replay the same game.
 
 ## Lab basics (v0.0)
 
