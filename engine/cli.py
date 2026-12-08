@@ -23,6 +23,12 @@ def box(lines, width=60):
     say("  +" + "-" * width + "+")
 
 
+def ticket_lines(text, width=46):
+    """Quote the ticket across lines: opening quote on the first, closing on the last."""
+    lines = wrap(f"\"{text}\"", width)
+    return [("Ticket: " if i == 0 else "         ") + line for i, line in enumerate(lines)]
+
+
 def wrap(text, width=56):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -121,7 +127,7 @@ def cmd_play(args, runner):
 
     say()
     box([f"PAGER  {time.strftime('%H:%M')}  {c.title}  {sc.icon} {sc.difficulty}", ""]
-        + [f"Ticket: \"{line}\"" if i == 0 else f"         {line}" for i, line in enumerate(wrap(sc.ticket, 46))]
+        + ticket_lines(sc.ticket)
         + ["", "Find the cause and fix it."])
     say()
     say(f"  Nodes:    {', '.join(c.shell_nodes)}   ->  ./outage shell <node>")
