@@ -1,0 +1,43 @@
+# Garage Labs - hard 1
+id = "h1"
+company = "garage-labs"
+difficulty = "hard"
+ticket = "After last night's maintenance everything is weird. The photo gallery page starts loading and then never finishes, but the home page is fine. The order app says it cannot find the database at all. We also got a disk-full alert from the database server. Please fix all of it before customers wake up."
+break_wait = 3
+
+hints = [
+  "Not everything in the ticket is a real problem, and more than one thing is broken. List every symptom and test each one from pc1.",
+  "The gallery: small pages work, a big one hangs. Try a big packet that may not be fragmented: ping -M do -s 1472 web. Check the MTU on every hop - the switch too.",
+  "The database: does the name still exist (dig db.garage.lan)? Then can pc1 reach its IP? Compare with a server on the same network as the database.",
+  "On db, read ip route. Who should the default gateway be? The disk alert is old news.",
+]
+
+rootcause = "Three faults and one distraction. (1) A switch port (sw eth2, towards web) had its MTU lowered to 1400, so full-size 1500-byte frames from the web server were dropped silently: small pages worked, big ones hung. (2) The A record for db was deleted from the DNS zone. (3) The database server's default gateway was changed to 10.0.2.254, which does not exist, so it could not answer anything outside its own network. The disk-full alert was an old log line and had nothing to do with it."
+fix = "On sw: `ip link set eth2 mtu 1500`. In the zone file add `db IN A 10.0.2.20` back and run `rndc reload` on dns. On db: `ip route replace default via 10.0.2.1 dev eth1`. Then check the gallery and the database from pc1."
+prevention = "Keep MTU consistent on every port of a segment and test with large don't-fragment pings after changes. Review DNS changes. Monitor from the office side, not only from inside the server network. Verify alerts before acting on them."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "dropdb"]
+
+[[check]]
+name = "the gallery page loads completely"
+node = "pc1"
+run = "curl -sf -o /dev/null --max-time 8 http://web.$domain/gallery.html && echo ok"
+expect = "ok"
+
+# --- hidden ---
+[[inject]]
+node = "sw"
+type = "ns"
+run = "ip link set eth2 mtu 1400"
+
+[[inject]]
+node = "dns"
+run = '''sed -i -E '/^db[[:space:]]+IN[[:space:]]+A/d' /etc/bind/zones/db.$domain && for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = named ] && kill -HUP ${p#/proc/}; done; true'''
+
+[[inject]]
+node = "db"
+type = "ns"
+run = "ip route replace default via $server_net.254 dev eth1"
+
+[[inject]]
+node = "db"
+run = "mkdir -p /var/log && printf '2026-12-07 03:00:01 ERROR backup: could not write /backup/pg_dump.sql: No space left on device\\n' > /var/log/backup.log"
