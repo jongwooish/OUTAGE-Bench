@@ -6,14 +6,16 @@
 
 Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 
+> Scenarios are deliberately hard: one command never fixes them, the symptom and the cause sit in different places, faults are stacked, and tickets may contain things that are not the problem.
+
 ## 🏠 Garage Labs
 | | Ticket |
 |---|---|
-| 🟢 | "The website won't open." |
-| 🟢 | "I can't reach our internal address." |
-| 🟡 | "The site suddenly throws errors." |
-| 🟡 | "The browser says the site is dangerous." |
-| 🔴 | "I can't log in, and sometimes the page doesn't load at all." |
+| 🟢 e1 | "Our website is down and customers are calling. It worked an hour ago." |
+| 🟡 n1 | "Since this morning nobody in the office can open our website. The developers say they changed nothing and that it works fine from the server room." |
+| 🔴 h1 | "After last night's maintenance everything is weird. The photo gallery page starts loading and then never finishes …" |
+| 🟢 | *(coming in M2)* |
+| 🟡 | *(coming in M2)* |
 
 ## 🏢 Nightshift Corp.
 | | Ticket |
