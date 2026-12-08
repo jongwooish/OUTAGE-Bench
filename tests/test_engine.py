@@ -97,6 +97,16 @@ class TestCompany(StateDir):
         nginx = (c.run_dir / "web" / "conf.d" / "default.conf").read_text()
         self.assertIn("try_files $uri $uri/ =404;", nginx)
 
+    def test_render_restores_permissions(self):
+        c = company.load("garage-labs")
+        c.render()
+        page = c.run_dir / "web" / "html" / "index.html"
+        page.chmod(0o000)
+        page.parent.chmod(0o700)
+        c.render()
+        self.assertEqual(page.stat().st_mode & 0o777, 0o644)
+        self.assertEqual(page.parent.stat().st_mode & 0o777, 0o755)
+
     def test_render_never_touches_repository(self):
         c = company.load("garage-labs")
         c.render()
@@ -130,6 +140,10 @@ class TestScenario(StateDir):
             for sc in scenario.for_company(name):
                 self.assertTrue(sc.ticket and sc.hints and sc.rootcause, sc.key)
 
+    def test_garage_labs_has_two_easy_two_normal_one_hard(self):
+        levels = [sc.difficulty for sc in scenario.for_company("garage-labs")]
+        self.assertEqual(sorted(levels), ["easy", "easy", "hard", "normal", "normal"])
+
     def test_every_level_has_a_scenario(self):
         levels = {sc.difficulty for sc in scenario.for_company("garage-labs")}
         self.assertEqual(levels, set(scenario.LEVELS))
@@ -148,7 +162,7 @@ class TestScenario(StateDir):
         self.assertIn("${p#/proc/}", dns)
 
     def test_tickets_do_not_name_the_cause(self):
-        words = ["nginx", "mtu", "blackhole", "route", "zone", "semicolon"]
+        words = ["nginx", "mtu", "blackhole", "route", "zone", "semicolon", "permission", "chmod", "arp", "mac ", "hosts", "neighbor"]
         for sc in scenario.for_company("garage-labs"):
             for w in words:
                 self.assertNotIn(w, sc.ticket.lower(), f"{sc.key}: {w}")
