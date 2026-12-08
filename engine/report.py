@@ -26,6 +26,7 @@ def write(session, scenario, company):
         f"| Started | {_ts(session.started_at)} |",
         f"| Time to recover | {fmt_time(session.elapsed())} |",
         f"| Hints used | {session.hints_used} |",
+        f"| Risky actions | {len(session.risky)} |",
         f"| Score | {session.points} ({session.rank}) |",
         f"| Seed | {session.seed} |",
         "",
@@ -48,7 +49,7 @@ def write(session, scenario, company):
         "",
         scenario.prevention or "_not documented_",
         "",
-        "_Command history is recorded from M2 (the recorder)._",
+        "_Commands are recorded when they run through `outage shell` or `outage run`._",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
