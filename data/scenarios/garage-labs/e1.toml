@@ -1,0 +1,22 @@
+# Garage Labs - easy 1
+# Top-level keys first: in TOML everything after a [[table]] header belongs to that table.
+id = "e1"
+company = "garage-labs"
+difficulty = "easy"
+ticket = "The website won't open."
+
+hints = [
+  "Can the office PC still reach the web server at all? Try ping and curl from pc1.",
+  "The network looks fine. Is the web service on the web server actually running?",
+  "Look for an nginx process on the web node (ps). If there is none, start it.",
+]
+
+rootcause = "The nginx process on the web server was stopped, so nothing answered on port 80. The network and DNS were healthy."
+fix = "Open a shell on the web node and start nginx again: `nginx` (check with `ps` and `curl -I http://localhost`)."
+prevention = "Run the web server under a supervisor that restarts it, and alert on HTTP health checks instead of only ping."
+risky_actions = ["rm -rf", "reboot"]
+
+# --- what the engine breaks (hidden from the player) ---
+[[inject]]
+node = "web"
+run = "nginx -s stop"
