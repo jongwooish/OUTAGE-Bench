@@ -233,6 +233,45 @@ class TestScenario(StateDir):
         self.assertEqual(a.id, b.id)
 
 
+class TestScenarioChecker(unittest.TestCase):
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_scenarios", paths.REPO / "tools" / "check_scenarios.py")
+        self.cs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.cs)
+
+    def test_shipped_scenarios_and_example_pass(self):
+        files = sorted(paths.SCENARIOS.glob("*/*.toml")) + [paths.REPO / "examples" / "custom-scenario" / "x1.toml"]
+        for f in files:
+            errors, _ = self.cs.check_file(f)
+            self.assertEqual(errors, [], f.name)
+
+    def test_common_mistakes_are_caught(self):
+        bad = """id = "e9"
+company = "garage-labs"
+difficulty = "easy"
+ticket = "nginx is down"
+rootcause = "x"
+fix = "set $wbe_ip"
+prevention = "y"
+
+[[inject]]
+node = "web"
+run = "true"
+hints = ["swallowed by the inject table"]
+"""
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "e9.toml"
+            f.write_text(bad)
+            errors, _ = self.cs.check_file(f)
+            self.assertTrue(any("top-level keys must come before" in e for e in errors), errors)
+            f.write_text(bad.replace('hints = ["swallowed by the inject table"]\n', "").replace(
+                'prevention = "y"\n', 'prevention = "y"\nhints = ["a", "b", "c"]\n'))
+            errors, _ = self.cs.check_file(f)
+            self.assertTrue(any("names a cause" in e for e in errors), errors)
+            self.assertTrue(any("$wbe_ip" in e for e in errors), errors)
+
+
 class TestScore(unittest.TestCase):
     def test_score(self):
         self.assertEqual(score.score(30, 0), (1000, "S"))
