@@ -115,4 +115,30 @@ Start again from a clean state: `bash lab/02-smoke-test/deploy.sh` (it redeploys
 bash lab/02-smoke-test/destroy.sh
 ```
 
+## Step 8 · Your first company: Garage Labs
+
+```
+[pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
+ office LAN        router  switch ├── [dns] 10.0.2.53  BIND9 (garage.lan)
+                                  └── [db]  10.0.2.20  PostgreSQL
+```
+
+```bash
+./outage lab up garage-labs           # first time: pulls 4 images (a few minutes)
+```
+
+Expected: `Health: 4/4`.
+
+Play one scenario. Run the commands **one at a time** — wait until each one finishes:
+
+```bash
+./outage play garage-labs --level easy
+./outage check                         # shows which checks are red
+./outage shell pc1                     # investigate, then fix it
+./outage hint                          # only if you are stuck (−150)
+./outage check                         # RECOVERED! → score and rank
+./outage report                        # postmortem: cause, fix, prevention
+./outage lab down
+```
+
 Something went wrong? → [08 Troubleshooting](../../docs/08-Troubleshooting/README.md)
