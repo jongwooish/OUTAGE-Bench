@@ -1,0 +1,167 @@
+"""A virtual company: render its files, deploy it with containerlab, check its health."""
+import string
+import time
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import paths
+
+
+def fill(text, values, strict=False):
+    """Fill $name placeholders. Strict mode fails on unknown names (config files);
+    lenient mode keeps unknown $names such as shell variables (commands)."""
+    t = string.Template(text)
+    return t.substitute(values) if strict else t.safe_substitute(values)
+
+
+@dataclass
+class Check:
+    name: str
+    node: str
+    run: str
+    expect: str | None = None
+    contains: str | None = None
+
+    def passed(self, result):
+        out = result.out.strip()
+        if self.expect is not None:
+            return out == self.expect.strip()
+        if self.contains is not None:
+            return self.contains in out
+        return result.ok
+
+
+@dataclass
+class Company:
+    name: str
+    title: str
+    description: str
+    lab: str
+    folder: Path
+    topology: str
+    vars: dict
+    files: dict
+    setup: list
+    health: list = field(default_factory=list)
+    shell_nodes: list = field(default_factory=list)
+
+    # --- naming -------------------------------------------------------------
+    def container(self, node):
+        return f"clab-{self.lab}-{node}"
+
+    @property
+    def run_dir(self):
+        return paths.RUN / self.name
+
+    @property
+    def topo_file(self):
+        return self.run_dir / "topology.clab.yml"
+
+    def values(self, extra=None):
+        v = dict(self.vars)
+        v["run"] = str(self.run_dir)
+        if extra:
+            v.update(extra)
+        return v
+
+    # --- build --------------------------------------------------------------
+    def render(self, extra=None):
+        """Write topology and config files into the run folder."""
+        values = self.values(extra)
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        topo = (self.folder / self.topology).read_text(encoding="utf-8")
+        self.topo_file.write_text(fill(topo, values, strict=True), encoding="utf-8")
+        for src, dst in self.files.items():
+            text = (self.folder / "config" / src).read_text(encoding="utf-8")
+            target = self.run_dir / fill(dst, values, strict=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(fill(text, values, strict=True), encoding="utf-8")
+        return self.topo_file
+
+    def deploy(self, runner, extra=None):
+        runner.require("docker", "containerlab", "nsenter")
+        self.render(extra)
+        r = runner.host(["containerlab", "deploy", "-t", str(self.topo_file), "--reconfigure"], live=True)
+        if not r.ok:
+            raise RuntimeError("containerlab deploy failed")
+        self.configure(runner, extra)
+
+    def destroy(self, runner):
+        if not self.topo_file.exists():
+            return
+        runner.host(["containerlab", "destroy", "-t", str(self.topo_file), "--cleanup"], live=True)
+
+    def configure(self, runner, extra=None):
+        values = self.values(extra)
+        for step in self.setup:
+            node, cmd = step["node"], fill(step["run"], values)
+            c = self.container(node)
+            r = runner.ns(c, cmd) if step.get("type", "exec") == "ns" else runner.exec(c, cmd)
+            if not r.ok:
+                raise RuntimeError(f"setup failed on {node}: {cmd}\n{r.err.strip()}")
+
+    def is_up(self, runner):
+        nodes = {s["node"] for s in self.setup} | {c.node for c in self.health}
+        return bool(nodes) and all(runner.running(self.container(n)) for n in nodes)
+
+    # --- health -------------------------------------------------------------
+    def checks(self, extra=None):
+        values = self.values(extra)
+        return [
+            Check(
+                name=fill(c.name, values),
+                node=c.node,
+                run=fill(c.run, values),
+                expect=fill(c.expect, values) if c.expect is not None else None,
+                contains=fill(c.contains, values) if c.contains is not None else None,
+            )
+            for c in self.health
+        ]
+
+    def run_checks(self, runner, extra=None, checks=None):
+        results = []
+        for c in checks if checks is not None else self.checks(extra):
+            try:
+                r = runner.exec(self.container(c.node), c.run, timeout=20)
+                results.append((c, c.passed(r)))
+            except RuntimeError:
+                results.append((c, False))
+        return results
+
+    def wait_healthy(self, runner, timeout=120, interval=3, extra=None, sleep=time.sleep):
+        deadline = time.monotonic() + timeout
+        while True:
+            results = self.run_checks(runner, extra)
+            if all(ok for _, ok in results):
+                return True, results
+            if time.monotonic() >= deadline:
+                return False, results
+            sleep(interval)
+
+
+def load(name):
+    folder = paths.COMPANIES / name
+    f = folder / "company.toml"
+    if not f.exists():
+        raise FileNotFoundError(f"unknown company: {name} (see: outage list)")
+    d = tomllib.loads(f.read_text(encoding="utf-8"))
+    return Company(
+        name=d["name"],
+        title=d.get("title", d["name"]),
+        description=d.get("description", ""),
+        lab=d["lab"],
+        folder=folder,
+        topology=d.get("topology", "topology.clab.yml"),
+        vars=d.get("vars", {}),
+        files=d.get("files", {}),
+        setup=d.get("setup", []),
+        health=[Check(**h) for h in d.get("health", [])],
+        shell_nodes=d.get("shell_nodes", []),
+    )
+
+
+def available():
+    if not paths.COMPANIES.exists():
+        return []
+    return sorted(p.name for p in paths.COMPANIES.iterdir() if (p / "company.toml").exists())
