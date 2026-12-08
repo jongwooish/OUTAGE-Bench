@@ -1,0 +1,13 @@
+$$TTL 300
+@       IN SOA  ns.$domain. admin.$domain. (
+                2026120801 ; serial
+                3600       ; refresh
+                600        ; retry
+                86400      ; expire
+                300 )      ; negative cache TTL
+@       IN NS   ns.$domain.
+ns      IN A    $dns_ip
+gw      IN A    $gw_server
+web     IN A    $web_ip
+db      IN A    $db_ip
+pc1     IN A    $pc1_ip
