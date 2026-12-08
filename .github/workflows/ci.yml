@@ -15,7 +15,7 @@ jobs:
 
       - name: Shell scripts (shellcheck)
         run: |
-          files=$(git ls-files '*.sh')
+          files="$(git ls-files '*.sh') outage"
           if [ -n "$files" ]; then shellcheck -S warning $files; fi
 
       - name: YAML files parse
@@ -37,3 +37,6 @@ jobs:
 
       - name: Docs (6 languages + links)
         run: python3 tools/check_docs.py
+
+      - name: Engine unit tests (no Docker needed)
+        run: python3 -m unittest discover -s tests -t . -v
