@@ -38,5 +38,8 @@ jobs:
       - name: Docs (6 languages + links)
         run: python3 tools/check_docs.py
 
+      - name: Scenario files
+        run: python3 tools/check_scenarios.py data/scenarios/*/*.toml examples/custom-scenario/*.toml
+
       - name: Engine unit tests (no Docker needed)
         run: python3 -m unittest discover -s tests -t . -v
