@@ -16,9 +16,12 @@ class FakeLab:
     def __init__(self):
         self.nginx_up = True
         self.calls = []
+        self.generation = 1          # bumps when the lab is rebuilt
 
     def host(self, argv, timeout=600, root=True, live=False):
         self.calls.append(("host", argv))
+        if argv[:2] == ["docker", "inspect"]:
+            return Result(0, f"id-{self.generation}\n")
         return Result(0, "")
 
     def require(self, *tools):
@@ -207,6 +210,16 @@ class TestGame(StateDir):
         lab = FakeLab()
         _, out = self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
         self.assertNotIn("nginx", out)
+
+    def test_rebuilt_lab_is_not_a_recovery(self):
+        lab = FakeLab()
+        self.run_cli("play", "garage-labs", "--scenario", "e1", lab=lab)
+        lab.generation += 1      # someone ran lab reset
+        lab.nginx_up = True      # ...so everything looks healthy again
+        rc, out = self.run_cli("check", lab=lab)
+        self.assertEqual(rc, 1)
+        self.assertIn("does not count", out)
+        self.assertEqual(session.load().status, "void")
 
     def test_unknown_company(self):
         rc, out = self.run_cli("play", "nowhere", lab=FakeLab())
