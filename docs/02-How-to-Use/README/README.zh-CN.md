@@ -2,9 +2,37 @@
 
 # 02 · 使用方法
 
-> 🚧 标记为 *计划* 的命令将在 v0.1 开发期间加入。
+> 🚧 标为 *计划中* 的命令会在 v0.1 开发期间加入。所有命令都请在仓库目录(`~/OUTAGE-Bench`)中 **逐行** 执行。
 
-## 现在可用
+## 现在可用 — `outage` 命令
+
+| 命令 | 作用 |
+|---|---|
+| `./outage list` | 列出公司和场景 (只显示工单，不显示原因) |
+| `./outage lab up [company]` | 搭建虚拟公司并等待其恢复正常 |
+| `./outage lab down` · `lab reset` · `lab status` | 删除 · 干净地重建 · 查看状态 |
+| `./outage play <company> --level easy\|normal\|hard` | 重置公司，注入该难度的故障并显示工单 |
+| `./outage play <company> --scenario e1 --seed 42` | 玩指定的一个场景；相同种子得到相同的游戏 |
+| `./outage check` | 询问判分器是否已恢复 (显示仍为红色的检查项) |
+| `./outage hint` | 查看下一条提示 (每条 −150 分) |
+| `./outage giveup` | 结束游戏并查看根本原因 |
+| `./outage report` | 查看最近一次结束的游戏的事后复盘 |
+| `./outage shell <node>` | 在节点上打开 shell (pc1, gw, sw, web, dns, db) |
+| `./outage status` | 查看当前游戏 |
+
+### 计分
+
+| 规则 | 值 |
+|---|---|
+| 起始 | 1000 分 |
+| 免扣分时间 | 🟢 easy 5 分钟 · 🟡 normal 10 分钟 · 🔴 hard 15 分钟 |
+| 超过之后 | 每 2 秒 −1 分 |
+| 每条提示 | −150 分 |
+| 等级 | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D 更低 · F 放弃 |
+
+如果游戏中重建了实验环境(`lab up` / `lab reset`)，本局无效。
+
+## 实验环境基础 (v0.0)
 
 | 命令 | 作用 |
 |---|---|
@@ -15,16 +43,11 @@
 | `bash lab/03-first-outage/break.sh` | 开始练习故障 |
 | `bash lab/03-first-outage/check.sh` | 检查修复结果并显示用时 |
 
-## 计划 (v0.1)
+## 计划中 (v0.1)
 
 | 命令 | 作用 |
 |---|---|
-| `outage lab up <公司>` | 启动一家虚拟公司 |
-| `outage play <公司> --level easy` | 进行一个场景 |
-| `outage play --random` | 随机出警：不知道是哪家公司、什么故障就开始 |
-| `outage hint` | 显示下一条提示 (扣分) |
-| `outage check` | 让评分器检查是否已修复 |
-| `outage report` | 显示复盘报告 |
+| `outage play --random` | 随机出动：不知道是哪家公司、什么故障 |
 | `outage model add` | 用向导添加 AI 模型 (无需编程) |
-| `outage bench --pick` | 选择最多 10 个模型并运行基准测试 |
-| `outage web` | 在浏览器中打开网页界面 |
+| `outage bench --pick` | 最多选择 10 个模型运行基准测试 |
+| `outage web` | 在浏览器中打开 Web 界面 |
