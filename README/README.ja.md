@@ -107,3 +107,42 @@ AI 参加者は **隔離された仮想の会社の中だけ** でコマンド�
 ## 📄 ライセンス
 
 [MIT](../LICENSE)
+
+## 📝 Issue の書き方
+
+バグを見つけた、シナリオのアイデアがある、テストしてほしいモデルがある — Issue を作っていただけると大きな助けになります。
+
+**1. まず検索する。** [既存の Issue](https://github.com/jongwooish/OUTAGE-Bench/issues) に同じ内容がないか確認してください。
+
+**2. 合ったフォームを選ぶ。** **Issues → New issue** から1つ選びます。
+
+| フォーム | こんなとき |
+|---|---|
+| 🐞 Bug report | ドキュメントどおりにしても動かないとき |
+| 🧩 Scenario idea | 障害シナリオを提案したいとき |
+| 🤖 Model test request | テストしたいモデルがあるが自分では実行できないとき |
+| 📊 Result submission | ベンチマークの結果をリーダーボードに載せたいとき |
+| 🧑‍💻 Human record | 自分の記録を人のリーグに載せたいとき |
+
+**3. タイトルは分かりやすく。** `[領域] 何が起きたか` — 例: `[lab/02-smoke-test] verify.sh で OSPF が Full にならない`
+
+**4. 再現に必要な情報を書く** (バグの場合):
+- 実行したコマンドとエラーメッセージの **全文** (スクリーンショットだけでなくテキストもコピーしてください)
+- 本来どうなると思っていたか
+- 環境:
+
+```bash
+grep PRETTY_NAME /etc/os-release
+nproc; free -h | head -n2
+docker --version
+containerlab version | head -n 8
+```
+
+**5. 役立つならスクリーンショットを添付。** 個人情報は先にぼかしてください。
+
+**6. 1つの Issue に1つの問題。** 別々の問題が2つ → Issue も2つ。
+
+> ⚠️ API キー、パスワード、トークン、自分のネットワークの実際の IP は **絶対に貼り付けないでください。** ラボのアドレス (例: `10.0.12.1`) は問題ありません。
+> セキュリティの問題は公開 Issue にせず、[SECURITY.md](../.github/SECURITY.md) をご覧ください。
+
+詳しくは: [Issue ガイド](../.github/issue-guide/README/README.ja.md)
