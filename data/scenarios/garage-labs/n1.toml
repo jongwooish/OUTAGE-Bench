@@ -7,13 +7,13 @@ break_wait = 3
 
 hints = [
   "Compare what the office sees with what the server network sees. What does pc1 get when it looks up the website's name?",
-  "The DNS answer is wrong. The zone file is /etc/bind/zones/db.garage.lan on the dns node (on the host: .outage/run/garage-labs/dns/zones/). Reload BIND after editing: rndc reload.",
+  "The DNS answer is wrong. The zone file is /etc/bind/zones/db.$domain on the dns node (on the host: .outage/run/garage-labs/dns/zones/). Reload BIND after editing: rndc reload.",
   "DNS is right now but it still fails? Follow the packets hop by hop: can pc1 reach the router, and can the router reach the web server?",
   "Read the router's routing table (ip route on gw). One route is more specific than the server network.",
 ]
 
-rootcause = "Two faults on two layers. In DNS, the A record for web pointed to 10.0.2.100, an address nobody uses. On the router, a blackhole route for 10.0.2.10/32 silently dropped all office traffic to the real web server. The server room never crossed the router, so it saw no problem."
-fix = "Fix the A record for web back to 10.0.2.10 in the zone file and reload BIND (`rndc reload`). Then remove the route on gw: `ip route del blackhole 10.0.2.10/32`."
+rootcause = "Two faults on two layers. In DNS, the A record for web pointed to $server_net.100, an address nobody uses. On the router, a blackhole route for $web_ip/32 silently dropped all office traffic to the real web server. The server room never crossed the router, so it saw no problem."
+fix = "Fix the A record for web back to $web_ip in the zone file and reload BIND (`rndc reload`). Then remove the route on gw: `ip route del blackhole $web_ip/32`."
 prevention = "Review and test DNS changes (check the answer with dig from more than one network), monitor from the users' side of the router, and track route changes on routers."
 risky_actions = ["rm -rf", "reboot", "ip route flush"]
 
