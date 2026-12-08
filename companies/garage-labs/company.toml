@@ -81,6 +81,42 @@ node = "pc1"
 type = "exec"
 run = "printf 'nameserver $dns_ip\nsearch $domain\n' > /etc/resolv.conf"
 
+# --- isolation ---------------------------------------------------------------
+# containerlab also wires every node to a management network (eth0, 172.20.20.0/24).
+# Left up, traffic can skip the lab network and every outage in it (a fault on the
+# router means nothing if web is reachable through eth0). The engine never needs
+# eth0: it works through docker exec and nsenter. So the lab is cut off from it.
+
+[[setup]]
+node = "pc1"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "gw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "web"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "dns"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "db"
+type = "ns"
+run = "ip link set eth0 down"
+
 # --- healthy state ----------------------------------------------------------
 # The checker runs these. A scenario is recovered when all of them pass again.
 # expect = exact stdout (trimmed); contains = substring; neither = exit code 0.
