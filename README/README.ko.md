@@ -63,15 +63,23 @@ bash lab/02-smoke-test/verify.sh        # 기대 결과: PASS 6 / FAIL 0
 bash lab/03-first-outage/break.sh       # 첫 장애
 ```
 
+그다음 첫 가상 회사를 만들고 플레이해요.
+
+```bash
+./outage lab up garage-labs            # 기대 결과: Health 4/4
+./outage play garage-labs --level easy # 티켓 도착
+./outage check                         # 고쳐졌나?
+```
+
 단계별 안내: [Configuration](../docs/06-Configuration/README/README.ko.md)
 
 ## 🗺 로드맵
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| M0 | 레포 뼈대, 랩 기반 | 🟢 진행 중 |
-| M1 | 랩 엔진 + Garage Labs + 사람용 CLI | ⬜ |
-| M2 | 시나리오 형식, 시드, 채점, 포스트모템 + 시나리오 5개 | ⬜ |
+| M0 | 레포 뼈대, 랩 기반 | ✅ 완료 |
+| M1 | 랩 엔진 + Garage Labs + 사람용 CLI | ✅ 완료 |
+| M2 | 시나리오 형식, 시드, 채점, 포스트모템 + 시나리오 5개 | 🟢 진행 중 |
 | M3 | AI 연결(MCP), 설정 마법사, 로컬 AI 자동 찾기, 최대 10개 선택 | ⬜ |
 | M4 | 웹 화면, 결과 제출, 리더보드, 리플레이 뷰어 | ⬜ |
 | M5 | 나머지 회사 3곳 + 시나리오 15개 + 진짜 알람 | ⬜ |
