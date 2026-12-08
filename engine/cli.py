@@ -62,6 +62,7 @@ def cmd_list(args, runner):
 def cmd_lab(args, runner):
     c = current_company(args.company)
     if args.action in ("up", "reset"):
+        c.use_seed(None)    # the plain company; games pick their own seed
         say(f"==> Building {c.title} (this can take a minute the first time)")
         c.deploy(runner)
         say("==> Waiting for services")
@@ -98,7 +99,9 @@ def cmd_play(args, runner):
     if old and old.status == "running":
         say(f"(replacing the unfinished game {old.company}/{old.scenario})")
 
-    if args.no_reset and c.is_up(runner):
+    c.use_seed(seed)
+    sc = sc.filled(c.values())
+    if args.no_reset and c.is_up(runner) and c.lab_seed() == seed:
         say(f"==> Using the running {c.title}")
     else:
         say(f"==> Resetting {c.title} to a clean state")
@@ -150,11 +153,12 @@ def cmd_check(args, runner):
     s = session.load()
     if not s or s.status != "running":
         c = current_company(args.company)
+        c.use_seed(c.lab_seed())
         say(f"No game in progress - checking {c.title} health:")
         print_health(c.run_checks(runner))
         return 0
-    c = company.load(s.company)
-    sc = scenario.pick(s.company, s.scenario)
+    c = company.load(s.company).use_seed(s.seed)
+    sc = scenario.pick(s.company, s.scenario).filled(c.values())
     if s.lab_id and c.lab_id(runner) != s.lab_id:
         # A rebuilt lab is healthy again without anyone fixing it - that is not a recovery.
         s.finished_at = time.time()
@@ -193,7 +197,8 @@ def cmd_hint(args, runner):
     s = _running_session()
     if not s:
         return 1
-    sc = scenario.pick(s.company, s.scenario)
+    c = company.load(s.company).use_seed(s.seed)
+    sc = scenario.pick(s.company, s.scenario).filled(c.values())
     if s.hints_used >= len(sc.hints):
         say("No more hints. You can do it - or: ./outage giveup")
         return 0
@@ -209,8 +214,8 @@ def cmd_giveup(args, runner):
     s = _running_session()
     if not s:
         return 1
-    c = company.load(s.company)
-    sc = scenario.pick(s.company, s.scenario)
+    c = company.load(s.company).use_seed(s.seed)
+    sc = scenario.pick(s.company, s.scenario).filled(c.values())
     s.finished_at = time.time()
     s.status = "gave_up"
     s.points, s.rank = score(s.elapsed(), s.hints_used, recovered=False)
