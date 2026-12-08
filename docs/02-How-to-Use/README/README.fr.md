@@ -2,29 +2,52 @@
 
 # 02 · Utilisation
 
-> 🚧 Les commandes marquées *prévu* arrivent pendant le développement de la v0.1.
+> 🚧 Les commandes marquées *prévu* arrivent pendant le développement de la v0.1. Lancez chaque commande depuis le dossier du dépôt (`~/OUTAGE-Bench`), **une ligne à la fois**.
 
-## Disponible maintenant
+## Disponible maintenant — la commande `outage`
 
-| Commande | Rôle |
+| Commande | Ce qu'elle fait |
+|---|---|
+| `./outage list` | liste les entreprises et les scénarios (seulement les tickets, jamais les causes) |
+| `./outage lab up [company]` | construit une entreprise virtuelle et attend qu'elle soit saine |
+| `./outage lab down` · `lab reset` · `lab status` | la supprime · la reconstruit proprement · affiche son état |
+| `./outage play <company> --level easy\|normal\|hard` | réinitialise l'entreprise, casse quelque chose à ce niveau, affiche le ticket |
+| `./outage play <company> --scenario e1 --seed 42` | joue un scénario précis ; la même graine donne la même partie |
+| `./outage check` | demande au correcteur : rétabli ? (affiche les vérifications encore rouges) |
+| `./outage hint` | affiche l'indice suivant (−150 points chacun) |
+| `./outage giveup` | termine la partie et affiche la cause |
+| `./outage report` | affiche le postmortem de la dernière partie terminée |
+| `./outage shell <node>` | ouvre un shell sur un nœud (pc1, gw, sw, web, dns, db) |
+| `./outage status` | affiche la partie en cours |
+
+### Score
+
+| Règle | Valeur |
+|---|---|
+| Départ | 1000 points |
+| Temps gratuit | 🟢 easy 5 min · 🟡 normal 10 min · 🔴 hard 15 min |
+| Ensuite | −1 point toutes les 2 secondes |
+| Chaque indice | −150 points |
+| Rang | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D en dessous · F abandon |
+
+Si le laboratoire est reconstruit pendant une partie (`lab up` / `lab reset`), la partie ne compte pas.
+
+## Bases du laboratoire (v0.0)
+
+| Commande | Ce qu'elle fait |
 |---|---|
 | `bash lab/01-host-setup/setup-host.sh` | installe Docker et containerlab |
 | `bash lab/02-smoke-test/deploy.sh` | démarre deux routeurs virtuels |
-| `bash lab/02-smoke-test/verify.sh` | vérifie le laboratoire (attendu PASS 6 / FAIL 0) |
+| `bash lab/02-smoke-test/verify.sh` | vérifie le laboratoire (attendu : PASS 6 / FAIL 0) |
 | `bash lab/02-smoke-test/destroy.sh` | supprime le laboratoire |
 | `bash lab/03-first-outage/break.sh` | lance la panne d'entraînement |
-| `bash lab/03-first-outage/check.sh` | vérifie votre réparation et affiche le temps |
+| `bash lab/03-first-outage/check.sh` | vérifie votre correction et affiche le temps |
 
 ## Prévu (v0.1)
 
-| Commande | Rôle |
+| Commande | Ce qu'elle fera |
 |---|---|
-| `outage lab up <entreprise>` | démarrer une entreprise virtuelle |
-| `outage play <entreprise> --level easy` | jouer un scénario |
-| `outage play --random` | intervention au hasard : entreprise et panne inconnues |
-| `outage hint` | afficher l'indice suivant (coûte des points) |
-| `outage check` | demander au correcteur si c'est réparé |
-| `outage report` | afficher le post-mortem |
-| `outage model add` | ajouter un modèle d'IA avec un assistant (sans coder) |
-| `outage bench --pick` | choisir jusqu'à 10 modèles et lancer le benchmark |
-| `outage web` | ouvrir l'écran web dans le navigateur |
+| `outage play --random` | intervention aléatoire : entreprise et panne inconnues |
+| `outage model add` | ajoute un modèle d'IA avec un assistant (sans code) |
+| `outage bench --pick` | choisit jusqu'à 10 modèles et lance le benchmark |
+| `outage web` | ouvre l'écran web dans votre navigateur |
