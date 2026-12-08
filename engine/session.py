@@ -12,13 +12,14 @@ class Session:
     scenario: str
     seed: int
     started_at: float
-    status: str = "running"         # running | recovered | gave_up
+    status: str = "running"         # running | recovered | gave_up | void
     hints_used: int = 0
     finished_at: float | None = None
     points: int | None = None
     rank: str | None = None
     report: str | None = None
     events: list = field(default_factory=list)
+    lab_id: str = ""                # container IDs when the outage was injected
 
     def log(self, kind, msg, now=None):
         self.events.append({"t": now if now is not None else time.time(), "type": kind, "msg": msg})
