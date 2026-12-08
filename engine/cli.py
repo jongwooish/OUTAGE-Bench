@@ -224,6 +224,9 @@ def cmd_giveup(args, runner):
 
 def cmd_report(args, runner):
     s = session.load()
+    if s and s.status == "running":
+        say(f"The game {s.company}/{s.scenario} is still running - the postmortem is written when it ends.")
+        return 1
     path = s.report if s and s.report else None
     if not path:
         files = sorted(paths.REPORTS.glob("*.md")) if paths.REPORTS.exists() else []
