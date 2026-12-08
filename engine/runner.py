@@ -69,9 +69,11 @@ class Runner:
         """Run a shell command on the host inside the container's network namespace."""
         return self.host(["nsenter", "-t", self.pid(container), "-n", "sh", "-c", cmd], timeout=timeout)
 
-    def interactive(self, container, shell="sh"):
-        argv = self.sudo + ["docker", "exec", "-it", container, shell]
-        os.execvp(argv[0], argv)
+    def interactive(self, container, shell="sh", env=None):
+        """Open an interactive shell and wait until the player leaves it."""
+        flags = [f"--env={k}={v}" for k, v in (env or {}).items()]
+        argv = self.sudo + ["docker", "exec", "-it"] + flags + [container, shell]
+        return subprocess.call(argv)
 
 
 def quote(s):
