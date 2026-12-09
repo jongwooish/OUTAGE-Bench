@@ -17,3 +17,4 @@ Les changements notables sont consignés ici. Les versions sont publiées sous f
 - Plans d'adressage et domaines tirés d'une graine, temps gratuit par difficulté, vérifications de scénario cachées.
 - Enregistreur de commandes (`outage shell`, `outage run`) et −100 points par commande risquée.
 - `tools/check_scenarios.py` et `examples/custom-scenario`.
+- Benchmark IA : quatre outils, boucle d'agent, connexions compatibles OpenAI / Anthropic / Gemini, assistant de modèles, détection d'IA locale, `bench --pick` (jusqu'à 10), résultats JSON, serveur MCP.
