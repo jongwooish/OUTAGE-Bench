@@ -329,6 +329,21 @@ def cmd_bench(args, runner):
     return 0
 
 
+def cmd_mcp(args, runner):
+    from bench import mcp_server
+    play = None
+    if args.play:
+        play = {"company_name": args.play, "scenario_id": args.scenario, "level": args.level, "seed": args.seed}
+    try:
+        mcp_server.serve(runner, play=play)
+    except game.GameError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
 # --- parser ------------------------------------------------------------------
 def build_parser():
     p = argparse.ArgumentParser(prog="outage", description="OUTAGE-Bench: break a virtual company, then fix it.")
@@ -384,6 +399,13 @@ def build_parser():
     be.add_argument("--max-minutes", type=int, default=30)
     be.add_argument("-y", "--yes", action="store_true", help="do not ask before starting")
     be.set_defaults(fn=cmd_bench)
+
+    mc = sub.add_parser("mcp", help="serve the four tools over MCP (stdio) for outside agents")
+    mc.add_argument("--play", metavar="COMPANY", help="start a game first, e.g. garage-labs")
+    mc.add_argument("--scenario")
+    mc.add_argument("--level", choices=["easy", "normal", "hard"])
+    mc.add_argument("--seed", type=int)
+    mc.set_defaults(fn=cmd_mcp)
 
     sh = sub.add_parser("shell", help="open a shell on a node")
     sh.add_argument("node")
