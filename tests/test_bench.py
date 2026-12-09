@@ -180,7 +180,8 @@ class TestModels(BenchDir):
         self.assertEqual(found[0].base_url, "http://localhost:11434/v1")
 
     def test_wizard_adds_a_model_from_the_list(self):
-        answers = iter(["7", "2", ""])      # ollama, second model, default name
+        ollama = str(list(models.PRESETS).index("ollama") + 1)
+        answers = iter([ollama, "2", ""])   # ollama, second model, default name
         def http(url, body, headers, **kw):
             return {"data": [{"id": "llama-a"}, {"id": "qwen-b"}]}
         m = wizard.add_model(inp=lambda p: next(answers), out=lambda *a: None,
@@ -249,6 +250,12 @@ class TestProviders(StateDir):
         self.assertEqual(p.contents[-1]["parts"][0]["thoughtSignature"], "abc")   # sent back unchanged
         p.add_results([(r.calls[0], "ticket")])
         self.assertEqual(p.contents[-1]["parts"][0]["functionResponse"]["name"], "read_ticket")
+
+    def test_github_models_list_comes_from_the_catalog(self):
+        http, sent = self.fake([{"id": "openai/gpt-4.1"}, {"id": "meta/llama-4"}])
+        p = providers.make("openai", "x", "t", "https://models.github.ai/inference", http=http)
+        self.assertEqual(p.list_models(), ["meta/llama-4", "openai/gpt-4.1"])
+        self.assertEqual(sent["url"], "https://models.github.ai/catalog/models")
 
     def test_unknown_style(self):
         with self.assertRaises(providers.ProviderError):
