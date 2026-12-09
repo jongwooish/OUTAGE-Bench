@@ -273,3 +273,45 @@ class TestBenchCommand(BenchDir):
             rc, out = self.run_cli("bench", "--model", "Claude Opus 5.5", "-y", lab=BenchLab())
         self.assertEqual(rc, 2)
         self.assertIn("ANTHROPIC_API_KEY", out)
+
+
+class TestMCP(BenchDir):
+    def talk(self, lab, *messages, play=None):
+        import io
+        from bench import mcp_server
+        inp = io.StringIO("".join(json.dumps(m) + "\n" for m in messages))
+        out = io.StringIO()
+        mcp_server.serve(lab, inp=inp, out=out, play=play)
+        return [json.loads(line) for line in out.getvalue().splitlines()]
+
+    def test_handshake_and_tool_list(self):
+        replies = self.talk(BenchLab(),
+                            {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
+                            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                            {"jsonrpc": "2.0", "id": 3, "method": "nope"})
+        self.assertEqual(len(replies), 3)                      # no reply to the notification
+        self.assertEqual(replies[0]["result"]["protocolVersion"], "2025-06-18")
+        self.assertEqual([t["name"] for t in replies[1]["result"]["tools"]], tools.NAMES)
+        self.assertEqual(replies[2]["error"]["code"], -32601)
+
+    def test_an_agent_plays_over_mcp(self):
+        lab = BenchLab()
+        call = lambda i, name, args: {"jsonrpc": "2.0", "id": i, "method": "tools/call",
+                                      "params": {"name": name, "arguments": args}}
+        replies = self.talk(lab,
+                            call(1, "read_ticket", {}),
+                            call(2, "run_command", {"node": "web", "command": "nginx"}),
+                            call(3, "read_alerts", {}),
+                            call(4, "submit_report", {"rootcause": "nginx stopped", "fix": "started it"}),
+                            play={"company_name": "garage-labs", "scenario_id": "e1", "seed": 4})
+        texts = [r["result"]["content"][0]["text"] for r in replies]
+        self.assertIn("Ticket from the user", texts[0])
+        self.assertIn("recovered", texts[2])
+        self.assertEqual(session.load().status, "recovered")
+        self.assertIn("web$ nginx", [e["msg"] for e in session.load().events])
+
+    def test_no_game_is_a_tool_error(self):
+        replies = self.talk(BenchLab(), {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                         "params": {"name": "read_ticket", "arguments": {}}})
+        self.assertTrue(replies[0]["result"]["isError"])
