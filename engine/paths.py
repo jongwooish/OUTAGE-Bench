@@ -8,6 +8,7 @@ STATE = REPO / ".outage"            # local state, never committed (see .gitigno
 RUN = STATE / "run"                 # rendered lab files, one folder per company
 REPORTS = STATE / "reports"         # postmortems
 SESSION = STATE / "session.json"    # the current game
+BENCH = STATE / "bench"             # AI runs: results/ (JSON) and logs/ (transcripts)
 
 
 def ensure_state_dirs():
