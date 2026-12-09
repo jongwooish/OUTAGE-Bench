@@ -17,3 +17,4 @@ Aquí se registran los cambios importantes. Las versiones se publican como GitHu
 - Planes de direcciones y dominios por semilla, tiempo libre por dificultad, comprobaciones ocultas de escenario.
 - Registro de comandos (`outage shell`, `outage run`) y −100 puntos por comando peligroso.
 - `tools/check_scenarios.py` y `examples/custom-scenario`.
+- Benchmark de IA: cuatro herramientas, bucle de agente, conexiones compatibles con OpenAI / Anthropic / Gemini, asistente de modelos, detección de IA local, `bench --pick` (hasta 10), resultados JSON, servidor MCP.
