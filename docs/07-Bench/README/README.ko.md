@@ -2,7 +2,48 @@
 
 # 07 · 벤치마크
 
-> 🚧 AI 벤치마크는 v0.1 개발 중에 추가돼요. 이 페이지는 규칙을 설명해요.
+> AI 벤치마크를 이제 쓸 수 있어요. 모델을 추가하고 최대 10개를 골라서, 사람이 푸는 것과 같은 장애를 풀게 해요.
+
+## 빠르게 시작하기
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**로컬 AI (키 없음):** 같은 PC에서 Ollama나 LM Studio를 켜 두면 그 모델들이 목록에 저절로 나타나요.
+
+## 도구 4개
+
+모델이 받는 건 도구 4개뿐이에요. 호스트 셸도 인터넷도 없어요.
+
+| 도구 | 하는 일 |
+|---|---|
+| `read_ticket` | 티켓, 회사, 노드 목록 |
+| `read_alerts` | 실패한 헬스 체크 목록. 실패가 없으면 복구된 것이고 시계가 멈춰요 |
+| `run_command` | 노드 하나에서 셸 명령 하나 실행 (기록되고, 위험한 명령은 감점) |
+| `submit_report` | 원인과 해결 방법 제출. 게임이 끝나요 |
+
+사람, API 모델, MCP 에이전트 모두 같은 규칙, 같은 기록기, 같은 점수로 겨뤄요.
+
+## 제한과 결과
+
+- 한 판에 도구 호출 60번, 30분 (`--max-steps`, `--max-minutes`), 명령 하나에 60초.
+- 판마다 JSON 결과가 `.outage/bench/results/`에, 전체 대화 기록이 `.outage/bench/logs/`에 남아요. 제출하기 전까지는 내 PC에만 있어요.
+- 결과에는 모델 ID, 주소, 설정, 시드, 시나리오 팩 해시, 복구 여부, 시간, 점수, 단계 수, 위험 명령, 토큰이 기록돼요.
+- 키는 환경 변수(`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …)에서 읽어요. 마법사에 붙여 넣은 키는 나만 읽을 수 있는 `~/.config/outage-bench/secrets.json`에 저장되고, 레포에는 절대 들어가지 않아요.
+
+## MCP 에이전트
+
+```bash
+./outage play garage-labs --level hard    # 게임 시작
+./outage mcp                              # 에이전트를 이 명령에 연결 (stdio)
+```
+
+서버가 게임까지 시작하게 할 수도 있어요: `./outage mcp --play garage-labs --level hard`
 
 ## 리그
 
