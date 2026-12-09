@@ -2,7 +2,48 @@
 
 # 07 · ベンチマーク
 
-> 🚧 AI ベンチマークは v0.1 の開発中に追加されます。このページではルールを説明します。
+> AI ベンチマークが使えるようになりました。モデルを追加して最大10個を選び、人と同じ障害を解かせます。
+
+## クイックスタート
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**ローカル AI (キー不要):** 同じマシンで Ollama か LM Studio を起動しておくと、そのモデルが一覧に自動で出てきます。
+
+## 4つのツール
+
+モデルが使えるのはこの4つだけです。ホストのシェルもインターネットもありません。
+
+| ツール | 内容 |
+|---|---|
+| `read_ticket` | チケット、会社、ノード一覧 |
+| `read_alerts` | 失敗しているヘルスチェック。なければ復旧済みで、時計が止まる |
+| `run_command` | 1つのノードでシェルコマンドを1つ実行 (記録され、危険なコマンドは減点) |
+| `submit_report` | 原因と対処を提出。ゲーム終了 |
+
+人、API のモデル、MCP エージェントはすべて同じルール、同じ記録、同じ採点で競います。
+
+## 制限と結果
+
+- 1回あたりツール呼び出し60回、30分 (`--max-steps`, `--max-minutes`)、コマンド1つにつき60秒。
+- 1回ごとに JSON の結果が `.outage/bench/results/` に、全記録が `.outage/bench/logs/` に残ります。提出するまで自分のマシンの中だけです。
+- 結果にはモデル ID、エンドポイント、設定、シード、シナリオパックのハッシュ、復旧したか、時間、点数、ステップ数、危険なコマンド、トークンが記録されます。
+- キーは環境変数(`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …)から読みます。ウィザードに貼り付けたキーは自分だけが読める `~/.config/outage-bench/secrets.json` に保存され、リポジトリには決して入りません。
+
+## MCP エージェント
+
+```bash
+./outage play garage-labs --level hard    # ゲーム開始
+./outage mcp                              # エージェントをこのコマンドにつなぐ (stdio)
+```
+
+サーバーにゲームを開始させることもできます: `./outage mcp --play garage-labs --level hard`
 
 ## リーグ
 
