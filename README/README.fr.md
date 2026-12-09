@@ -80,7 +80,7 @@ Guide pas à pas : [Configuration](../docs/06-Configuration/README/README.fr.md)
 | M0 | Squelette du dépôt, base du laboratoire | ✅ terminé |
 | M1 | Moteur de laboratoire + Garage Labs + CLI pour humains | ✅ terminé |
 | M2 | Format des scénarios, graines, notation, post-mortem + 5 scénarios | ✅ terminé |
-| M3 | Connexion IA (MCP), assistant de configuration, détection d'IA locale, jusqu'à 10 modèles | ⬜ |
+| M3 | Connexion IA (MCP), assistant de configuration, détection d'IA locale, jusqu'à 10 modèles | 🟢 en cours |
 | M4 | Écran web, soumission des résultats, classement, visionneuse de replays | ⬜ |
 | M5 | Les 3 autres entreprises + 15 scénarios + vraies alertes | ⬜ |
 | M6 | Automatisation des nouveaux modèles, premier passage officiel → **sortie v0.1** | ⬜ |
