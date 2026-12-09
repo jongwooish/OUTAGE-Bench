@@ -80,7 +80,7 @@ Guía paso a paso: [Configuration](../docs/06-Configuration/README/README.es.md)
 | M0 | Esqueleto del repositorio, base del laboratorio | ✅ terminado |
 | M1 | Motor del laboratorio + Garage Labs + CLI para personas | ✅ terminado |
 | M2 | Formato de escenarios, semillas, puntuación, post-mortem + 5 escenarios | ✅ terminado |
-| M3 | Conexión de IA (MCP), asistente de configuración, detección de IA local, hasta 10 modelos | ⬜ |
+| M3 | Conexión de IA (MCP), asistente de configuración, detección de IA local, hasta 10 modelos | 🟢 en curso |
 | M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | ⬜ |
 | M5 | Las otras 3 empresas + 15 escenarios + alertas reales | ⬜ |
 | M6 | Automatización de nuevos modelos, primera ejecución oficial → **lanzamiento v0.1** | ⬜ |
