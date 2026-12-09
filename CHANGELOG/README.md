@@ -17,3 +17,4 @@ All notable changes are recorded here. Versions are published as GitHub Releases
 - Seeded address plans and domain names, per-difficulty free time, hidden scenario checks.
 - Command recorder (`outage shell`, `outage run`) and a −100 point penalty for risky commands.
 - `tools/check_scenarios.py` and `examples/custom-scenario`.
+- AI bench: four tools, agent loop, OpenAI-compatible / Anthropic / Gemini connections, model wizard, local AI detection, `bench --pick` (up to 10), results JSON, MCP server.
