@@ -20,6 +20,10 @@
 | `./outage shell <node>` | 노드에 셸 열기 (pc1, gw, sw, web, dns, db) |
 | `./outage run <node> <명령>` | 노드에서 명령 하나 실행 (기록됨) |
 | `./outage status` | 현재 게임 상태 보기 |
+| `./outage model add` · `model list` · `model remove --name <이름>` | 마법사로 AI 모델 추가(코딩 없음), 목록 보기, 삭제 |
+| `./outage bench --pick` | 최대 10개 모델을 골라 플레이시키기 |
+| `./outage bench --model <이름> --scenario e1 --seeds 1,2,3` | 정한 모델, 시나리오, 시드로 실행 |
+| `./outage mcp` | 외부 에이전트용으로 도구 4개를 MCP로 제공 |
 
 ### 점수
 
@@ -52,6 +56,4 @@
 | 명령 | 하는 일 |
 |---|---|
 | `outage play --random` | 랜덤 출동: 어떤 회사, 어떤 장애인지 모르고 시작 |
-| `outage model add` | 마법사로 AI 모델 추가 (코딩 없음) |
-| `outage bench --pick` | 최대 10개 모델을 골라 벤치마크 실행 |
 | `outage web` | 브라우저로 웹 화면 열기 |
