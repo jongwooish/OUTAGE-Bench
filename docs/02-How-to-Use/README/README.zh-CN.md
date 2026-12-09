@@ -20,6 +20,10 @@
 | `./outage shell <node>` | 在节点上打开 shell (pc1, gw, sw, web, dns, db) |
 | `./outage run <node> <命令>` | 在节点上运行一条命令 (会被记录) |
 | `./outage status` | 查看当前游戏 |
+| `./outage model add` · `model list` · `model remove --name <名称>` | 用向导添加 AI 模型(无需编程)、列出、删除 |
+| `./outage bench --pick` | 最多选 10 个模型来玩 |
+| `./outage bench --model <名称> --scenario e1 --seeds 1,2,3` | 用指定的模型、场景和种子运行 |
+| `./outage mcp` | 通过 MCP 为外部代理提供四个工具 |
 
 ### 计分
 
@@ -52,6 +56,4 @@
 | 命令 | 作用 |
 |---|---|
 | `outage play --random` | 随机出动：不知道是哪家公司、什么故障 |
-| `outage model add` | 用向导添加 AI 模型 (无需编程) |
-| `outage bench --pick` | 最多选择 10 个模型运行基准测试 |
 | `outage web` | 在浏览器中打开 Web 界面 |
