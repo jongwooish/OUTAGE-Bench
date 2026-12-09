@@ -20,6 +20,10 @@
 | `./outage shell <node>` | ノードでシェルを開く (pc1, gw, sw, web, dns, db) |
 | `./outage run <node> <コマンド>` | ノードでコマンドを1つ実行 (記録される) |
 | `./outage status` | 現在のゲームを見る |
+| `./outage model add` · `model list` · `model remove --name <名前>` | ウィザードで AI モデルを追加(コーディング不要)、一覧、削除 |
+| `./outage bench --pick` | 最大10個のモデルを選んでプレイさせる |
+| `./outage bench --model <名前> --scenario e1 --seeds 1,2,3` | 選んだモデル、シナリオ、シードで実行 |
+| `./outage mcp` | 外部エージェント向けに4つのツールを MCP で提供 |
 
 ### 採点
 
@@ -52,6 +56,4 @@
 | コマンド | 内容 |
 |---|---|
 | `outage play --random` | ランダム出動: どの会社のどの障害か分からないまま開始 |
-| `outage model add` | ウィザードで AI モデルを追加 (コーディング不要) |
-| `outage bench --pick` | 最大10個のモデルを選んでベンチマークを実行 |
 | `outage web` | ブラウザで Web 画面を開く |
