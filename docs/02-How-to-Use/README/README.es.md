@@ -20,6 +20,10 @@
 | `./outage shell <node>` | abre una shell en un nodo (pc1, gw, sw, web, dns, db) |
 | `./outage run <node> <comando>` | ejecuta un comando en un nodo (queda registrado) |
 | `./outage status` | muestra la partida actual |
+| `./outage model add` · `model list` · `model remove --name <nombre>` | añade modelos de IA con un asistente (sin programar), lístalos, quita uno |
+| `./outage bench --pick` | marca hasta 10 modelos y déjalos jugar |
+| `./outage bench --model <nombre> --scenario e1 --seeds 1,2,3` | ejecuta los modelos, escenarios y semillas elegidos |
+| `./outage mcp` | ofrece las cuatro herramientas por MCP para agentes externos |
 
 ### Puntuación
 
@@ -52,6 +56,4 @@ Los comandos que ejecutas con `./outage shell` o `./outage run` quedan registrad
 | Comando | Qué hará |
 |---|---|
 | `outage play --random` | salida aleatoria: empresa y avería desconocidas |
-| `outage model add` | añade un modelo de IA con un asistente (sin programar) |
-| `outage bench --pick` | elige hasta 10 modelos y ejecuta el benchmark |
 | `outage web` | abre la pantalla web en tu navegador |
