@@ -80,7 +80,7 @@ Step-by-step guide: [Configuration](docs/06-Configuration/README.md)
 | M0 | Repository skeleton, lab foundation | ✅ done |
 | M1 | Lab engine + Garage Labs + CLI for people | ✅ done |
 | M2 | Scenario format, seeds, scoring, postmortem + 5 scenarios | ✅ done |
-| M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | ⬜ |
+| M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | 🟢 in progress |
 | M4 | Web screen, result submission, leaderboard, replay viewer | ⬜ |
 | M5 | Remaining 3 companies + 15 scenarios + real alerts | ⬜ |
 | M6 | Automation for new models, first official run → **v0.1 release** | ⬜ |
