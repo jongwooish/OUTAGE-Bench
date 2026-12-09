@@ -246,6 +246,89 @@ def _game_on(c):
     return s if s and s.status == "running" and s.company == c.name else None
 
 
+# --- AI models ---------------------------------------------------------------
+def cmd_model(args, runner):
+    from bench import models, wizard
+    if args.action == "add":
+        if args.provider:
+            if not args.model:
+                say("--model is required with --provider")
+                return 2
+            m = models.from_preset(args.provider, args.model, args.name, base_url=args.url)
+            models.add(m)
+            say(f"Saved: {m.describe()}")
+            return 0
+        try:
+            wizard.add_model()
+        except (ValueError, KeyboardInterrupt, EOFError) as exc:
+            say(f"\nNothing saved. {exc}")
+            return 1
+        return 0
+    if args.action == "remove":
+        if not args.name:
+            say("usage: outage model remove --name <name>")
+            return 2
+        say("Removed." if models.remove(args.name) else f"No model called '{args.name}'.")
+        return 0
+    groups = [("Recommended (Top 10)", "recommended"), ("Yours", "added"), ("Found on this PC", "local")]
+    every = models.everything()
+    for title, src in groups:
+        items = [m for m in every if m.source == src]
+        if items:
+            say(title)
+            for m in items:
+                mark = "ready" if m.ready() else f"needs {m.key_env}"
+                say(f"  [{mark:^26}] {m.describe()}")
+    say("\nAdd one:  ./outage model add      Run:  ./outage bench --pick")
+    return 0
+
+
+def cmd_bench(args, runner):
+    from bench import models, runner as bench_runner, wizard
+    if args.pick:
+        chosen = wizard.pick(models.everything(), limit=bench_runner.MAX_PICK)
+    else:
+        chosen = []
+        for name in args.model or []:
+            m = models.find(name)
+            if not m:
+                say(f"Unknown model '{name}'. See:  ./outage model list")
+                return 2
+            if not m.ready():
+                say(f"{m.name} needs an API key in {m.key_env} (or add it with ./outage model add).")
+                return 2
+            chosen.append(m)
+    if not chosen:
+        say("Choose models:  ./outage bench --pick   or   ./outage bench --model <name>")
+        return 2
+    if len(chosen) > bench_runner.MAX_PICK:
+        say(f"At most {bench_runner.MAX_PICK} models at a time.")
+        return 2
+    try:
+        ids = bench_runner.scenarios_for(args.company, args.scenario)
+    except (ValueError, FileNotFoundError) as exc:
+        say(str(exc))
+        return 2
+    seeds = [int(x) for x in args.seeds.split(",")] if args.seeds else [game.new_seed()]
+    jobs = bench_runner.plan(chosen, args.company, ids, seeds)
+    say(f"\n{len(chosen)} model(s) x {len(ids)} scenario(s) x {len(seeds)} seed(s) = {len(jobs)} run(s)")
+    say(f"Limits per run: {args.max_steps} tool calls, {args.max_minutes} minutes. API calls cost money.")
+    if not args.yes:
+        if input("Start? [y/N] ").strip().lower() not in ("y", "yes"):
+            say("Cancelled.")
+            return 1
+    results = bench_runner.run_all(runner, chosen, args.company, ids, seeds, log=say,
+                                   max_steps=args.max_steps, max_minutes=args.max_minutes)
+    if not results:
+        return 1
+    say(f"\n{'Model':<28} {'Recovered':>9} {'Avg pts':>8} {'Avg time':>9} {'Risky':>6} {'Tokens':>10}")
+    for row in bench_runner.summary(results):
+        say(f"{row['model'][:28]:<28} {row['recovered']:>4}/{row['runs']:<4} {row['points']:>8} "
+            f"{fmt_time(row['seconds']):>9} {row['risky']:>6} {row['tokens']:>10}")
+    say(f"\nResults: {paths.BENCH / 'results'}   (they stay on this PC until you submit them)")
+    return 0
+
+
 # --- parser ------------------------------------------------------------------
 def build_parser():
     p = argparse.ArgumentParser(prog="outage", description="OUTAGE-Bench: break a virtual company, then fix it.")
@@ -281,6 +364,26 @@ def build_parser():
     run.add_argument("command", nargs=argparse.REMAINDER)
     run.add_argument("--company")
     run.set_defaults(fn=cmd_run)
+
+    mo = sub.add_parser("model", help="add, list or remove AI models")
+    mo.add_argument("action", choices=["add", "list", "remove"], nargs="?", default="list")
+    mo.add_argument("--provider", help="skip the wizard: " + ", ".join(
+        ["anthropic", "openai", "gemini", "xai", "deepseek", "openrouter", "ollama", "lmstudio", "custom"]))
+    mo.add_argument("--model", help="model id, e.g. claude-opus-5-5")
+    mo.add_argument("--name", help="name shown in results")
+    mo.add_argument("--url", help="server address for custom/local providers")
+    mo.set_defaults(fn=cmd_model)
+
+    be = sub.add_parser("bench", help="let AI models play (up to 10 at a time)")
+    be.add_argument("--pick", action="store_true", help="choose models from a checklist")
+    be.add_argument("--model", action="append", help="model name or id (repeat for more)")
+    be.add_argument("--company", default=DEFAULT_COMPANY)
+    be.add_argument("--scenario", action="append", help="scenario id (repeat; default: all)")
+    be.add_argument("--seeds", help="comma-separated seeds, e.g. 1,2,3 (default: one random)")
+    be.add_argument("--max-steps", type=int, default=60)
+    be.add_argument("--max-minutes", type=int, default=30)
+    be.add_argument("-y", "--yes", action="store_true", help="do not ask before starting")
+    be.set_defaults(fn=cmd_bench)
 
     sh = sub.add_parser("shell", help="open a shell on a node")
     sh.add_argument("node")
