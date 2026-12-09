@@ -2,7 +2,48 @@
 
 # 07 · Benchmark
 
-> 🚧 Le benchmark IA arrive pendant le développement de la v0.1. Cette page explique les règles.
+> Le benchmark IA fonctionne : ajoutez un modèle, choisissez-en jusqu'à 10 et laissez-les résoudre les mêmes pannes que les humains.
+
+## Démarrage rapide
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**IA locale (sans clé) :** lancez Ollama ou LM Studio sur la même machine — ses modèles apparaissent tout seuls dans la liste.
+
+## Les quatre outils
+
+Un modèle reçoit exactement quatre outils, rien d'autre — ni shell de l'hôte, ni internet :
+
+| Outil | Ce qu'il fait |
+|---|---|
+| `read_ticket` | le ticket, l'entreprise et ses nœuds |
+| `read_alerts` | les vérifications de santé en échec ; s'il n'y en a plus, la panne est réparée et le chrono s'arrête |
+| `run_command` | une commande shell sur un nœud (enregistrée ; les commandes risquées coûtent des points) |
+| `submit_report` | cause et correction ; termine la partie |
+
+Humains, modèles par API et agents MCP jouent avec les mêmes règles, le même enregistreur et le même score.
+
+## Limites et résultats
+
+- Par partie : 60 appels d'outils et 30 minutes (`--max-steps`, `--max-minutes`), 60 secondes par commande.
+- Un résultat JSON par partie dans `.outage/bench/results/`, la transcription complète dans `.outage/bench/logs/`. Ils restent sur votre machine tant que vous ne les soumettez pas.
+- Un résultat enregistre l'ID du modèle, le point d'accès, les réglages, la graine, l'empreinte du pack de scénarios, réparé ou non, le temps, les points, les étapes, les commandes risquées et les jetons.
+- Les clés sont lues dans les variables d'environnement (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …). Une clé collée dans l'assistant est gardée dans `~/.config/outage-bench/secrets.json`, lisible par vous seul — jamais dans le dépôt.
+
+## Agents MCP
+
+```bash
+./outage play garage-labs --level hard    # lancer une partie
+./outage mcp                              # connectez votre agent à cette commande (stdio)
+```
+
+Ou laissez le serveur lancer la partie : `./outage mcp --play garage-labs --level hard`.
 
 ## Ligues
 
