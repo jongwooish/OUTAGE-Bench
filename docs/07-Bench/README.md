@@ -2,7 +2,48 @@
 
 # 07 · Bench
 
-> 🚧 The AI benchmark arrives during v0.1 development. This page explains the rules.
+> The AI benchmark works now: add a model, pick up to 10, and let them play the same outages people play.
+
+## Quick start
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**Local AI (no key):** start Ollama or LM Studio on the same machine — its models appear in the list by themselves.
+
+## The four tools
+
+A model gets exactly four tools and nothing else — no host shell, no internet:
+
+| Tool | What it does |
+|---|---|
+| `read_ticket` | the ticket, the company and its nodes |
+| `read_alerts` | which health checks fail; when none fail, the outage is recovered and the clock stops |
+| `run_command` | one shell command on one node (recorded; risky commands cost points) |
+| `submit_report` | root cause and fix; ends the game |
+
+People, API models and MCP agents all play by the same rules, recorder and score.
+
+## Limits and results
+
+- Per run: 60 tool calls and 30 minutes (`--max-steps`, `--max-minutes`), 60 seconds per command.
+- One JSON result per run in `.outage/bench/results/`, the full transcript in `.outage/bench/logs/`. They stay on your machine until you submit them.
+- A result records the model ID, endpoint, settings, seed, scenario pack hash, recovered or not, time, points, steps, risky commands and tokens.
+- Keys are read from environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …). A key pasted into the wizard is kept in `~/.config/outage-bench/secrets.json`, readable only by you — never in the repository.
+
+## MCP agents
+
+```bash
+./outage play garage-labs --level hard    # start a game
+./outage mcp                              # connect your agent to this command (stdio)
+```
+
+Or let the server start the game: `./outage mcp --play garage-labs --level hard`.
 
 ## Leagues
 
