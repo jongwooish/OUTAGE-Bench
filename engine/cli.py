@@ -1,13 +1,11 @@
 """`outage` command line."""
 import argparse
-import random
 import sys
 import time
 
-from . import __version__, company, paths, recorder, report, scenario, session
-from .company import fill
+from . import __version__, company, game, paths, recorder, scenario, session
 from .runner import CommandMissing, Runner
-from .score import fmt_time, score
+from .score import fmt_time
 
 DEFAULT_COMPANY = "garage-labs"
 
@@ -91,44 +89,15 @@ def print_health(results):
 
 
 def cmd_play(args, runner):
-    c = company.load(args.company)
-    seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, 1_000_000)
-    sc = scenario.pick(c.name, args.scenario, args.level, seed)
-
     old = session.load()
     if old and old.status == "running":
         say(f"(replacing the unfinished game {old.company}/{old.scenario})")
-
-    c.use_seed(seed)
-    sc = sc.filled(c.values())
-    if args.no_reset and c.is_up(runner) and c.lab_seed() == seed:
-        say(f"==> Using the running {c.title}")
-    else:
-        say(f"==> Resetting {c.title} to a clean state")
-        c.deploy(runner)
-    ok, results = c.wait_healthy(runner, more=sc.checks)
-    if not ok:
-        say("The company is not healthy before the outage, so the game cannot start:")
-        print_health(results)
+    try:
+        c, sc, s = game.start(runner, args.company, args.scenario, args.level, args.seed,
+                              args.no_reset, log=say)
+    except game.GameError as exc:
+        say(str(exc))
         return 1
-
-    say("==> Something is about to break...")
-    for step in sc.inject:
-        cmd = fill(step["run"], c.values())
-        target = c.container(step["node"])
-        r = runner.ns(target, cmd) if step.get("type", "exec") == "ns" else runner.exec(target, cmd)
-        if not r.ok:
-            say(f"inject failed on {step['node']}: {r.err.strip()}")
-            return 1
-    time.sleep(sc.break_wait)
-    if all(ok for _, ok in c.run_checks(runner, more=sc.checks)):
-        say("(note: the outage is not visible yet - it may take a little time)")
-
-    s = session.Session(company=c.name, scenario=sc.id, seed=seed, started_at=time.time(),
-                        lab_id=c.lab_id(runner))
-    s.log("ticket", sc.ticket)
-    s.save()
-
     say()
     box([f"PAGER  {time.strftime('%H:%M')}  {c.title}  {sc.icon} {sc.difficulty}", ""]
         + ticket_lines(sc.ticket)
@@ -143,16 +112,15 @@ def cmd_play(args, runner):
 
 
 def _running_session():
-    s = session.load()
-    if not s or s.status != "running":
+    s = game.running()
+    if not s:
         say("No game in progress. Start one:  ./outage play garage-labs --level easy")
-        return None
     return s
 
 
 def cmd_check(args, runner):
-    s = session.load()
-    if not s or s.status != "running":
+    s = game.running()
+    if not s:
         c = current_company(args.company)
         c.use_seed(c.lab_seed())
         if not c.is_up(runner):
@@ -161,38 +129,21 @@ def cmd_check(args, runner):
         say(f"No game in progress - checking {c.title} health:")
         print_health(c.run_checks(runner))
         return 0
-    c = company.load(s.company).use_seed(s.seed)
-    sc = scenario.pick(s.company, s.scenario).filled(c.values())
-    if s.lab_id and c.lab_id(runner) != s.lab_id:
-        # A rebuilt lab is healthy again without anyone fixing it - that is not a recovery.
-        s.finished_at = time.time()
-        s.status = "void"
-        s.log("void", "the lab was rebuilt during the game")
-        s.save()
+    res = game.check(runner, s)
+    if res["status"] == "void":
         say("\n  The lab was rebuilt during the game (lab up / lab reset), so this run does not count.")
         say(f"  Start again:  ./outage play {s.company} --scenario {s.scenario}\n")
         return 1
-    results = c.run_checks(runner, more=sc.checks)
-    passed = sum(ok for _, ok in results)
-    if passed == len(results):
-        s.finished_at = time.time()
-        s.status = "recovered"
-        s.points, s.rank = score(s.elapsed(), s.hints_used, grace=sc.grace, risky=len(s.risky))
-        s.log("recovered", f"all {len(results)} checks passed")
-        s.report = str(report.write(s, sc, c))
-        s.save()
+    if res["status"] == "recovered":
         say()
         box([f"RECOVERED!   Time: {fmt_time(s.elapsed())}   Hints: {s.hints_used}   Risky: {len(s.risky)}",
              f"Score: {s.points}   Rank: {s.rank}"])
         say(f"\n  Postmortem: ./outage report   ({s.report})")
         return 0
-    s.log("check", f"{passed}/{len(results)} checks passing")
-    s.save()
-    say(f"\n  Not recovered yet ({passed}/{len(results)} checks passing). Keep going.")
+    say(f"\n  Not recovered yet ({res['passed']}/{res['total']} checks passing). Keep going.")
     # Like a monitoring dashboard: show which checks are red, never why.
-    for chk, ok in results:
-        if not ok:
-            say(f"  [FAIL] {chk.name}")
+    for name in res["failing"]:
+        say(f"  [FAIL] {name}")
     say()
     return 1
 
@@ -201,15 +152,11 @@ def cmd_hint(args, runner):
     s = _running_session()
     if not s:
         return 1
-    c = company.load(s.company).use_seed(s.seed)
-    sc = scenario.pick(s.company, s.scenario).filled(c.values())
-    if s.hints_used >= len(sc.hints):
+    text = game.hint(s)
+    if text is None:
         say("No more hints. You can do it - or: ./outage giveup")
         return 0
-    text = sc.hints[s.hints_used]
-    s.hints_used += 1
-    s.log("hint", f"hint {s.hints_used} used")
-    s.save()
+    _, sc = game.loaded(s)
     say(f"\n  Hint {s.hints_used}/{len(sc.hints)}: {text}\n")
     return 0
 
@@ -218,14 +165,7 @@ def cmd_giveup(args, runner):
     s = _running_session()
     if not s:
         return 1
-    c = company.load(s.company).use_seed(s.seed)
-    sc = scenario.pick(s.company, s.scenario).filled(c.values())
-    s.finished_at = time.time()
-    s.status = "gave_up"
-    s.points, s.rank = score(s.elapsed(), s.hints_used, recovered=False)
-    s.log("gave_up", "player gave up")
-    s.report = str(report.write(s, sc, c))
-    s.save()
+    sc = game.give_up(s)
     say(f"\n  Root cause: {sc.rootcause}\n\n  Fix: {sc.fix}\n")
     say("  The lab is still broken - try the fix yourself, then reset with ./outage lab reset")
     return 0
@@ -291,15 +231,12 @@ def cmd_run(args, runner):
         say(f"unknown node '{args.node}'. Nodes: {', '.join(c.shell_nodes)}")
         return 2
     cmd = " ".join(args.command)
-    r = runner.exec(c.container(args.node), cmd, timeout=120)
+    s = _game_on(c)
+    r = game.run(runner, s, args.node, cmd) if s else runner.exec(c.container(args.node), cmd, timeout=120)
     if r.out:
         print(r.out, end="" if r.out.endswith("\n") else "\n")
     if r.err:
         print(r.err, end="" if r.err.endswith("\n") else "\n", file=sys.stderr)
-    s = _game_on(c)
-    if s:
-        recorder.record(s, scenario.pick(s.company, s.scenario), args.node, [cmd])
-        s.save()
     return r.rc
 
 
