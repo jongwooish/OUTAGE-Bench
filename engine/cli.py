@@ -383,7 +383,7 @@ def build_parser():
     mo = sub.add_parser("model", help="add, list or remove AI models")
     mo.add_argument("action", choices=["add", "list", "remove"], nargs="?", default="list")
     mo.add_argument("--provider", help="skip the wizard: " + ", ".join(
-        ["anthropic", "openai", "gemini", "xai", "deepseek", "openrouter", "ollama", "lmstudio", "custom"]))
+        ["anthropic", "openai", "gemini", "xai", "deepseek", "openrouter", "github", "groq", "ollama", "lmstudio", "custom"]))
     mo.add_argument("--model", help="model id, e.g. claude-opus-5-5")
     mo.add_argument("--name", help="name shown in results")
     mo.add_argument("--url", help="server address for custom/local providers")
