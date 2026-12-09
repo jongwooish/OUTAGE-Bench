@@ -17,3 +17,4 @@
 - シードで変わる IP 帯とドメイン、難易度別の減点なし時間、隠しシナリオチェック。
 - コマンド記録(`outage shell`, `outage run`)と危険なコマンド −100点。
 - `tools/check_scenarios.py` と `examples/custom-scenario`。
+- AI ベンチ: 4つのツール、エージェントループ、OpenAI 互換 / Anthropic / Gemini 接続、モデルウィザード、ローカル AI 検出、`bench --pick`(最大10個)、結果 JSON、MCP サーバー。
