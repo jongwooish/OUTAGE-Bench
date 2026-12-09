@@ -2,7 +2,48 @@
 
 # 07 · Benchmark
 
-> 🚧 El benchmark de IA llegará durante el desarrollo de la v0.1. Esta página explica las reglas.
+> El benchmark de IA ya funciona: añade un modelo, elige hasta 10 y deja que resuelvan las mismas averías que las personas.
+
+## Inicio rápido
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**IA local (sin clave):** arranca Ollama o LM Studio en la misma máquina — sus modelos aparecen solos en la lista.
+
+## Las cuatro herramientas
+
+Un modelo recibe exactamente cuatro herramientas y nada más — ni shell del host, ni internet:
+
+| Herramienta | Qué hace |
+|---|---|
+| `read_ticket` | el ticket, la empresa y sus nodos |
+| `read_alerts` | qué comprobaciones de salud fallan; si no falla ninguna, la avería está resuelta y el reloj se para |
+| `run_command` | un comando de shell en un nodo (queda registrado; los comandos peligrosos restan puntos) |
+| `submit_report` | causa y arreglo; termina la partida |
+
+Personas, modelos por API y agentes MCP juegan con las mismas reglas, el mismo registro y la misma puntuación.
+
+## Límites y resultados
+
+- Por partida: 60 llamadas a herramientas y 30 minutos (`--max-steps`, `--max-minutes`), 60 segundos por comando.
+- Un resultado JSON por partida en `.outage/bench/results/` y la transcripción completa en `.outage/bench/logs/`. Se quedan en tu máquina hasta que los envíes.
+- Un resultado guarda el ID del modelo, el endpoint, los ajustes, la semilla, el hash del paquete de escenarios, si se recuperó, el tiempo, los puntos, los pasos, los comandos peligrosos y los tokens.
+- Las claves se leen de variables de entorno (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` …). Una clave pegada en el asistente se guarda en `~/.config/outage-bench/secrets.json`, que solo tú puedes leer — nunca en el repositorio.
+
+## Agentes MCP
+
+```bash
+./outage play garage-labs --level hard    # empieza una partida
+./outage mcp                              # conecta tu agente a este comando (stdio)
+```
+
+O deja que el servidor empiece la partida: `./outage mcp --play garage-labs --level hard`.
 
 ## Ligas
 
