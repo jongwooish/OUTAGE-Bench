@@ -104,6 +104,11 @@ class OpenAICompat:
         self.messages.append({"role": "user", "content": text})
 
     def list_models(self):
+        if self.base.endswith("/inference"):     # GitHub Models keeps its list in a catalog
+            out = self.http(self.base.removesuffix("/inference") + "/catalog/models", None, self._headers(),
+                            timeout=20, retries=0)
+            items = out if isinstance(out, list) else out.get("data", [])
+            return sorted(m.get("id", "") for m in items if m.get("id"))
         out = self.http(f"{self.base}/models", None, self._headers(), timeout=20, retries=0)
         return sorted(m.get("id", "") for m in out.get("data", []) if m.get("id"))
 
