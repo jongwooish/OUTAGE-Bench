@@ -2,7 +2,48 @@
 
 # 07 · 基准测试
 
-> 🚧 AI 基准测试将在 v0.1 开发期间加入。本页说明规则。
+> AI 基准测试现在可以用了：添加模型，最多选 10 个，让它们解决和人一样的故障。
+
+## 快速开始
+
+```bash
+./outage model add                       # wizard: provider, key, model
+./outage model list                      # recommended, yours, local
+./outage bench --pick                    # tick up to 10 models
+./outage bench --model "Claude Opus 5.5" --scenario e1 --seeds 1,2,3
+./outage mcp                             # for agents that speak MCP
+```
+
+**本地 AI (无需密钥)：** 在同一台机器上启动 Ollama 或 LM Studio，它的模型会自动出现在列表中。
+
+## 四个工具
+
+模型只拿到这四个工具，没有主机 shell，也没有互联网：
+
+| 工具 | 作用 |
+|---|---|
+| `read_ticket` | 工单、公司和节点列表 |
+| `read_alerts` | 哪些健康检查失败；没有失败就表示已恢复，计时停止 |
+| `run_command` | 在一个节点上执行一条 shell 命令 (会被记录，危险命令扣分) |
+| `submit_report` | 提交根本原因和修复方法，游戏结束 |
+
+人、API 模型和 MCP 代理都遵循同样的规则、同样的记录和同样的计分。
+
+## 限制与结果
+
+- 每局最多 60 次工具调用、30 分钟 (`--max-steps`、`--max-minutes`)，每条命令 60 秒。
+- 每局一个 JSON 结果在 `.outage/bench/results/`，完整对话记录在 `.outage/bench/logs/`。提交之前只保存在你的机器上。
+- 结果记录模型 ID、端点、设置、种子、场景包哈希、是否恢复、用时、分数、步数、危险命令和 token。
+- 密钥从环境变量读取(`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`、`GEMINI_API_KEY` …)。粘贴到向导里的密钥保存在只有你能读取的 `~/.config/outage-bench/secrets.json`，绝不会进入仓库。
+
+## MCP 代理
+
+```bash
+./outage play garage-labs --level hard    # 开始游戏
+./outage mcp                              # 把你的代理连接到这个命令 (stdio)
+```
+
+也可以让服务器来开始游戏：`./outage mcp --play garage-labs --level hard`
 
 ## 联赛
 
