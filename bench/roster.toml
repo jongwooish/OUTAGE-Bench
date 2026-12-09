@@ -1,0 +1,59 @@
+# Recommended models: the Top 10 checklist shown by `outage bench --pick`.
+#
+# This first list was put together on 2026-12-08 from public leaderboards (Terminal-Bench,
+# Artificial Analysis, Arena) and the providers' model pages. After the first official run
+# it is sorted by OUTAGE score instead: the best 10 stay, a new model enters only if it
+# scores inside the Top 10. Model IDs are re-checked against each provider's docs before
+# every official run.
+#
+# preset = a provider from `outage model add` (it knows the URL and the key name).
+
+[[model]]
+name = "Claude Fable 5.2"
+preset = "anthropic"
+model = "claude-fable-5-2"
+
+[[model]]
+name = "Claude Opus 5.5"
+preset = "anthropic"
+model = "claude-opus-5-5"
+
+[[model]]
+name = "Gemini 4 Carbon"
+preset = "gemini"
+model = "gemini-4-carbon"
+
+[[model]]
+name = "GPT-6.2 Astra"
+preset = "openai"
+model = "gpt-6.2-astra"
+
+[[model]]
+name = "Gemini 4 Neon"
+preset = "gemini"
+model = "gemini-4-neon"
+
+[[model]]
+name = "Claude Sonnet 5.5"
+preset = "anthropic"
+model = "claude-sonnet-5-5"
+
+[[model]]
+name = "GPT-6.2 Sol"
+preset = "openai"
+model = "gpt-6.2-sol"
+
+[[model]]
+name = "Gemini 4 Argon"
+preset = "gemini"
+model = "gemini-4-argon"
+
+[[model]]
+name = "Gemini 4 Hydrogen"
+preset = "gemini"
+model = "gemini-4-hydrogen"
+
+[[model]]
+name = "Gemini 3.8 Flash"
+preset = "gemini"
+model = "gemini-3.8-flash"
