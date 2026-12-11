@@ -61,6 +61,10 @@
  ⑦ 결과          점수, 랭크, 포스트모템 → 리더보드
 ```
 
+| 건강하게 올라온 랩 | 웹 화면 |
+|---|---|
+| ![건강하게 올라온 랩](../docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![웹 화면](../docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 핵심 구성 요소
 
 | 구성 요소 | 무엇인가요 | 위치 |

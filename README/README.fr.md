@@ -61,6 +61,10 @@
  ⑦ Résultat              score, rang, post-mortem → classement
 ```
 
+| Un labo démarré en bonne santé | L'écran web |
+|---|---|
+| ![Un labo démarré en bonne santé](../docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![L'écran web](../docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 Composants principaux
 
 | Composant | Ce que c'est | Où |

@@ -61,6 +61,10 @@
  ⑦ 结果          分数、等级、事后复盘 → 排行榜
 ```
 
+| 健康启动的实验环境 | 网页界面 |
+|---|---|
+| ![健康启动的实验环境](../docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![网页界面](../docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 核心组件
 
 | 组件 | 是什么 | 位置 |

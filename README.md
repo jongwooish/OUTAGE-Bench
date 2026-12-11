@@ -61,6 +61,10 @@
  ⑦ Result              score, rank, postmortem → leaderboard
 ```
 
+| A lab comes up healthy | The web screen |
+|---|---|
+| ![A lab comes up healthy](docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![The web screen](docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 Core components
 
 | Component | What it is | Where |

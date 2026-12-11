@@ -61,6 +61,10 @@
  ⑦ 結果           得点、ランク、ポストモーテム → リーダーボード
 ```
 
+| 正常に起動したラボ | Web 画面 |
+|---|---|
+| ![正常に起動したラボ](../docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![Web 画面](../docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 主要コンポーネント
 
 | コンポーネント | 内容 | 場所 |

@@ -61,6 +61,10 @@
  ⑦ Resultado         puntuación, rango, postmortem → clasificación
 ```
 
+| Un laboratorio arrancado y sano | La pantalla web |
+|---|---|
+| ![Un laboratorio arrancado y sano](../docs/assets/screenshots/m5-01-01-nightshift-lab-up.png) | ![La pantalla web](../docs/assets/screenshots/m4-01-01-web-screen.png) |
+
 ## 🧩 Componentes principales
 
 | Componente | Qué es | Dónde |
