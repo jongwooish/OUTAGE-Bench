@@ -1,0 +1,68 @@
+# A "Result submission" or "Human record" issue becomes a pull request with checked result files.
+# The issue body is untrusted: it only reaches scripts through a file and environment variables.
+name: submission
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  intake:
+    if: contains(github.event.issue.labels.*.name, 'result') || contains(github.event.issue.labels.*.name, 'human-record')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the issue
+        run: gh issue view "$ISSUE" --json body -q .body > "$RUNNER_TEMP/body.md"
+
+      - name: Check the results
+        id: check
+        run: |
+          if python3 tools/intake_submission.py --body "$RUNNER_TEMP/body.md" --user "$AUTHOR" \
+               --issue "$ISSUE" --summary "$RUNNER_TEMP/summary.md"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a pull request
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          branch="submission/issue-$ISSUE"
+          git config user.name "Jongwoo Yun"
+          git config user.email "87044659+jongwooish@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/results
+          git commit -m "data: results submitted by @$AUTHOR (#$ISSUE)"
+          git push --force origin "$branch"
+          { echo "Results submitted by @$AUTHOR in #$ISSUE."; echo; cat "$RUNNER_TEMP/summary.md"; echo; echo "Closes #$ISSUE"; } > "$RUNNER_TEMP/pr.md"
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr create --head "$branch" --base main --title "Results from @$AUTHOR (#$ISSUE)" --body-file "$RUNNER_TEMP/pr.md"
+          fi
+          { echo "Thanks! Every result passed the checks. A pull request is waiting for the maintainer."; echo; cat "$RUNNER_TEMP/summary.md"; } > "$RUNNER_TEMP/comment.md"
+
+      - name: Explain what failed
+        if: steps.check.outputs.ok != 'true'
+        run: |
+          { echo "The submission could not be added yet. Edit the issue (fix or re-paste the file) and the bot checks it again."; echo; cat "$RUNNER_TEMP/summary.md"; } > "$RUNNER_TEMP/comment.md"
+
+      - name: Reply on the issue
+        run: gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
