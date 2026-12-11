@@ -25,5 +25,6 @@
 
 ## Siguiente
 
+- ¿Primera vez con VMware o Debian? Empieza aquí, despacio: [10 · Paso a paso](../../../docs/10-Step-by-Step/README/README.es.md)
 - Sigue la guía paso a paso: [06 Configuration](../../../docs/06-Configuration/README/README.es.md)
 - Conoce las ideas del proyecto: [04 Conceptos](../../../docs/04-Concepts/README/README.es.md)

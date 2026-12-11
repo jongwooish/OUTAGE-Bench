@@ -25,5 +25,6 @@
 
 ## 下一步
 
+- 第一次用 VMware 或 Debian？从这里慢慢开始：[10 · 一步一步](../../../docs/10-Step-by-Step/README/README.zh-CN.md)
 - 分步指南：[06 Configuration](../../../docs/06-Configuration/README/README.zh-CN.md)
 - 项目背后的理念：[04 概念](../../../docs/04-Concepts/README/README.zh-CN.md)

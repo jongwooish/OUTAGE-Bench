@@ -25,5 +25,6 @@
 
 ## 次へ
 
+- VMware や Debian が初めてなら、ここからゆっくり：[10 · ステップ・バイ・ステップ](../../../docs/10-Step-by-Step/README/README.ja.md)
 - 手順ガイド: [06 Configuration](../../../docs/06-Configuration/README/README.ja.md)
 - プロジェクトの考え方: [04 コンセプト](../../../docs/04-Concepts/README/README.ja.md)

@@ -25,5 +25,6 @@
 
 ## 다음
 
+- VMware나 Debian이 처음이라면 여기서 천천히 시작하세요: [10 · 처음부터 차근차근](../../../docs/10-Step-by-Step/README/README.ko.md)
 - 단계별 안내: [06 Configuration](../../../docs/06-Configuration/README/README.ko.md)
 - 프로젝트의 개념: [04 개념](../../../docs/04-Concepts/README/README.ko.md)
