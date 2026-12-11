@@ -59,7 +59,7 @@ class TestResults(BenchDir):
         r = self.finished()
         r["player"]["settings"] = {"note": "sk-abcdefghijklmnopqrstuv"}
         self.assertTrue(any("API key" in e for e in vr.check_result(r)))
-        r = self.finished(cmds=("nginx", "cat /home/alice/notes"))
+        r = self.finished(cmds=("nginx", "cat " + "/".join(["", "home", "alice", "notes"])))
         self.assertTrue(any("personal folder" in e for e in vr.check_result(r)))
         r = self.finished()
         r["player"]["endpoint"] = "203.0.113.7"
