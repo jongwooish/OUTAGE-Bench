@@ -57,7 +57,7 @@ class TestResults(BenchDir):
 
     def test_private_data_fails(self):
         r = self.finished()
-        r["player"]["settings"] = {"note": "sk-abcdefghijklmnopqrstuv"}
+        r["player"]["settings"] = {"note": "sk" + "-" + "abcdefghijklmnopqrstuv"}
         self.assertTrue(any("API key" in e for e in vr.check_result(r)))
         r = self.finished(cmds=("nginx", "cat " + "/".join(["", "home", "alice", "notes"])))
         self.assertTrue(any("personal folder" in e for e in vr.check_result(r)))
