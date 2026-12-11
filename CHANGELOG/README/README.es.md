@@ -18,3 +18,4 @@ Aquí se registran los cambios importantes. Las versiones se publican como GitHu
 - Registro de comandos (`outage shell`, `outage run`) y −100 puntos por comando peligroso.
 - `tools/check_scenarios.py` y `examples/custom-scenario`.
 - Benchmark de IA: cuatro herramientas, bucle de agente, conexiones compatibles con OpenAI / Anthropic / Gemini, asistente de modelos, detección de IA local, `bench --pick` (hasta 10), resultados JSON, servidor MCP.
+- Clasificación: un formato de resultado común, `outage submit`, bot de envío (issue → pull request comprobada), clasificación en GitHub Pages en 6 idiomas con repetición, `outage web`.
