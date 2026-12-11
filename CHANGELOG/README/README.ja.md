@@ -19,3 +19,4 @@
 - `tools/check_scenarios.py` と `examples/custom-scenario`。
 - AI ベンチ: 4つのツール、エージェントループ、OpenAI 互換 / Anthropic / Gemini 接続、モデルウィザード、ローカル AI 検出、`bench --pick`(最大10個)、結果 JSON、MCP サーバー。
 - リーダーボード: 共通の結果形式、`outage submit`、提出ボット (Issue → 検査済みのプルリクエスト)、6言語の GitHub Pages リーダーボードとリプレイ、`outage web`。
+- ドキュメント: `10 · ステップ・バイ・ステップ` — VMware で空の PC からリーダーボードまでゆっくり; README を再構成 (目次、主要コンポーネント、プロジェクト構成、コントリビュート、引用)

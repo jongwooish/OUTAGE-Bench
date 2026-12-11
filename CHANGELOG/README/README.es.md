@@ -19,3 +19,4 @@ Aquí se registran los cambios importantes. Las versiones se publican como GitHu
 - `tools/check_scenarios.py` y `examples/custom-scenario`.
 - Benchmark de IA: cuatro herramientas, bucle de agente, conexiones compatibles con OpenAI / Anthropic / Gemini, asistente de modelos, detección de IA local, `bench --pick` (hasta 10), resultados JSON, servidor MCP.
 - Clasificación: un formato de resultado común, `outage submit`, bot de envío (issue → pull request comprobada), clasificación en GitHub Pages en 6 idiomas con repetición, `outage web`.
+- Docs: `10 · Paso a paso` — de un PC vacío a la clasificación con VMware, despacio; README reorganizado (contenido, componentes principales, estructura del proyecto, contribuir, cita).
