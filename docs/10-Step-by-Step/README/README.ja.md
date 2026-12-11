@@ -82,6 +82,10 @@ VMware Workstation で **File → New Virtual Machine…** をクリックし、
 
 **Close → Finish** をクリックします。*Easy Install* が表示されても Debian では使われません。問題ありません。
 
+**このように表示されれば OK：** 例の VM：メモリ 8 GB、プロセッサ 4、NAT。このテスト VM のディスクは 20 GB です。80 GB あれば全社分の余裕があります。
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ✅ **確認：** 左のライブラリに `OUTAGE-Bench` VM が、メモリ 8 GB、プロセッサ 4、ディスク 80 GB、NAT で表示される。
 
 ---
@@ -117,6 +121,10 @@ ip -br a
 ```
 
 `lo` ではない行を見ます。例：`ens33  UP  192.168.126.135/24`。`/24` の前が IP です（ここでは `192.168.126.135`）。
+
+**このように表示されれば OK：**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
 
 ✅ **確認：** `sudo whoami` が `root` を表示し、VM の IP をメモした。
 
@@ -211,6 +219,14 @@ bash lab/02-smoke-test/destroy.sh
                          └── [db]   PostgreSQL
 ```
 
+**このように表示されれば OK：**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
 ✅ **確認：** `hello-world` が *Hello from Docker!* を表示し、`verify.sh` が **PASS 6 / FAIL 0**、`lab up` が **Health: 4/4** で終わる。
 
 > 💡 スナップショットをもう 1 つ：`OUTAGE-Bench installed`。
@@ -271,6 +287,10 @@ bash lab/02-smoke-test/destroy.sh
 
 次は `--level normal` や `--level hard` も試してください。`./outage list` で全シナリオを表示、`--seed 42` で同じゲームを再現できます。
 
+**このように表示されれば OK：**
+
+![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
+
 ✅ **確認：** **RECOVERED!** を見た（または降参した）、そして `./outage report` がポストモーテムを表示する。
 
 ---
@@ -296,6 +316,10 @@ OUTAGE-Bench web is running. Open:
 3. 使っている間は SSH ウィンドウを開いたままにします。そこで **Ctrl + C** を押すと Web 画面が止まります。
 
 Web 画面では、モデルの一覧、AI の実行開始、結果の一覧、リーダーボード用の提出テキスト作成ができます。
+
+**このように表示されれば OK：**
+
+![the web screen in a browser](../../assets/screenshots/m4-01-01-web-screen.png)
 
 ✅ **確認：** PC のブラウザで OUTAGE-Bench のページが開く。
 
@@ -339,6 +363,10 @@ AI も同じチケットを受け取り、使えるツールは 4 つだけで�
 
 > 有料・無料のクラウドモデル（Anthropic、OpenAI、Gemini、GitHub Models、Groq、OpenRouter など）は `./outage model add` で追加します。キーはあなたのマシンにだけ残ります。[07 ベンチ](../../07-Bench/README/README.ja.md) を参照。
 
+**このように表示されれば OK：**
+
+![model list with an Ollama model ready](../../assets/screenshots/m3-01-01-model-list-ollama-ready.png)
+
 ✅ **確認：** 実行が結果の 1 行（復旧したか、時間、点数）で終わる。
 
 ---
@@ -358,6 +386,10 @@ AI も同じチケットを受け取り、使えるツールは 4 つだけで�
 2. 表示されたテキストを全部コピーします。
 3. GitHub でリポジトリ → **Issues → New issue → 📊 Result submission** を開き、フォームに貼り付けて送信します。
 4. ボットがすべてを再チェックし（点数、記録されたコマンド、キーや個人情報がないこと）、プルリクエストを作ります。メンテナーがマージすると、すべてのコマンドのリプレイ付きで **[リーダーボード](https://jongwooish.github.io/OUTAGE-Bench/)** に表示されます。
+
+**このように表示されれば OK：**
+
+![the bot comment and the pull request](../../assets/screenshots/m4-01-02-bot-comment-and-pr.png)
 
 ✅ **確認：** ボットがあなたの Issue に「チェックに合格した」とコメントする。
 

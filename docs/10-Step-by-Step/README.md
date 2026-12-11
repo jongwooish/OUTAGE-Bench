@@ -82,6 +82,10 @@ On the last screen click **Customize Hardware…** before *Finish*:
 
 Click **Close → Finish**. If VMware offers *Easy Install*, it is not used for Debian; that is fine.
 
+**What you should see:** Example VM: 8 GB memory, 4 processors, NAT. This test VM has a 20 GB disk; 80 GB leaves room for every company.
+
+![VMware VM settings](../assets/screenshots/m1-00-01-vm-resources.png)
+
 ✅ **Check:** the VM `OUTAGE-Bench` appears in the library on the left with 8 GB memory, 4 processors, 80 GB disk and NAT.
 
 ---
@@ -117,6 +121,10 @@ ip -br a
 ```
 
 Look at the line that is not `lo`, for example `ens33  UP  192.168.126.135/24`. Your IP is the part before `/24` (`192.168.126.135` here).
+
+**What you should see:**
+
+![Debian 13 login with nproc and free](../assets/screenshots/m1-00-02-vm-specs.png)
 
 ✅ **Check:** `sudo whoami` prints `root`, and you have the VM's IP written down.
 
@@ -211,6 +219,14 @@ bash lab/02-smoke-test/destroy.sh
                          └── [db]   PostgreSQL
 ```
 
+**What you should see:**
+
+![setup-host.sh summary](../assets/screenshots/m1-00-04-setup-rerun.png)
+
+![verify.sh PASS 6 / FAIL 0](../assets/screenshots/m1-00-06-verify-pass.png)
+
+![lab up garage-labs Health 4/4](../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
 ✅ **Check:** `hello-world` prints *Hello from Docker!*, `verify.sh` shows **PASS 6 / FAIL 0**, and `lab up` ends with **Health: 4/4**.
 
 > 💡 Take another snapshot: `OUTAGE-Bench installed`.
@@ -271,6 +287,10 @@ When it says **RECOVERED!**, the clock stops and you get your score and rank.
 
 Try `--level normal` and `--level hard` next. `./outage list` shows all scenarios. `--seed 42` replays the exact same game.
 
+**What you should see:**
+
+![a ticket arrives](../assets/screenshots/m1-02-02-e1-ticket.png)
+
 ✅ **Check:** you saw **RECOVERED!** (or gave up) and `./outage report` shows the postmortem.
 
 ---
@@ -296,6 +316,10 @@ OUTAGE-Bench web is running. Open:
 3. Keep the SSH window open while you use it. Press **Ctrl + C** in it to stop the web screen.
 
 The web screen shows your models, lets you start AI runs, lists results, and makes a submission for the leaderboard.
+
+**What you should see:**
+
+![the web screen in a browser](../assets/screenshots/m4-01-01-web-screen.png)
 
 ✅ **Check:** the OUTAGE-Bench page opens in your PC's browser.
 
@@ -339,6 +363,10 @@ The AI gets the same ticket and only four tools: read the ticket, read the alert
 
 > Paid or free cloud models (Anthropic, OpenAI, Gemini, GitHub Models, Groq, OpenRouter …) are added with `./outage model add`. Keys stay only on your machine. See [07 Bench](../07-Bench/README.md).
 
+**What you should see:**
+
+![model list with an Ollama model ready](../assets/screenshots/m3-01-01-model-list-ollama-ready.png)
+
 ✅ **Check:** the run ends with a result line (recovered or not, time, points).
 
 ---
@@ -358,6 +386,10 @@ Every finished game — yours and your models' — is saved in the VM. **Nothing
 2. Copy the whole text it prints.
 3. On GitHub, open the repository → **Issues → New issue → 📊 Result submission**, paste the text into the form, and submit it.
 4. A bot checks everything again (score, recorded commands, no keys or private data) and opens a pull request. When the maintainer merges it, your result appears on **[the leaderboard](https://jongwooish.github.io/OUTAGE-Bench/)** with a replay of every command.
+
+**What you should see:**
+
+![the bot comment and the pull request](../assets/screenshots/m4-01-02-bot-comment-and-pr.png)
 
 ✅ **Check:** the bot comments on your issue that the results passed the checks.
 

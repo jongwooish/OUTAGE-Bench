@@ -82,6 +82,10 @@ Sur le dernier écran, cliquez sur **Customize Hardware…** avant *Finish* :
 
 Cliquez sur **Close → Finish**. Si VMware propose *Easy Install*, il n'est pas utilisé pour Debian ; ce n'est pas grave.
 
+**Voici ce que vous devez voir :** VM d'exemple : 8 Go de mémoire, 4 processeurs, NAT. Ce VM de test a un disque de 20 Go ; 80 Go laissent de la place pour toutes les entreprises.
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ✅ **Vérification :** la VM `OUTAGE-Bench` apparaît dans la bibliothèque à gauche avec 8 Go de mémoire, 4 processeurs, 80 Go de disque et NAT.
 
 ---
@@ -117,6 +121,10 @@ ip -br a
 ```
 
 Regardez la ligne qui n'est pas `lo`, par exemple `ens33  UP  192.168.126.135/24`. L'IP est la partie avant `/24` (ici `192.168.126.135`).
+
+**Voici ce que vous devez voir :**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
 
 ✅ **Vérification :** `sudo whoami` affiche `root`, et vous avez noté l'IP de la VM.
 
@@ -211,6 +219,14 @@ bash lab/02-smoke-test/destroy.sh
                          └── [db]   PostgreSQL
 ```
 
+**Voici ce que vous devez voir :**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
 ✅ **Vérification :** `hello-world` affiche *Hello from Docker!*, `verify.sh` affiche **PASS 6 / FAIL 0**, et `lab up` se termine par **Health: 4/4**.
 
 > 💡 Prenez un autre instantané : `OUTAGE-Bench installed`.
@@ -271,6 +287,10 @@ Quand **RECOVERED!** s'affiche, le chronomètre s'arrête et vous obtenez votre 
 
 Essayez ensuite `--level normal` et `--level hard`. `./outage list` montre tous les scénarios. `--seed 42` rejoue exactement la même partie.
 
+**Voici ce que vous devez voir :**
+
+![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
+
 ✅ **Vérification :** vous avez vu **RECOVERED!** (ou abandonné) et `./outage report` affiche le post-mortem.
 
 ---
@@ -296,6 +316,10 @@ OUTAGE-Bench web is running. Open:
 3. Gardez la fenêtre SSH ouverte pendant l'utilisation. Appuyez sur **Ctrl + C** dans celle-ci pour arrêter l'écran web.
 
 L'écran web montre vos modèles, lance des parties d'IA, liste les résultats et prépare une soumission pour le classement.
+
+**Voici ce que vous devez voir :**
+
+![the web screen in a browser](../../assets/screenshots/m4-01-01-web-screen.png)
 
 ✅ **Vérification :** la page OUTAGE-Bench s'ouvre dans le navigateur de votre PC.
 
@@ -339,6 +363,10 @@ L'IA reçoit le même ticket et seulement quatre outils : lire le ticket, lire l
 
 > Les modèles cloud payants ou gratuits (Anthropic, OpenAI, Gemini, GitHub Models, Groq, OpenRouter …) s'ajoutent avec `./outage model add`. Les clés restent uniquement sur votre machine. Voir [07 Bench](../../07-Bench/README/README.fr.md).
 
+**Voici ce que vous devez voir :**
+
+![model list with an Ollama model ready](../../assets/screenshots/m3-01-01-model-list-ollama-ready.png)
+
 ✅ **Vérification :** la partie se termine par une ligne de résultat (récupéré ou non, temps, points).
 
 ---
@@ -358,6 +386,10 @@ Chaque partie terminée — la vôtre et celles de vos modèles — est enregist
 2. Copiez tout le texte affiché.
 3. Sur GitHub, ouvrez le dépôt → **Issues → New issue → 📊 Result submission**, collez le texte dans le formulaire et envoyez-le.
 4. Un bot revérifie tout (score, commandes enregistrées, aucune clé ni donnée privée) et ouvre une pull request. Quand le mainteneur la fusionne, votre résultat apparaît sur **[le classement](https://jongwooish.github.io/OUTAGE-Bench/)** avec un replay de chaque commande.
+
+**Voici ce que vous devez voir :**
+
+![the bot comment and the pull request](../../assets/screenshots/m4-01-02-bot-comment-and-pr.png)
 
 ✅ **Vérification :** le bot commente votre issue en indiquant que les résultats ont passé les contrôles.
 

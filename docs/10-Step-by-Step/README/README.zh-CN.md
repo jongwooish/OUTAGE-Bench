@@ -82,6 +82,10 @@
 
 点击 **Close → Finish**。如果 VMware 提示 *Easy Install*，Debian 不会用到它，没关系。
 
+**看到这样就对了：** 示例虚拟机：内存 8 GB、4 个处理器、NAT。这台测试虚拟机的磁盘是 20 GB；80 GB 能容下所有公司。
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ✅ **检查：** 左侧库中出现 `OUTAGE-Bench` 虚拟机：内存 8 GB、4 个处理器、80 GB 磁盘、NAT。
 
 ---
@@ -117,6 +121,10 @@ ip -br a
 ```
 
 看不是 `lo` 的那一行，例如 `ens33  UP  192.168.126.135/24`。`/24` 前面的部分就是 IP（这里是 `192.168.126.135`）。
+
+**看到这样就对了：**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
 
 ✅ **检查：** `sudo whoami` 输出 `root`，并且你已记下虚拟机的 IP。
 
@@ -211,6 +219,14 @@ bash lab/02-smoke-test/destroy.sh
                          └── [db]   PostgreSQL
 ```
 
+**看到这样就对了：**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
 ✅ **检查：** `hello-world` 输出 *Hello from Docker!*，`verify.sh` 显示 **PASS 6 / FAIL 0**，`lab up` 以 **Health: 4/4** 结束。
 
 > 💡 再拍一个快照：`OUTAGE-Bench installed`。
@@ -271,6 +287,10 @@ bash lab/02-smoke-test/destroy.sh
 
 接下来试试 `--level normal` 和 `--level hard`。`./outage list` 列出所有场景，`--seed 42` 可以重玩完全相同的一局。
 
+**看到这样就对了：**
+
+![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
+
 ✅ **检查：** 你看到了 **RECOVERED!**（或放弃了），并且 `./outage report` 显示了事后复盘。
 
 ---
@@ -296,6 +316,10 @@ OUTAGE-Bench web is running. Open:
 3. 使用期间保持 SSH 窗口打开。在其中按 **Ctrl + C** 即可关闭网页界面。
 
 网页界面可以查看你的模型、启动 AI 运行、列出结果，并生成提交到排行榜的内容。
+
+**看到这样就对了：**
+
+![the web screen in a browser](../../assets/screenshots/m4-01-01-web-screen.png)
 
 ✅ **检查：** 电脑浏览器中打开了 OUTAGE-Bench 页面。
 
@@ -339,6 +363,10 @@ AI 拿到同样的工单，只有四个工具：读工单、读告警、在节�
 
 > 付费或免费的云端模型（Anthropic、OpenAI、Gemini、GitHub Models、Groq、OpenRouter 等）用 `./outage model add` 添加。密钥只保存在你的机器上。参见 [07 基准测试](../../07-Bench/README/README.zh-CN.md)。
 
+**看到这样就对了：**
+
+![model list with an Ollama model ready](../../assets/screenshots/m3-01-01-model-list-ollama-ready.png)
+
 ✅ **检查：** 运行以一行结果结束（是否恢复、时间、分数）。
 
 ---
@@ -358,6 +386,10 @@ AI 拿到同样的工单，只有四个工具：读工单、读告警、在节�
 2. 复制它打印的全部文本。
 3. 在 GitHub 上打开仓库 → **Issues → New issue → 📊 Result submission**，把文本粘贴到表单中并提交。
 4. 机器人会再次检查所有内容（分数、记录的命令、没有密钥或隐私数据）并创建拉取请求。维护者合并后，你的结果会连同每条命令的回放出现在 **[排行榜](https://jongwooish.github.io/OUTAGE-Bench/)** 上。
+
+**看到这样就对了：**
+
+![the bot comment and the pull request](../../assets/screenshots/m4-01-02-bot-comment-and-pr.png)
 
 ✅ **检查：** 机器人在你的 Issue 中评论说结果通过了检查。
 

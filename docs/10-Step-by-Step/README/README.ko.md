@@ -82,6 +82,10 @@ VMware Workstation에서 **File → New Virtual Machine…**을 누르고 마법
 
 **Close → Finish**를 눌러요. VMware가 *Easy Install*을 권해도 Debian에는 쓰이지 않아요. 괜찮아요.
 
+**이렇게 보이면 돼요:** 예시 VM: 메모리 8 GB, 프로세서 4, NAT. 이 테스트 VM의 디스크는 20 GB예요. 80 GB면 모든 회사를 돌릴 여유가 있어요.
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ✅ **확인:** 왼쪽 라이브러리에 `OUTAGE-Bench` VM이 메모리 8 GB, 프로세서 4, 디스크 80 GB, NAT로 보여요.
 
 ---
@@ -117,6 +121,10 @@ ip -br a
 ```
 
 `lo`가 아닌 줄을 보세요. 예를 들어 `ens33  UP  192.168.126.135/24`. `/24` 앞부분이 IP예요. (여기서는 `192.168.126.135`)
+
+**이렇게 보이면 돼요:**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
 
 ✅ **확인:** `sudo whoami`가 `root`를 출력하고, VM IP를 적어 뒀어요.
 
@@ -211,6 +219,14 @@ bash lab/02-smoke-test/destroy.sh
                          └── [db]   PostgreSQL
 ```
 
+**이렇게 보이면 돼요:**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
 ✅ **확인:** `hello-world`가 *Hello from Docker!*를 출력하고, `verify.sh`가 **PASS 6 / FAIL 0**, `lab up`이 **Health: 4/4**로 끝나요.
 
 > 💡 스냅샷을 하나 더 찍으세요: `OUTAGE-Bench installed`.
@@ -271,6 +287,10 @@ bash lab/02-smoke-test/destroy.sh
 
 다음에는 `--level normal`, `--level hard`도 해 보세요. `./outage list`로 모든 시나리오를 볼 수 있고, `--seed 42`를 주면 똑같은 게임을 다시 할 수 있어요.
 
+**이렇게 보이면 돼요:**
+
+![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
+
 ✅ **확인:** **RECOVERED!**를 봤고(또는 포기했고), `./outage report`가 포스트모템을 보여 줘요.
 
 ---
@@ -296,6 +316,10 @@ OUTAGE-Bench web is running. Open:
 3. 쓰는 동안 SSH 창은 열어 두세요. 그 창에서 **Ctrl + C**를 누르면 웹 화면이 꺼져요.
 
 웹 화면에서는 내 모델 목록을 보고, AI 실행을 시작하고, 결과를 보고, 리더보드 제출용 글을 만들 수 있어요.
+
+**이렇게 보이면 돼요:**
+
+![the web screen in a browser](../../assets/screenshots/m4-01-01-web-screen.png)
 
 ✅ **확인:** 내 PC 브라우저에서 OUTAGE-Bench 페이지가 열려요.
 
@@ -339,6 +363,10 @@ AI도 똑같은 티켓을 받고, 도구는 딱 네 개만 써요. 티켓 읽기
 
 > 유료·무료 클라우드 모델(Anthropic, OpenAI, Gemini, GitHub Models, Groq, OpenRouter …)은 `./outage model add`로 추가해요. 키는 내 컴퓨터에만 남아요. [07 벤치마크](../../07-Bench/README/README.ko.md)를 보세요.
 
+**이렇게 보이면 돼요:**
+
+![model list with an Ollama model ready](../../assets/screenshots/m3-01-01-model-list-ollama-ready.png)
+
 ✅ **확인:** 실행이 결과 한 줄(복구 여부, 시간, 점수)로 끝나요.
 
 ---
@@ -358,6 +386,10 @@ AI도 똑같은 티켓을 받고, 도구는 딱 네 개만 써요. 티켓 읽기
 2. 출력된 글 전체를 복사해요.
 3. GitHub에서 저장소 → **Issues → New issue → 📊 Result submission**을 열고, 양식에 붙여 넣고 제출해요.
 4. 봇이 모든 걸 다시 확인하고(점수, 기록된 명령, 키나 개인 정보가 없는지) 풀 리퀘스트를 열어요. 관리자가 머지하면 결과가 모든 명령의 리플레이와 함께 **[리더보드](https://jongwooish.github.io/OUTAGE-Bench/)**에 나와요.
+
+**이렇게 보이면 돼요:**
+
+![the bot comment and the pull request](../../assets/screenshots/m4-01-02-bot-comment-and-pr.png)
 
 ✅ **확인:** 봇이 내 이슈에 결과가 검사를 통과했다고 댓글을 달아요.
 
