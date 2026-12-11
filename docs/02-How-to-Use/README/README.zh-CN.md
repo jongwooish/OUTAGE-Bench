@@ -24,6 +24,8 @@
 | `./outage bench --pick` | 最多选 10 个模型来玩 |
 | `./outage bench --model <名称> --scenario e1 --seeds 1,2,3` | 用指定的模型、场景和种子运行 |
 | `./outage mcp` | 通过 MCP 为外部代理提供四个工具 |
+| `./outage web` | Web 界面：模型、运行、结果、提交 (要在运行虚拟机的电脑上打开，用 `--host 0.0.0.0`) |
+| `./outage submit` | 把完成的游戏打包提交到排行榜 (先用 `--list` 查看) |
 
 ### 计分
 
@@ -56,4 +58,3 @@
 | 命令 | 作用 |
 |---|---|
 | `outage play --random` | 随机出动：不知道是哪家公司、什么故障 |
-| `outage web` | 在浏览器中打开 Web 界面 |
