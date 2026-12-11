@@ -15,8 +15,12 @@ jobs:
 
       - name: Shell scripts (shellcheck)
         run: |
-          files="$(git ls-files '*.sh') outage"
+          files="$(git ls-files '*.sh' ':!companies/*/config/*') outage"
           if [ -n "$files" ]; then shellcheck -S warning $files; fi
+          # Company scripts are templates ($$ = a literal $): check them as the lab gets them.
+          python3 -c "from engine import company; [company.load(n).render() for n in company.available()]"
+          rendered="$(find .outage/run -name '*.sh')"
+          if [ -n "$rendered" ]; then shellcheck -S warning $rendered; fi
 
       - name: YAML files parse
         run: |

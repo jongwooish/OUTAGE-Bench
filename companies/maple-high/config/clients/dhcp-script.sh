@@ -1,5 +1,7 @@
 #!/bin/sh
 # Called by udhcpc: applies the address, gateway and DNS the DHCP server hands out.
+# udhcpc sets interface, ip, mask, router, dns and domain in the environment.
+# shellcheck disable=SC2154
 case "$$1" in
     deconfig)
         ip addr flush dev "$$interface" ;;
