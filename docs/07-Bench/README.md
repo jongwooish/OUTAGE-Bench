@@ -45,6 +45,17 @@ People, API models and MCP agents all play by the same rules, recorder and score
 
 Or let the server start the game: `./outage mcp --play garage-labs --level hard`.
 
+## Submitting results and the leaderboard
+
+Every finished game — yours or a model's — is kept on your PC in `.outage/results/`. Nothing is sent until you choose to.
+
+1. `./outage submit` (or the **Make a submission** button in `./outage web`) checks every result and bundles them into one text.
+2. Open the **📊 Result submission** issue form on GitHub and paste the whole text.
+3. A bot checks everything again and opens a pull request. The maintainer merges it.
+4. The leaderboard updates itself: **[https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)** (with a replay of every command).
+
+Each result is re-checked before it is accepted: the score is recomputed from its own numbers, the risky commands are recounted from the recorded commands, the scenario pack must match, and keys, tokens, personal paths or public IPs are refused. Your GitHub user name is shown as the submitter; in the human league it is your name.
+
 ## Leagues
 
 | League | Compares |
