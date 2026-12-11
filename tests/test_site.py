@@ -35,6 +35,15 @@ class TestSite(BenchDir):
             for page in ("index.html", "replay.html", "app.js", "i18n.json"):
                 self.assertTrue((out / page).exists(), page)
 
+    def test_designer_games_are_a_reference_record(self):
+        r = self.finished()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "results"
+            (root / "human" / "jongwooish").mkdir(parents=True)
+            (root / "human" / "jongwooish" / "a.json").write_text(json.dumps({**r, "submitted_by": "jongwooish"}))
+            out, _ = bs.build(Path(d) / "site", root)
+            self.assertEqual(json.loads((out / "data.json").read_text())["results"][0]["badge"], "reference")
+
     def test_site_strings_exist_in_every_language(self):
         i18n = json.loads((paths.REPO / "site" / "i18n.json").read_text())
         self.assertEqual(set(i18n), {"en", "ko", "ja", "zh-CN", "fr", "es"})
