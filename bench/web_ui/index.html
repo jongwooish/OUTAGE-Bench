@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OUTAGE-Bench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1><span class="pager">[PAGER]</span><span data-t="title">OUTAGE-Bench</span></h1>
+      <p class="sub" id="status"></p>
+    </div>
+    <div id="lang"></div>
+  </header>
+  <main>
+    <section>
+      <h2 data-t="models"></h2>
+      <div class="wrap" id="models"></div>
+      <div class="card">
+        <b data-t="add"></b>
+        <div class="row">
+          <select id="preset"></select>
+          <input type="text" id="url" placeholder="http://localhost:8000/v1" hidden>
+          <input type="password" id="key" autocomplete="off">
+          <button class="plain" id="load" data-t="load"></button>
+        </div>
+        <div class="row">
+          <input type="text" id="modelId" list="modelList">
+          <datalist id="modelList"></datalist>
+          <input type="text" id="name">
+          <button class="go" id="save" data-t="save"></button>
+        </div>
+        <div class="msg" id="addMsg"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="run"></h2>
+      <p class="muted" data-t="pickHelp"></p>
+      <div class="chips" id="pick"></div>
+      <p class="muted" data-t="scenarioHelp"></p>
+      <div class="chips" id="scenarios"></div>
+      <div class="row">
+        <label><span data-t="seeds"></span> <input type="text" id="seeds" placeholder="1,2,3"></label>
+        <label><span data-t="steps"></span> <input type="number" id="steps" value="60" min="5" max="200"></label>
+        <label><span data-t="minutes"></span> <input type="number" id="minutes" value="30" min="1" max="240"></label>
+        <button class="go" id="start" data-t="start"></button>
+      </div>
+      <div class="msg" id="runMsg"></div>
+      <pre class="log" id="log" hidden></pre>
+    </section>
+
+    <section>
+      <h2 data-t="results"></h2>
+      <div class="wrap" id="results"></div>
+      <div class="row">
+        <button class="go" id="submit" data-t="submit"></button>
+        <span class="muted" data-t="submitHelp"></span>
+      </div>
+      <div class="msg" id="subMsg"></div>
+      <div id="subBox" hidden>
+        <textarea id="subText" readonly></textarea>
+        <div class="row">
+          <button class="plain" id="copy" data-t="copy"></button>
+          <a id="form" target="_blank" rel="noopener" data-t="openForm"></a>
+        </div>
+      </div>
+      <div class="card" id="replay" hidden></div>
+    </section>
+  </main>
+  <script src="ui.js"></script>
+</body>
+</html>
