@@ -1,79 +1,184 @@
-**English** | [한국어](README/README.ko.md) | [日本語](README/README.ja.md) | [简体中文](README/README.zh-CN.md) | [Français](README/README.fr.md) | [Español](README/README.es.md)
+<div align="center">
 
 # 🚨 OUTAGE-Bench
 
 ### It's 3 AM. The pager is screaming. Who fixes it first?
 
+**An infrastructure outage simulator and AI benchmark.** It builds a virtual company, breaks something on purpose, and lets people and AI models fix it under the same rules.
+
+**English** | [한국어](README/README.ko.md) | [日本語](README/README.ja.md) | [简体中文](README/README.zh-CN.md) | [Français](README/README.fr.md) | [Español](README/README.es.md)
+
+![Status](https://img.shields.io/badge/status-preparing%20v0.1-orange?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
+
+[🏆 Leaderboard](https://jongwooish.github.io/OUTAGE-Bench/) · [📖 Step-by-step guide](docs/10-Step-by-Step/README.md) · [Documentation](#-documentation) · [Changelog](CHANGELOG/README.md) · [Report a problem](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
+
+</div>
+
 > 🚧 **Under development — preparing v0.1.**
-> Today you can play Garage Labs (5 hard scenarios), let AI models play the same outages, and submit results to the leaderboard. See [Quick start](#-quick-start-available-now).
+> Today you can play Garage Labs (5 hard scenarios), let AI models play the same outages, and send results to the leaderboard.
 
-🏆 **Leaderboard:** [https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)
+## Contents
 
-**OUTAGE-Bench** is an **infrastructure outage simulator and AI benchmark**.
-It builds a virtual company network, **breaks something on purpose**, and lets people and AI models try to fix it under the same conditions.
+- [Choose how you want to start](#-choose-how-you-want-to-start)
+- [How it works](#-how-it-works)
+- [Core components](#-core-components)
+- [The four companies](#-the-four-companies)
+- [Scoring](#-scoring)
+- [AI models](#-ai-models)
+- [Quick start](#-quick-start)
+- [Submit to the leaderboard](#-submit-to-the-leaderboard)
+- [Documentation](#-documentation)
+- [Project structure](#-project-structure)
+- [Roadmap](#-roadmap)
+- [Safety](#-safety)
+- [How to write an issue](#-how-to-write-an-issue)
+- [Contributing](#-contributing)
+- [Citation](#-citation)
+- [License and author](#-license-and-author)
 
-- 🧑‍💻 **For people:** an on-call practice range — a timer, a score, a rank and an automatic postmortem.
-- 🤖 **For AI models:** an exam — the same tickets, the same tools and the same checker for every model, with a public leaderboard.
+---
 
-## 🧭 How it works
+## 🧭 Choose how you want to start
+
+| I want to… | Start here | Needs |
+|---|---|---|
+| **Set everything up from zero, slowly** | [📖 10 · Step by Step](docs/10-Step-by-Step/README.md) | a PC with 16 GB RAM, VMware Workstation |
+| Fix outages myself, on a timer | [Quick start](#-quick-start) → [02 · How to Use](docs/02-How-to-Use/README.md) | a Debian 13 VM |
+| Let AI models play (free local AI too) | [07 · Bench](docs/07-Bench/README.md) | the VM; Ollama or an API key |
+| Connect my own agent | [07 · Bench → MCP agents](docs/07-Bench/README.md#mcp-agents) | an agent that speaks MCP |
+| Just look at the results | [🏆 Leaderboard](https://jongwooish.github.io/OUTAGE-Bench/) | a browser |
+| Play in the browser / a Windows app | *planned for v0.1* | — |
+
+## 🔄 How it works
 
 ```
  ① Virtual company     routers, switches, web, DNS, DB ... (containerlab)
- ② Scenario            what to break and how to check it (one YAML file per outage)
+ ② Scenario            what to break and how to check it (one TOML file per outage)
  ③ Engine              reset → inject the fault → start the timer
  ④ Ticket              "The website won't open"  ← all the player gets
- ⑤ Player              a person (SSH) or an AI (4 MCP tools)
+ ⑤ Player              a person (shell) or an AI (4 tools, MCP)
  ⑥ Checker             is it really fixed? → stop the timer
  ⑦ Result              score, rank, postmortem → leaderboard
 ```
 
+## 🧩 Core components
+
+| Component | What it is | Where |
+|---|---|---|
+| **Virtual companies** | containerlab topologies of real software: FRR routers, a switch, nginx, BIND9, PostgreSQL, office PCs | [`companies/`](companies) |
+| **Scenarios** | one TOML file per outage: the ticket, the fault, hidden checks, hints and the answer, with seeded addresses | [`data/scenarios/`](data/scenarios) |
+| **Engine** | the `outage` command: build, break, time, check, score, record and write the postmortem | [`engine/`](engine) |
+| **Bench harness** | the same game for AI: four tools, the agent loop, model connections, up to 10 models per run, an MCP server | [`bench/`](bench) |
+| **Web screen** | `./outage web`: models, runs, results and submissions in your browser | [`bench/web_ui/`](bench/web_ui) |
+| **Leaderboard** | checked results, rebuilt automatically and published with a replay of every command | [`data/results/`](data/results) · [`site/`](site) |
+| **Practice labs** | host setup, a two-router smoke test and a first practice outage | [`lab/`](lab) |
+
 ## 🏢 The four companies
 
-| Company | Size | Focus |
-|---|---|---|
-| 🏠 Garage Labs | small startup | servers and services |
-| 🏢 Nightshift Corp. | HQ + branch office | routing and switching |
-| 🏫 Maple High | school | DHCP, VLANs, directory |
-| 🖥 CloudNine Hosting | data center | redundancy and cascading failures |
+| Company | Size | Focus | Status |
+|---|---|---|---|
+| 🏠 Garage Labs | small startup | servers and services | ✅ playable |
+| 🏢 Nightshift Corp. | HQ + branch office | routing and switching | ⬜ M5 |
+| 🏫 Maple High | school | DHCP, VLANs, directory | ⬜ M5 |
+| 🖥 CloudNine Hosting | data center | redundancy and cascading failures | ⬜ M5 |
 
 Five scenarios per company (2 easy, 2 normal, 1 hard), **20 in total**. The structure of each company is fixed; details such as IP ranges, host names and the exact fault location change with a **seed**, so answers cannot be memorized.
 
 ## 📊 Scoring
 
-✅ recovered · ⏱ time · 🔍 number of commands · ⚠️ **risky actions** (penalty) · 🧠 root-cause accuracy · 💰 cost per scenario (AI)
+| Rule | Value |
+|---|---|
+| Start | 1000 points |
+| Free time | 🟢 easy 5 min · 🟡 normal 10 min · 🔴 hard 15 min |
+| After the free time | −1 point every 2 seconds |
+| Each hint | −150 points |
+| Each risky command | −100 points |
+| Rank | S ≥ 900 · A ≥ 750 · B ≥ 600 · C ≥ 400 · D below · F gave up |
 
 Fixing the outage while breaking something else is not a clean win. OUTAGE-Bench catches "fixed it, but dangerously".
 
 ## 🤖 AI models
 
-- **Recommended Top 10:** the ten highest-scoring models on OUTAGE-Bench itself. Kept up to date automatically when new models or versions are released.
-- **Bring your own model:** add any model with a setup wizard or the web screen — no coding. Local models (Ollama, LM Studio) are detected automatically.
+- **Recommended Top 10:** the ten highest-scoring models on OUTAGE-Bench itself, kept up to date when new models or versions are released.
+- **Bring your own model:** add any model with a wizard or the web screen — no coding. Local models (Ollama, LM Studio) are detected automatically and cost nothing.
 - Pick **up to 10 models per run** and compare them side by side.
 - Every result records the **exact pinned model ID**, settings, date and scenario-pack version. Aliases such as `latest` are never used.
 
-## 🚀 Quick start (available now)
+## 🚀 Quick start
 
-You need VMware Workstation and a Debian 13 VM (4 vCPU, 8 GB RAM, 60 GB disk or more).
+You need a Debian 13 VM (4 vCPU, 8 GB RAM, 60 GB disk or more). New to VMware or Debian? Follow **[10 · Step by Step](docs/10-Step-by-Step/README.md)** instead.
+
+Run the commands **one line at a time**:
 
 ```bash
 git clone https://github.com/jongwooish/OUTAGE-Bench.git
 cd OUTAGE-Bench
-bash lab/01-host-setup/setup-host.sh   # Docker + containerlab
-# log out and log back in, then:
-bash lab/02-smoke-test/deploy.sh        # two virtual routers
-bash lab/02-smoke-test/verify.sh        # expect: PASS 6 / FAIL 0
-bash lab/03-first-outage/break.sh       # your first outage
+bash lab/01-host-setup/setup-host.sh   # Docker + containerlab, then log out and back in
+./outage lab up garage-labs            # expect: Health 4/4
+./outage play garage-labs --level easy # a ticket arrives, the clock starts
+./outage check                         # which checks are still red?
+./outage shell pc1                     # investigate and fix
+./outage report                        # postmortem
 ```
 
-Then build your first virtual company and play:
+Let a free local AI play the same outage:
 
 ```bash
-./outage lab up garage-labs            # expect: Health 4/4
-./outage play garage-labs --level easy # a ticket arrives
-./outage check                         # fixed yet?
+./outage model list                    # Ollama models appear by themselves
+./outage bench --pick                  # tick up to 10 models
+./outage web --host 0.0.0.0            # or do it all in your browser
 ```
 
-Step-by-step guide: [Configuration](docs/06-Configuration/README.md)
+## 🏆 Submit to the leaderboard
+
+1. `./outage submit` bundles your finished games (yours and your models') into one text. Nothing leaves your PC before this.
+2. Paste it into the **📊 Result submission** issue form.
+3. A bot re-checks the score, the recorded commands and the scenario pack, refuses keys or private data, and opens a pull request.
+4. After the merge, the result appears on the **[leaderboard](https://jongwooish.github.io/OUTAGE-Bench/)** with a replay.
+
+| Badge | Meaning |
+|---|---|
+| ✅ Official | run by the official automation |
+| 🔁 Reproduced | a community result re-run officially with a similar outcome |
+| 🟡 Community | passed the automatic checks |
+| 📐 Reference | the scenario designer's own games (not ranked) |
+
+## 📚 Documentation
+
+| Document | What is inside |
+|---|---|
+| [01 · Get Started](docs/01-Get-Started/README.md) | what you need and what works today |
+| [02 · How to Use](docs/02-How-to-Use/README.md) | every `outage` command and the scoring rules |
+| [03 · Scenario Guide](docs/03-Scenario-Guide/README.md) | companies, scenarios and difficulty levels |
+| [04 · Concepts](docs/04-Concepts/README.md) | the ideas behind the project |
+| [05 · Architecture](docs/05-Architecture/README.md) | how the engine, checker and bench fit together |
+| [06 · Configuration](docs/06-Configuration/README.md) | the short setup reference |
+| [07 · Bench](docs/07-Bench/README.md) | AI models, the four tools, MCP, submissions, leagues |
+| [08 · Troubleshooting](docs/08-Troubleshooting/README.md) | real problems met while building this |
+| [09 · Reference](docs/09-Reference/README.md) | files, formats and settings |
+| [10 · Step by Step](docs/10-Step-by-Step/README.md) | **from an empty PC to the leaderboard, slowly, with VMware** |
+| [Changelog](CHANGELOG/README.md) | what changed |
+
+## 🗂 Project structure
+
+```text
+OUTAGE-Bench/
+├── outage            ← the command you run
+├── engine/           ← game engine: labs, scenarios, timer, checker, score, recorder, postmortem, results
+├── bench/            ← AI bench: four tools, agent loop, providers, model wizard, MCP server, web screen
+├── companies/        ← virtual companies (containerlab topologies and configs)
+├── data/
+│   ├── scenarios/    ← one TOML file per outage
+│   └── results/      ← accepted leaderboard results (official, community, human)
+├── site/             ← the leaderboard and replay pages (GitHub Pages)
+├── lab/              ← host setup, smoke test, first practice outage
+├── examples/         ← how to write your own scenario
+├── tools/            ← checks and builders: docs, scenarios, privacy, results, site
+├── tests/            ← unit tests (standard library only)
+├── docs/             ← documentation in 6 languages
+├── CHANGELOG/        ← changelog in 6 languages
+└── .github/          ← issue forms, issue guide, CI, submission bot, Pages
+```
 
 ## 🗺 Roadmap
 
@@ -85,43 +190,19 @@ Step-by-step guide: [Configuration](docs/06-Configuration/README.md)
 | M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | 🟢 in progress |
 | M4 | Web screen, result submission, leaderboard, replay viewer | 🟢 in progress |
 | M5 | Remaining 3 companies + 15 scenarios + real alerts | ⬜ |
-| M6 | Automation for new models, first official run → **v0.1 release** | ⬜ |
+| M6 | Automation for new models, browser and Windows editions, first official run → **v0.1 release** | ⬜ |
 
-## 🏷 Versions
-
-Versions are separated by **GitHub Releases only** (no version folders).
-
-- `v0.1` — first release with every feature
-- `v0.1.1`, `v0.1.2` … — small fixes
-- `v0.2`, `v0.3` … — model changes (**automatic**) or big changes
-
-## 📚 Documentation
-
-| | |
-|---|---|
-| [01 Get Started](docs/01-Get-Started/README.md) | [06 Configuration](docs/06-Configuration/README.md) |
-| [02 How to Use](docs/02-How-to-Use/README.md) | [07 Bench](docs/07-Bench/README.md) |
-| [03 Scenario Guide](docs/03-Scenario-Guide/README.md) | [08 Troubleshooting](docs/08-Troubleshooting/README.md) |
-| [04 Concepts](docs/04-Concepts/README.md) | [09 Reference](docs/09-Reference/README.md) |
-| [05 Architecture](docs/05-Architecture/README.md) | [Changelog](CHANGELOG/README.md) |
+Versions are published as **GitHub Releases only** (no version folders): `v0.1` first release · `v0.1.x` small fixes · `v0.2`, `v0.3` … model changes (**automatic**) or big changes.
 
 ## 🛡 Safety
 
-AI players run commands **only inside the isolated virtual company**. The lab is separated from the host and from the internet, and commands are limited in scope, time and count.
-
-## 👤 Author
-
-Scenarios designed by **Jongwoo Yun** — Gold Medalist, IT Network Systems, 2026 Gyeonggi Provincial Skills Competition (South Korea).
-
-## 📄 License
-
-[MIT](LICENSE)
+AI players run commands **only inside the isolated virtual company**. The lab is separated from the host and from the internet, and commands are limited in scope, time and count. API keys stay on your machine and are never written to results.
 
 ## 📝 How to write an issue
 
-Found a bug, have a scenario idea, or want a model tested? Please open an issue — it helps a lot.
+Found a bug, have a scenario idea, or want a model tested? Please open an issue — any of the 6 languages is fine.
 
-**1. Search first.** Look through [existing issues](https://github.com/jongwooish/OUTAGE-Bench/issues) to see if someone already reported it.
+**1. Search first.** Look through [existing issues](https://github.com/jongwooish/OUTAGE-Bench/issues) and [08 · Troubleshooting](docs/08-Troubleshooting/README.md).
 
 **2. Pick the right form.** Go to **Issues → New issue** and choose one:
 
@@ -147,11 +228,36 @@ docker --version
 containerlab version | head -n 8
 ```
 
-**5. Add screenshots if they help.** Blur anything personal first.
-
-**6. One problem per issue.** Two different problems → two issues.
+**5. Add screenshots if they help.** Blur anything personal first. **6. One problem per issue.**
 
 > ⚠️ **Never paste** API keys, passwords, tokens or the real IP addresses of your own network. Lab addresses such as `10.0.12.1` are fine.
 > Security problems: do not open a public issue — see [SECURITY.md](.github/SECURITY.md).
 
 More details: [Issue guide](.github/issue-guide/README.md)
+
+## 🤝 Contributing
+
+- **Scenario ideas** — use the 🧩 *Scenario idea* form, or write one yourself with [`examples/custom-scenario`](examples/custom-scenario) and check it with `python3 tools/check_scenarios.py`.
+- **Translations** — every document exists in 6 languages; fixes are welcome.
+- **Code** — standard-library Python only. Run `python3 -m unittest`, `python3 tools/check_docs.py` and `python3 tools/privacy_check.py` before a pull request. See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+## 📑 Citation
+
+If you use OUTAGE-Bench in a paper or report:
+
+```bibtex
+@software{outage_bench,
+  author = {Yun, Jongwoo},
+  title  = {OUTAGE-Bench: an infrastructure outage simulator and AI benchmark},
+  year   = {2026},
+  url    = {https://github.com/jongwooish/OUTAGE-Bench}
+}
+```
+
+## 📄 License and author
+
+- Code and documentation: [MIT License](LICENSE) © 2026 Jongwoo Yun.
+- Built on [containerlab](https://containerlab.dev), [FRR](https://frrouting.org), nginx, BIND9 and PostgreSQL — each keeps its own license.
+
+**Jongwoo Yun** — [@jongwooish](https://github.com/jongwooish) · scenarios designed by a Gold Medalist, IT Network Systems, 2026 Gyeonggi Provincial Skills Competition (South Korea).
+Also see [Kubernetes: ONCE UPON AN ESCAPE](https://github.com/jongwooish/Kubernetes-ONCE-UPON-AN-ESCAPE), [SteamOS-Unattended](https://github.com/jongwooish/SteamOS-Unattended) and [Claude-Squeeze](https://github.com/jongwooish/Claude-Squeeze).
