@@ -9,6 +9,7 @@ the API only says whether a key is set.
 """
 import json
 import secrets
+import socket
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,22 @@ from engine import __version__, game, results, scenario, session, submit
 from . import models, providers, runner as bench_runner
 
 UI = Path(__file__).resolve().parent / "web_ui"
+# Easy to read off a VM console and type by hand: no 0/O, 1/l/I.
+TOKEN_CHARS = "abcdefghjkmnpqrstuvwxyz23456789"
+
+
+def new_token(n=10):
+    return "".join(secrets.choice(TOKEN_CHARS) for _ in range(n))
+
+
+def local_ip():
+    """The address other machines use to reach this one (no packet is sent)."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("192.0.2.1", 9))
+            return s.getsockname()[0]
+    except OSError:
+        return "<this-VM-IP>"
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8"}
 
@@ -76,7 +93,7 @@ def summary(r, name=None):
 
 class App:
     def __init__(self, lab, token=None, http=providers.http_json):
-        self.lab, self.token, self.http = lab, token or secrets.token_urlsafe(16), http
+        self.lab, self.token, self.http = lab, token or new_token(), http
         self.job = Job()
 
     # --- API ------------------------------------------------------------------------
@@ -226,7 +243,7 @@ def handler_for(app):
 def serve(lab, host="127.0.0.1", port=8765, token=None, say=print):
     app = App(lab, token)
     httpd = ThreadingHTTPServer((host, port), handler_for(app))
-    shown = "localhost" if host in ("127.0.0.1", "localhost") else (host if host != "0.0.0.0" else "<this-VM-IP>")
+    shown = "localhost" if host in ("127.0.0.1", "localhost") else (host if host != "0.0.0.0" else local_ip())
     say(f"OUTAGE-Bench web is running. Open:\n\n  http://{shown}:{port}/?token={app.token}\n")
     if host not in ("127.0.0.1", "localhost"):
         say("  Reachable from other machines on your network - keep the token private. Ctrl+C to stop.")
