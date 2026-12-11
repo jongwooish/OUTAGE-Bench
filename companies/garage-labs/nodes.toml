@@ -1,0 +1,9 @@
+# What each node is, shown to players and AI agents.
+# Descriptions only: this file is not part of the scenario pack fingerprint,
+# so wording can be improved without making earlier results incomparable.
+pc1 = "office PC"
+gw = "router, FRR: use vtysh"
+sw = "switch"
+web = "web server, nginx"
+dns = "DNS server, BIND9"
+db = "database server, PostgreSQL"

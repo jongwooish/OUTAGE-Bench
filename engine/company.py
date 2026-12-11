@@ -17,6 +17,9 @@ def fill(text, values, strict=False):
     return t.substitute(values) if strict else t.safe_substitute(values)
 
 
+ROLES_FILE = "nodes.toml"   # node descriptions; not part of the scenario pack fingerprint
+
+
 @dataclass
 class Check:
     name: str
@@ -192,6 +195,11 @@ class Company:
             sleep(interval)
 
 
+def _roles(folder):
+    f = folder / ROLES_FILE
+    return tomllib.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def load(name):
     folder = paths.COMPANIES / name
     f = folder / "company.toml"
@@ -211,7 +219,7 @@ def load(name):
         health=[Check(**h) for h in d.get("health", [])],
         shell_nodes=d.get("shell_nodes", []),
         random=d.get("random", {}),
-        roles=d.get("nodes", {}),
+        roles=_roles(folder),
     )
 
 

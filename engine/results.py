@@ -10,7 +10,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from . import __version__, paths, recorder
+from . import __version__, company, paths, recorder
 from .score import score
 
 FORMAT = 1
@@ -20,7 +20,8 @@ KINDS = ("human", "model", "agent")
 def pack_hash(company_name, scenario_ids):
     """Fingerprint of the company files and the scenarios, so results compare like with like."""
     h = hashlib.sha256()
-    files = sorted(p for p in (paths.COMPANIES / company_name).rglob("*") if p.is_file())
+    files = sorted(p for p in (paths.COMPANIES / company_name).rglob("*")
+                   if p.is_file() and p.name != company.ROLES_FILE)
     files += [paths.SCENARIOS / company_name / f"{sid}.toml" for sid in sorted(scenario_ids)]
     for f in files:
         h.update(str(f.relative_to(paths.REPO)).encode())

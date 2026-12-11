@@ -1,4 +1,5 @@
 """Result format and the validator: real games pass, edited or leaky results fail."""
+import unittest
 import importlib.util
 import json
 
@@ -150,3 +151,20 @@ class TestIntake(BenchDir):
     def test_garbage_and_bad_names(self):
         self.assertEqual(self.intake.intake("hello", "octo-cat", data_dir=self.out)[0], [])
         self.assertIn("Invalid", self.intake.intake("{}", "bad name; rm", data_dir=self.out)[1][0])
+
+
+class TestPackHash(unittest.TestCase):
+    def test_node_descriptions_do_not_change_the_pack(self):
+        from engine import company, paths, results
+        roles = paths.COMPANIES / "garage-labs" / company.ROLES_FILE
+        before = results.pack_hash("garage-labs", ["e1"])
+        original = roles.read_text(encoding="utf-8")
+        try:
+            roles.write_text(original + 'extra = "a better description"\n', encoding="utf-8")
+            self.assertEqual(results.pack_hash("garage-labs", ["e1"]), before)
+        finally:
+            roles.write_text(original, encoding="utf-8")
+
+    def test_companies_have_their_own_pack(self):
+        from engine import results
+        self.assertNotEqual(results.pack_hash("garage-labs", ["e1"]), results.pack_hash("nightshift-corp", ["e1"]))
