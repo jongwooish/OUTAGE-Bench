@@ -140,6 +140,37 @@ class TestCompany(StateDir):
         sw = next(st for st in company.load("nightshift-corp").setup if st["node"] == "hq-sw")
         self.assertIn("vlan_filtering 1", sw["run"])
 
+    def test_maple_high_renders(self):
+        c = company.load("maple-high")
+        text = c.render().read_text()
+        self.assertIn("name: outage-maple-high", text)
+        self.assertNotIn("$", text)
+        self.assertEqual(text.count("mtu: 1500"), 10)
+        run = c.run_dir
+        self.assertIn("opt router  10.30.20.1", (run / "dhcp" / "udhcpd-students.conf").read_text())
+        self.assertIn("interface   eth1.10", (run / "dhcp" / "udhcpd-staff.conf").read_text())
+        zone = (run / "dns" / "zones" / "db.maple.school").read_text()
+        self.assertIn("sso     IN A    10.30.30.11", zone)
+        self.assertIn("portal  IN A    10.30.30.10", zone)
+        self.assertIn("www     IN A    198.51.100.10", (run / "dns" / "zones" / "db.example.net").read_text())
+        nginx = (run / "portal" / "conf.d" / "default.conf").read_text()
+        self.assertIn("set $sso http://sso.maple.school:8080;", nginx)
+        self.assertIn("# video settings", nginx)
+        self.assertIn("bind = 0.0.0.0", (run / "directory" / "directory.conf").read_text())
+        for script in ["dhcp/maple-dhcpd.sh", "clients/dhcp-script.sh", "clients/renew.sh",
+                       "directory/maple-directory.sh"]:
+            self.assertTrue((run / script).read_text().startswith("#!/bin/sh"), script)
+
+    def test_maple_high_nodes_and_checks(self):
+        c = company.load("maple-high")
+        self.assertEqual(set(c.shell_nodes), {s["node"] for s in c.setup})
+        for node in c.shell_nodes:
+            self.assertIn(node, c.roles)
+        self.assertTrue(c.is_router("core-r"))
+        names = [ch.name for ch in c.checks()]
+        self.assertEqual(len(names), 7)
+        self.assertIn("students cannot open the teacher area (403)", names)
+
     def test_nodes_are_described(self):
         c = company.load("nightshift-corp")
         self.assertIn("hq-r (HQ router, FRR: use vtysh)", c.describe_nodes())
