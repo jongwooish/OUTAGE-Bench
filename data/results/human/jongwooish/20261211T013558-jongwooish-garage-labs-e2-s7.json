@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "outage_version": "0.1.0.dev1",
+  "tested_at": "2026-12-11T01:35:58+00:00",
+  "player": {
+    "kind": "human",
+    "name": "jongwooish"
+  },
+  "company": "garage-labs",
+  "scenario": "e2",
+  "difficulty": "easy",
+  "seed": 7,
+  "scenario_pack": "d8d92281e41bd4dd",
+  "status": "recovered",
+  "recovered": true,
+  "seconds": 240,
+  "grace": 300,
+  "hints": 0,
+  "risky": 0,
+  "points": 1000,
+  "rank": "S",
+  "commands": [],
+  "submitted_by": "jongwooish"
+}
