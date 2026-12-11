@@ -14,6 +14,15 @@ lab = "outage-garage-labs"          # containerlab lab name -> containers clab-<
 topology = "topology.clab.yml"      # template inside this folder
 shell_nodes = ["pc1", "gw", "sw", "web", "dns", "db"]
 
+# What each node is, shown to players and AI agents.
+[nodes]
+pc1 = "office PC"
+gw = "router, FRR: use vtysh"
+sw = "switch"
+web = "web server, nginx"
+dns = "DNS server, BIND9"
+db = "database server, PostgreSQL"
+
 # Picked by the game seed, so the same scenario never looks the same twice.
 # `lab up` without a seed uses the first value of each list (the addresses drawn above).
 [random]

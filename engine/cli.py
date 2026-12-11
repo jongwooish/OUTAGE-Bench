@@ -215,7 +215,7 @@ def cmd_shell(args, runner):
     if args.node not in c.shell_nodes:
         say(f"unknown node '{args.node}'. Nodes: {', '.join(c.shell_nodes)}")
         return 2
-    if args.node == "gw":
+    if c.is_router(args.node):
         say("tip: type 'vtysh' for the router CLI, 'exit' to leave")
     container = c.container(args.node)
     shell = "bash" if runner.exec(container, "command -v bash >/dev/null").ok else "sh"

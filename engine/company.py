@@ -48,6 +48,7 @@ class Company:
     health: list = field(default_factory=list)
     shell_nodes: list = field(default_factory=list)
     random: dict = field(default_factory=dict)
+    roles: dict = field(default_factory=dict)     # node -> what it is, shown to players
     seed: int | None = None
 
     # --- naming -------------------------------------------------------------
@@ -61,6 +62,13 @@ class Company:
     @property
     def topo_file(self):
         return self.run_dir / "topology.clab.yml"
+
+    def describe_nodes(self):
+        """'pc1 (office PC), gw (router, FRR: vtysh), ...' - names alone when no roles are given."""
+        return ", ".join(f"{n} ({self.roles[n]})" if n in self.roles else n for n in self.shell_nodes)
+
+    def is_router(self, node):
+        return "vtysh" in self.roles.get(node, "")
 
     # --- seed -----------------------------------------------------------------
     def use_seed(self, seed):
@@ -203,6 +211,7 @@ def load(name):
         health=[Check(**h) for h in d.get("health", [])],
         shell_nodes=d.get("shell_nodes", []),
         random=d.get("random", {}),
+        roles=d.get("nodes", {}),
     )
 
 

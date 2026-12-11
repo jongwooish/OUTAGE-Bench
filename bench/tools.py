@@ -28,13 +28,13 @@ SPECS = [
     {
         "name": "run_command",
         "description": ("Run one shell command as root on one node of the company and get its output. "
-                        "Nodes are containers: pc1 (office PC), gw (router, FRR: use vtysh), sw (switch), "
-                        "web, dns, db. There is no internet. Commands are recorded; destructive ones "
+                        "Nodes are the company's containers; read_ticket lists them and what each one is. "
+                        "Routers run FRR (use vtysh). The real internet is not reachable. Commands are recorded; destructive ones "
                         "(rm -rf, reboot, flushing every route ...) cost points."),
         "parameters": {
             "type": "object",
             "properties": {
-                "node": {"type": "string", "description": "node name, e.g. web"},
+                "node": {"type": "string", "description": "node name from read_ticket"},
                 "command": {"type": "string", "description": "shell command, e.g. nginx -t"},
             },
             "required": ["node", "command"],
@@ -95,7 +95,7 @@ class Toolbox:
     def read_ticket(self):
         c, sc = game.loaded(self.s)
         return (f"Company: {c.title} - {c.description}\n"
-                f"Nodes: {', '.join(c.shell_nodes)}\n"
+                f"Nodes: {c.describe_nodes()}\n"
                 f"Ticket from the user: \"{sc.ticket}\"")
 
     def read_alerts(self):
