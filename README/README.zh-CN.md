@@ -83,7 +83,7 @@
 |---|---|---|---|
 | 🏠 Garage Labs | 小型创业公司 | 服务器和服务 | ✅ 可以玩 |
 | 🏢 Nightshift Corp. | 总部 + 分部 | 路由与交换 | 🧪 测试中 |
-| 🏫 Maple High | 学校 | DHCP、VLAN、目录服务 | ⬜ M5 |
+| 🏫 Maple High | 学校 | DHCP、VLAN、目录服务 | 🧪 测试中 |
 | 🖥 CloudNine Hosting | 数据中心 | 冗余与连锁故障 | ⬜ M5 |
 
 每家公司 5 个场景（easy 2、normal 2、hard 1），**共 20 个**。公司结构固定；IP 段、主机名、故障的确切位置等细节随 **种子** 变化，所以无法背答案。
