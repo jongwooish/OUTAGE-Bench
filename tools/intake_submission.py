@@ -47,10 +47,10 @@ def intake(body, user, data_dir=None):
         tag = f"{r.get('company', '?')}/{r.get('scenario', '?')} seed {r.get('seed', '?')}"
         if errors:
             bad += 1
-            lines.append(f"- ❌ #{i} {tag}: " + "; ".join(errors))
+            lines.append(f"- ❌ {i}. {tag}: " + "; ".join(errors))
         else:
             who = r["player"]["name"] if r["player"]["kind"] != "human" else user
-            lines.append(f"- ✅ #{i} {tag} - {who}: {r['points']} pts ({r['rank']})")
+            lines.append(f"- ✅ {i}. {tag} - {who}: {r['points']} pts ({r['rank']})")
     if bad:
         return [], [f"{bad} of {len(found)} result(s) failed the checks, so nothing was added:", ""] + lines
     root = data_dir or (paths.REPO / "data" / "results")
