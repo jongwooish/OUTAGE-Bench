@@ -1,0 +1,23 @@
+# Maple High - easy 2
+id = "e2"
+company = "maple-high"
+difficulty = "easy"
+ticket = "The whole third floor is offline: no portal, no internet, teachers cannot sign in. The caretaker checked the switch cupboard and says every light is green and no cable is loose. The rest of the school is fine."
+break_wait = 3
+
+hints = [
+  "Every device on the third floor fails, so look at what they share: the third-floor switch and its uplink to the core switch. Can lab-pc reach its own gateway?",
+  "The links are up (ip link shows UP everywhere), so look at how the switches forward frames. On the core switch, `bridge link` shows each port's state.",
+  "A bridge port can be UP and still not forward anything. Compare the state of core-sw eth2 (towards the third floor) with the other ports.",
+]
+
+rootcause = "On the core switch the port towards the third floor (core-sw eth2) was set to the 'disabled' forwarding state. The link stayed up, so every light was green, but the bridge forwarded nothing to or from the third floor."
+fix = "On core-sw: `bridge link set dev eth2 state 3` (forwarding). Check with `bridge link`."
+prevention = "Monitor port states, not only link lights; document manual port changes; check the third floor from a PC there after maintenance."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "ip link del br0"]
+
+# --- hidden ---
+[[inject]]
+node = "core-sw"
+type = "ns"
+run = "bridge link set dev eth2 state 0"

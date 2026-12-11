@@ -1,0 +1,27 @@
+# Maple High - normal 1
+id = "n1"
+company = "maple-high"
+difficulty = "normal"
+ticket = "Since the weekend server move, no teacher can sign in to the gradebook. The portal itself opens fine. Students say they are not affected, but they never could see the gradebook anyway. The new sign-in server 'was tested and works'."
+break_wait = 3
+
+hints = [
+  "Try it like a teacher: curl -i -u t.baker:chalk-2026 http://portal.$domain/teachers/ from teacher-pc. What does the portal answer, and what does its error log say (portal: /var/log/nginx/error.log or docker logs)?",
+  "The portal finds the sign-in service by name. What does that name resolve to, and is anything listening there? Compare with the directory node's real address.",
+  "DNS fixed (zone file on dns, then rndc reload)? Then test the service directly: curl http://<directory address>:8080/health. On directory: which address does it listen on (ss -ltn)?",
+  "The service reads /etc/maple/directory.conf. Restart it after editing: maple-directory restart.",
+]
+
+rootcause = "Two faults from the server move. (1) The DNS record sso.$domain still pointed to the old server address $server_net.250, so the portal could not reach the sign-in service at all. (2) The sign-in service itself had been set to listen on 127.0.0.1 only (bind = 127.0.0.1 in /etc/maple/directory.conf), so it 'worked' when tested on the server itself but nobody else could reach it."
+fix = "On dns: set `sso IN A $directory_ip` in /etc/bind/zones/db.$domain and run `rndc reload`. On directory: set `bind = 0.0.0.0` in /etc/maple/directory.conf and run `maple-directory restart`."
+prevention = "Update DNS as part of every server move, test services from a client network instead of from the server, and monitor the full sign-in path the way a teacher uses it."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "ip link del br0"]
+
+# --- hidden ---
+[[inject]]
+node = "dns"
+run = '''sed -i -E 's/^(sso[[:space:]]+IN[[:space:]]+A[[:space:]]+).*/\1$server_net.250/' /etc/bind/zones/db.$domain && for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = named ] && kill -HUP ${p#/proc/}; done; true'''
+
+[[inject]]
+node = "directory"
+run = "sed -i 's/^bind = .*/bind = 127.0.0.1/' /etc/maple/directory.conf && maple-directory restart"

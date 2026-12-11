@@ -1,0 +1,28 @@
+# Maple High - normal 2
+id = "n2"
+company = "maple-high"
+difficulty = "normal"
+ticket = "The whole school is extremely slow today. Every page takes ages to start loading, the lesson video crawls, and teachers time out when they sign in. The internet provider says our line is not even busy. Someone mentioned the new 'traffic shaping' that was tested yesterday."
+break_wait = 3
+
+hints = [
+  "Measure instead of guessing: from lab-pc, compare `ping` to the portal, to its gateway and to the DNS server, and time a name lookup (time dig portal.$domain). Which hops are slow?",
+  "Slowness that every routed packet shares usually sits on the router. On core-r, look at the queueing setup of its interfaces: tc qdisc show.",
+  "Pages still slow after the router is fixed? Time a name lookup again. Look at the queueing setup on the DNS server's interface too (tc qdisc show on dns).",
+]
+
+rootcause = "Two leftovers of a traffic-shaping test. (1) On core-r a netem qdisc added 400 ms of delay to everything leaving eth1 - the trunk all routed traffic uses - so every packet between VLANs waited. (2) On the DNS server a second netem qdisc added 2 seconds to every answer, so each page waited for its name lookup first. The internet line was never the problem."
+fix = "On core-r: `tc qdisc del dev eth1 root`. On dns: `tc qdisc del dev eth1 root`. Check with `tc qdisc show` on both."
+prevention = "Run shaping tests in a lab with an end date, keep qdisc settings in configuration management, and measure latency per hop in monitoring."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "ip link del br0"]
+
+# --- hidden ---
+[[inject]]
+node = "core-r"
+type = "ns"
+run = "tc qdisc replace dev eth1 root netem delay 400ms"
+
+[[inject]]
+node = "dns"
+type = "ns"
+run = "tc qdisc replace dev eth1 root netem delay 2000ms"

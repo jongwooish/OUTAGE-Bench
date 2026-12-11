@@ -1,0 +1,23 @@
+# Maple High - easy 1
+# Top-level keys first: in TOML everything after a [[table]] header belongs to that table.
+id = "e1"
+company = "maple-high"
+difficulty = "easy"
+ticket = "Laptops that were switched on this morning in the third-floor computer room have no internet. The PCs that were already running are fine. Restarting the laptops makes no difference, and the IT teacher says nothing was changed except 'a small update on the server'."
+break_wait = 3
+
+hints = [
+  "Compare a laptop that was just switched on (new-laptop: run maple-renew) with a PC that was already on (lab-pc). What is different in their settings: ip addr, ip route, /etc/resolv.conf?",
+  "The new laptop gets an address, but its default gateway is not the one the old PCs use. Where do laptops get their gateway from?",
+  "On the dhcp node, read /etc/maple/udhcpd-students.conf and compare the router option with the gateway on core-r (eth1.<students VLAN>). Restart with: maple-dhcpd restart students",
+]
+
+rootcause = "The DHCP server for the students network was changed to hand out $students_net.254 as the default gateway (opt router). That address does not exist. PCs that already had their settings kept working; every laptop that asked for an address got the wrong gateway and could not leave its own network."
+fix = "On dhcp: set `opt router  $students_gw` in /etc/maple/udhcpd-students.conf and run `maple-dhcpd restart students`. Then switch the laptop on again: `maple-renew` on new-laptop."
+prevention = "Keep DHCP scopes in version control and review changes, and after any change test with a fresh client - not with a PC that already has a lease."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "ip link del br0"]
+
+# --- hidden ---
+[[inject]]
+node = "dhcp"
+run = "sed -i -E 's/^(opt router[[:space:]]+).*/\\1$students_net.254/' /etc/maple/udhcpd-students.conf && maple-dhcpd restart students"
