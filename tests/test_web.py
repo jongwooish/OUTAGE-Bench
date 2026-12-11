@@ -51,6 +51,11 @@ class TestWeb(BenchDir):
         with urllib.request.urlopen(self.base + "/?token=t0k") as r:
             self.assertIn(b"ui.js", r.read())
 
+    def test_token_is_easy_to_type(self):
+        t = web.new_token()
+        self.assertEqual(len(t), 10)
+        self.assertFalse(set(t) & set("0O1lI"))
+
     def test_files_outside_the_ui_folder_are_not_served(self):
         with self.assertRaises(urllib.error.HTTPError):
             urllib.request.urlopen(self.base + "/../web.py")
