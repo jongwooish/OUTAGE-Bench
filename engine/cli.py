@@ -386,6 +386,16 @@ def cmd_mcp(args, runner):
     return 0
 
 
+def cmd_web(args, runner):
+    from bench import web
+    try:
+        web.serve(runner, host=args.host, port=args.port, say=say)
+    except OSError as exc:
+        say(f"Cannot start the web screen on {args.host}:{args.port}: {exc}")
+        return 1
+    return 0
+
+
 # --- parser ------------------------------------------------------------------
 def build_parser():
     p = argparse.ArgumentParser(prog="outage", description="OUTAGE-Bench: break a virtual company, then fix it.")
@@ -446,6 +456,11 @@ def build_parser():
     be.add_argument("--max-minutes", type=int, default=30)
     be.add_argument("-y", "--yes", action="store_true", help="do not ask before starting")
     be.set_defaults(fn=cmd_bench)
+
+    we = sub.add_parser("web", help="open the web screen (models, runs, results, submit)")
+    we.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to reach it from the PC that runs the VM")
+    we.add_argument("--port", type=int, default=8765)
+    we.set_defaults(fn=cmd_web)
 
     mc = sub.add_parser("mcp", help="serve the four tools over MCP (stdio) for outside agents")
     mc.add_argument("--play", metavar="COMPANY", help="start a game first, e.g. garage-labs")
