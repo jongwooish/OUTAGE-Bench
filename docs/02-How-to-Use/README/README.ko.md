@@ -24,6 +24,8 @@
 | `./outage bench --pick` | 최대 10개 모델을 골라 플레이시키기 |
 | `./outage bench --model <이름> --scenario e1 --seeds 1,2,3` | 정한 모델, 시나리오, 시드로 실행 |
 | `./outage mcp` | 외부 에이전트용으로 도구 4개를 MCP로 제공 |
+| `./outage web` | 웹 화면: 모델, 실행, 결과, 제출 (VM을 돌리는 PC에서 열려면 `--host 0.0.0.0`) |
+| `./outage submit` | 끝난 게임을 리더보드 제출용으로 묶기 (`--list`로 먼저 확인) |
 
 ### 점수
 
@@ -56,4 +58,3 @@
 | 명령 | 하는 일 |
 |---|---|
 | `outage play --random` | 랜덤 출동: 어떤 회사, 어떤 장애인지 모르고 시작 |
-| `outage web` | 브라우저로 웹 화면 열기 |
