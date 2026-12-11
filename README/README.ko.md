@@ -78,7 +78,7 @@
 | 회사 | 규모 | 주제 | 상태 |
 |---|---|---|---|
 | 🏠 Garage Labs | 작은 스타트업 | 서버와 서비스 | ✅ 플레이 가능 |
-| 🏢 Nightshift Corp. | 본사 + 지점 | 라우팅과 스위칭 | ⬜ M5 |
+| 🏢 Nightshift Corp. | 본사 + 지점 | 라우팅과 스위칭 | 🧪 테스트 중 |
 | 🏫 Maple High | 학교 | DHCP, VLAN, 디렉터리 | ⬜ M5 |
 | 🖥 CloudNine Hosting | 데이터센터 | 이중화와 연쇄 장애 | ⬜ M5 |
 

@@ -78,7 +78,7 @@
 | Empresa | Tamaño | Enfoque | Estado |
 |---|---|---|---|
 | 🏠 Garage Labs | pequeña startup | servidores y servicios | ✅ jugable |
-| 🏢 Nightshift Corp. | sede + sucursal | enrutamiento y conmutación | ⬜ M5 |
+| 🏢 Nightshift Corp. | sede + sucursal | enrutamiento y conmutación | 🧪 en pruebas |
 | 🏫 Maple High | instituto | DHCP, VLAN, directorio | ⬜ M5 |
 | 🖥 CloudNine Hosting | centro de datos | redundancia y fallos en cascada | ⬜ M5 |
 

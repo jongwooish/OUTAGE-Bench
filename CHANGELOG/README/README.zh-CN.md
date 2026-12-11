@@ -20,3 +20,4 @@
 - AI 基准：四个工具、代理循环、OpenAI 兼容 / Anthropic / Gemini 连接、模型向导、本地 AI 检测、`bench --pick`(最多 10 个)、结果 JSON、MCP 服务器。
 - 排行榜：统一的结果格式、`outage submit`、提交机器人 (议题 → 已检查的拉取请求)、6 种语言的 GitHub Pages 排行榜和回放、`outage web`。
 - 文档：`10 · 一步一步`——用 VMware 从空电脑慢慢走到排行榜；重新组织 README (目录、核心组件、项目结构、参与贡献、引用)
+- Nightshift Corp.：使用 VLAN 的总部与通过专线连接的分部 (OSPF、ISP 上联)，8 个节点，5 个场景。面向参赛者和智能体的节点说明 (`nodes.toml`)

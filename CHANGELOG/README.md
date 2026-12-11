@@ -20,3 +20,4 @@ All notable changes are recorded here. Versions are published as GitHub Releases
 - AI bench: four tools, agent loop, OpenAI-compatible / Anthropic / Gemini connections, model wizard, local AI detection, `bench --pick` (up to 10), results JSON, MCP server.
 - Leaderboard: one result format, `outage submit`, submission bot (issue → checked pull request), GitHub Pages leaderboard in 6 languages with replay, `outage web`.
 - Docs: `10 · Step by Step` — from an empty PC to the leaderboard with VMware, slowly; README reorganized (contents, core components, project structure, contributing, citation).
+- Nightshift Corp.: HQ with VLANs and a branch over a private line (OSPF, ISP uplink), 8 nodes, 5 scenarios. Node descriptions for players and agents (`nodes.toml`).

@@ -78,7 +78,7 @@
 | Company | Size | Focus | Status |
 |---|---|---|---|
 | 🏠 Garage Labs | small startup | servers and services | ✅ playable |
-| 🏢 Nightshift Corp. | HQ + branch office | routing and switching | ⬜ M5 |
+| 🏢 Nightshift Corp. | HQ + branch office | routing and switching | 🧪 in testing |
 | 🏫 Maple High | school | DHCP, VLANs, directory | ⬜ M5 |
 | 🖥 CloudNine Hosting | data center | redundancy and cascading failures | ⬜ M5 |
 

@@ -20,3 +20,4 @@ Les changements notables sont consignés ici. Les versions sont publiées sous f
 - Benchmark IA : quatre outils, boucle d'agent, connexions compatibles OpenAI / Anthropic / Gemini, assistant de modèles, détection d'IA locale, `bench --pick` (jusqu'à 10), résultats JSON, serveur MCP.
 - Classement : un format de résultat unique, `outage submit`, bot de soumission (issue → pull request vérifiée), classement GitHub Pages en 6 langues avec relecture, `outage web`.
 - Docs : `10 · Pas à pas` — d'un PC vide au classement avec VMware, lentement ; README réorganisé (sommaire, composants principaux, structure du projet, contribuer, citation).
+- Nightshift Corp. : un siège avec VLAN et une agence reliée par une ligne privée (OSPF, liaison FAI), 8 nœuds, 5 scénarios. Descriptions des nœuds pour les joueurs et les agents (`nodes.toml`).

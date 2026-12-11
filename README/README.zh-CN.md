@@ -78,7 +78,7 @@
 | 公司 | 规模 | 重点 | 状态 |
 |---|---|---|---|
 | 🏠 Garage Labs | 小型创业公司 | 服务器和服务 | ✅ 可以玩 |
-| 🏢 Nightshift Corp. | 总部 + 分部 | 路由与交换 | ⬜ M5 |
+| 🏢 Nightshift Corp. | 总部 + 分部 | 路由与交换 | 🧪 测试中 |
 | 🏫 Maple High | 学校 | DHCP、VLAN、目录服务 | ⬜ M5 |
 | 🖥 CloudNine Hosting | 数据中心 | 冗余与连锁故障 | ⬜ M5 |
 
