@@ -3,7 +3,7 @@ import argparse
 import sys
 import time
 
-from . import __version__, company, game, paths, recorder, scenario, session
+from . import __version__, company, game, paths, recorder, results, scenario, session
 from .runner import CommandMissing, Runner
 from .score import fmt_time
 
@@ -135,6 +135,7 @@ def cmd_check(args, runner):
         say(f"  Start again:  ./outage play {s.company} --scenario {s.scenario}\n")
         return 1
     if res["status"] == "recovered":
+        _save_human(s)
         say()
         box([f"RECOVERED!   Time: {fmt_time(s.elapsed())}   Hints: {s.hints_used}   Risky: {len(s.risky)}",
              f"Score: {s.points}   Rank: {s.rank}"])
@@ -146,6 +147,12 @@ def cmd_check(args, runner):
         say(f"  [FAIL] {name}")
     say()
     return 1
+
+
+def _save_human(s):
+    """Keep the finished game as a result (it stays on this PC until `outage submit`)."""
+    c, sc = game.loaded(s)
+    results.save(results.build(s, sc, c, {"kind": "human", "name": "you"}))
 
 
 def cmd_hint(args, runner):
@@ -166,6 +173,7 @@ def cmd_giveup(args, runner):
     if not s:
         return 1
     sc = game.give_up(s)
+    _save_human(s)
     say(f"\n  Root cause: {sc.rootcause}\n\n  Fix: {sc.fix}\n")
     say("  The lab is still broken - try the fix yourself, then reset with ./outage lab reset")
     return 0
@@ -325,7 +333,7 @@ def cmd_bench(args, runner):
     for row in bench_runner.summary(results):
         say(f"{row['model'][:28]:<28} {row['recovered']:>4}/{row['runs']:<4} {row['points']:>8} "
             f"{fmt_time(row['seconds']):>9} {row['risky']:>6} {row['tokens']:>10}")
-    say(f"\nResults: {paths.BENCH / 'results'}   (they stay on this PC until you submit them)")
+    say(f"\nResults: {paths.STATE / 'results'}   (they stay on this PC until you submit them: ./outage submit)")
     return 0
 
 
