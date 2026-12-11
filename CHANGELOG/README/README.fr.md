@@ -18,3 +18,4 @@ Les changements notables sont consignés ici. Les versions sont publiées sous f
 - Enregistreur de commandes (`outage shell`, `outage run`) et −100 points par commande risquée.
 - `tools/check_scenarios.py` et `examples/custom-scenario`.
 - Benchmark IA : quatre outils, boucle d'agent, connexions compatibles OpenAI / Anthropic / Gemini, assistant de modèles, détection d'IA locale, `bench --pick` (jusqu'à 10), résultats JSON, serveur MCP.
+- Classement : un format de résultat unique, `outage submit`, bot de soumission (issue → pull request vérifiée), classement GitHub Pages en 6 langues avec relecture, `outage web`.
