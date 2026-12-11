@@ -1,22 +1,27 @@
 name: 🧑‍💻 Human record
-description: Submit your own record for the human league.
+description: Submit your own games for the human league.
+title: "[human] "
 labels: [human-record]
 body:
-  - type: textarea
-    id: file
+  - type: markdown
     attributes:
-      label: Record file
-      description: Drop the record file created by OUTAGE-Bench here.
+      value: |
+        Every game you finish is kept on your PC. Bundle them with `./outage submit` and paste the **whole file** below.
+        Your GitHub user name becomes your name on the human league.
+  - type: textarea
+    id: submission
+    attributes:
+      label: Submission
+      description: The whole content of the submission file.
+      render: json
     validations:
       required: true
-  - type: input
-    id: seed
-    attributes:
-      label: Seed (if you used a public seed)
   - type: checkboxes
     id: confirm
     attributes:
       label: Confirmation
       options:
-        - label: I solved it myself without looking at the scenario files or answers.
+        - label: I solved them myself without looking at the scenario files or answers.
+          required: true
+        - label: I did not edit the results by hand.
           required: true
