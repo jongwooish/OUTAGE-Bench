@@ -22,4 +22,24 @@ OUTAGE-Bench を作る中で見つかった問題をここにまとめます。�
 | OSPF が Full にならない | 1分ほど待ってから `sudo docker logs clab-outage-smoke-r1` を確認してください。 |
 | デプロイ直後に `verify.sh` が FAIL | OSPF には 10–40 秒かかります。もう一度 `verify.sh` を実行してください。 |
 
+## 実際に起きた問題の画面
+
+### `./outage: No such file or directory`
+
+新しいバージョンがまだ GitHub になく、`git pull` は *Already up to date* でした。公開後にもう一度 pull します。
+
+![./outage: No such file or directory](../../assets/screenshots/m1-01-01-pull-not-pushed.png)
+
+### 0 秒で `RECOVERED`
+
+複数行をまとめて貼り付けたため、最初の確認より先に修正が実行されました。1 行ずつ実行してください。
+
+![0 秒で `RECOVERED](../../assets/screenshots/m1-02-07-recovered-0s-error.png)
+
+### `bind() ... failed (98: Address in use)`
+
+nginx がすでに動いているのに、もう一度起動しました。
+
+![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
+
 それでも解決しない場合は 🐞 Bug report を投稿してください: [Issue ガイド](../../../.github/issue-guide/README/README.ja.md)

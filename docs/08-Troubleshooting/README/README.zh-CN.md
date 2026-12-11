@@ -22,4 +22,24 @@
 | OSPF 一直到不了 Full | 等待一分钟左右，然后运行 `sudo docker logs clab-outage-smoke-r1`。 |
 | 刚部署完 `verify.sh` 就显示 FAIL | OSPF 需要 10–40 秒。请再运行一次 `verify.sh`。 |
 
+## 真实问题截图
+
+### `./outage: No such file or directory`
+
+新版本还没推送到 GitHub，所以 `git pull` 显示 *Already up to date*。推送后再 pull 一次即可。
+
+![./outage: No such file or directory](../../assets/screenshots/m1-01-01-pull-not-pushed.png)
+
+### 0 秒就 `RECOVERED`
+
+一次粘贴了多行，修复命令在第一次检查之前就运行了。请一行一行地运行。
+
+![0 秒就 `RECOVERED](../../assets/screenshots/m1-02-07-recovered-0s-error.png)
+
+### `bind() ... failed (98: Address in use)`
+
+nginx 已经在运行，又启动了一次。
+
+![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
+
 仍然解决不了？请提交 🐞 Bug report：[Issue 指南](../../../.github/issue-guide/README/README.zh-CN.md)
