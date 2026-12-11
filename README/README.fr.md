@@ -5,7 +5,9 @@
 ### 3 h du matin. Le bipeur hurle. Qui répare en premier ?
 
 > 🚧 **En cours de développement — préparation de la v0.1.**
-> Vous pouvez déjà installer la base du laboratoire et essayer une première panne d'entraînement. Voir **Démarrage rapide** ci-dessous.
+> Aujourd'hui, vous pouvez jouer à Garage Labs (5 scénarios difficiles), faire résoudre les mêmes pannes par des modèles d'IA et soumettre les résultats au classement. Voir le **démarrage rapide** ci-dessous.
+
+🏆 **Classement :** [https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)
 
 **OUTAGE-Bench** est un **simulateur de pannes d'infrastructure et un benchmark pour l'IA**.
 Il construit le réseau d'une entreprise virtuelle, **casse quelque chose exprès**, puis laisse des humains et des modèles d'IA tenter la réparation dans les mêmes conditions.
@@ -81,7 +83,7 @@ Guide pas à pas : [Configuration](../docs/06-Configuration/README/README.fr.md)
 | M1 | Moteur de laboratoire + Garage Labs + CLI pour humains | ✅ terminé |
 | M2 | Format des scénarios, graines, notation, post-mortem + 5 scénarios | ✅ terminé |
 | M3 | Connexion IA (MCP), assistant de configuration, détection d'IA locale, jusqu'à 10 modèles | 🟢 en cours |
-| M4 | Écran web, soumission des résultats, classement, visionneuse de replays | ⬜ |
+| M4 | Écran web, soumission des résultats, classement, visionneuse de replays | 🟢 en cours |
 | M5 | Les 3 autres entreprises + 15 scénarios + vraies alertes | ⬜ |
 | M6 | Automatisation des nouveaux modèles, premier passage officiel → **sortie v0.1** | ⬜ |
 
