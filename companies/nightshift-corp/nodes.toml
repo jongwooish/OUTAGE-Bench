@@ -1,0 +1,11 @@
+# What each node is, shown to players and AI agents.
+# Descriptions only: this file is not part of the scenario pack fingerprint,
+# so wording can be improved without making earlier results incomparable.
+hq-pc = "reception PC at HQ"
+hq-sw = "HQ switch with VLANs (Linux bridge: use bridge vlan)"
+hq-r = "HQ router, FRR: use vtysh"
+intranet = "intranet web server at HQ, nginx"
+br-r = "branch router, FRR: use vtysh"
+br-sw = "branch switch"
+br-pc = "branch office PC"
+isp = "the internet provider's router (not ours, but you may look)"

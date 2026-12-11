@@ -1,0 +1,195 @@
+# Nightshift Corp. - headquarters and one branch office
+#
+#   HQ                                                         BRANCH
+#   [hq-pc] staff VLAN --+                                     [br-pc]
+#                        |                                        |
+#                     [hq-sw] ==trunk== [hq-r] ===private line=== [br-r] -- [br-sw]
+#                        |                 |        OSPF area 0
+#   [intranet] server VLAN                 +-- internet uplink -- [isp]  (a public address)
+#
+#   staff     $net.10.0/24  VLAN $staff_vlan   gateway on hq-r eth1.<vlan>
+#   servers   $net.20.0/24  VLAN $server_vlan  gateway on hq-r eth1.<vlan>
+#   branch    $net.30.0/24                     gateway on br-r eth1
+#   hq-r has the default route to the ISP and hands it to the branch through OSPF.
+#
+# Template variables ($name) are filled in from [random] and [vars] when the lab is built.
+# Rendered files go to .outage/run/nightshift-corp/ so the repository is never modified.
+
+name = "nightshift-corp"
+title = "Nightshift Corp."
+description = "Headquarters with VLANs and a branch office over a private line, OSPF between the two, one internet uplink."
+lab = "outage-nightshift-corp"
+topology = "topology.clab.yml"
+shell_nodes = ["hq-pc", "hq-sw", "hq-r", "intranet", "br-r", "br-sw", "br-pc", "isp"]
+
+[random]
+net = ["10.20", "10.60", "10.88", "172.24", "192.168"]
+staff_vlan = ["10", "110", "310"]
+server_vlan = ["20", "120", "320"]
+pc_host = ["50", "77", "101"]
+srv_host = ["10", "30", "80"]
+wan_oct = ["0", "8", "64"]
+up_oct = ["0", "4", "100"]
+pub_host = ["10", "53", "80"]
+
+[vars]
+staff_net = "$net.10"
+server_net = "$net.20"
+branch_net = "$net.30"
+hq_gw = "$staff_net.1"
+srv_gw = "$server_net.1"
+br_gw = "$branch_net.1"
+hq_pc_ip = "$staff_net.$pc_host"
+br_pc_ip = "$branch_net.$pc_host"
+intranet_ip = "$server_net.$srv_host"
+wan_net = "10.255.$wan_oct"
+wan_hq = "$wan_net.1"
+wan_br = "$wan_net.2"
+up_net = "100.64.$up_oct"
+up_hq = "$up_net.1"
+up_isp = "$up_net.2"
+public_ip = "198.51.100.$pub_host"
+
+[files]
+"hq-r/daemons" = "hq-r/daemons"
+"hq-r/frr.conf" = "hq-r/frr.conf"
+"hq-r/vtysh.conf" = "hq-r/vtysh.conf"
+"br-r/daemons" = "br-r/daemons"
+"br-r/frr.conf" = "br-r/frr.conf"
+"br-r/vtysh.conf" = "br-r/vtysh.conf"
+"intranet/default.conf" = "intranet/conf.d/default.conf"
+"intranet/index.html" = "intranet/html/index.html"
+
+# --- network setup after deploy ---------------------------------------------
+# type "ns": on the host inside the node's network namespace; type "exec": inside the container.
+
+# HQ switch: a VLAN-aware bridge. eth1 = trunk to hq-r, eth2 = staff access, eth3 = server access.
+[[setup]]
+node = "hq-sw"
+type = "ns"
+run = "ip link add br0 type bridge vlan_filtering 1 2>/dev/null; ip link set br0 up; for i in eth1 eth2 eth3; do ip link set $i master br0; ip link set $i up; bridge vlan del dev $i vid 1; done; bridge vlan add dev eth1 vid $staff_vlan; bridge vlan add dev eth1 vid $server_vlan; bridge vlan add dev eth2 vid $staff_vlan pvid untagged; bridge vlan add dev eth3 vid $server_vlan pvid untagged"
+
+[[setup]]
+node = "br-sw"
+type = "ns"
+run = "ip link add br0 type bridge 2>/dev/null; ip link set br0 up; for i in eth1 eth2; do ip link set $i master br0; ip link set $i up; done"
+
+# HQ router: one VLAN subinterface per network on the trunk (router on a stick).
+[[setup]]
+node = "hq-r"
+type = "ns"
+run = "modprobe 8021q 2>/dev/null; sysctl -qw net.ipv4.ip_forward=1; ip link set eth1 up; ip link add link eth1 name eth1.$staff_vlan type vlan id $staff_vlan 2>/dev/null; ip link add link eth1 name eth1.$server_vlan type vlan id $server_vlan 2>/dev/null; ip addr replace $hq_gw/24 dev eth1.$staff_vlan; ip addr replace $srv_gw/24 dev eth1.$server_vlan; ip link set eth1.$staff_vlan up; ip link set eth1.$server_vlan up"
+
+[[setup]]
+node = "br-r"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1"
+
+[[setup]]
+node = "intranet"
+type = "ns"
+run = "ip addr replace $intranet_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $srv_gw dev eth1"
+
+[[setup]]
+node = "hq-pc"
+type = "ns"
+run = "ip addr replace $hq_pc_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $hq_gw dev eth1"
+
+[[setup]]
+node = "br-pc"
+type = "ns"
+run = "ip addr replace $br_pc_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $br_gw dev eth1"
+
+# The ISP: our uplink, a public address on its loopback, and a route back to the company.
+[[setup]]
+node = "isp"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1; ip addr replace $up_isp/30 dev eth1; ip link set eth1 up; ip addr replace $public_ip/32 dev lo; ip route replace $net.0.0/16 via $up_hq dev eth1"
+
+# Names the people at both offices use.
+[[setup]]
+node = "hq-pc"
+type = "exec"
+run = "printf '$intranet_ip intranet\n$br_pc_ip branch-pc\n$public_ip www.example.net\n' >> /etc/hosts"
+
+[[setup]]
+node = "br-pc"
+type = "exec"
+run = "printf '$intranet_ip intranet\n$hq_pc_ip reception-pc\n$public_ip www.example.net\n' >> /etc/hosts"
+
+# --- isolation: no management network (eth0), see garage-labs/company.toml ---
+
+[[setup]]
+node = "hq-pc"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "hq-sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "hq-r"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "intranet"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "br-r"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "br-sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "br-pc"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "isp"
+type = "ns"
+run = "ip link set eth0 down"
+
+# --- healthy state ----------------------------------------------------------
+
+[[health]]
+name = "HQ staff open the intranet"
+node = "hq-pc"
+run = "curl -s --max-time 5 http://intranet/"
+contains = "Night shift roster"
+
+[[health]]
+name = "the branch opens the intranet"
+node = "br-pc"
+run = "curl -s --max-time 5 http://intranet/"
+contains = "Night shift roster"
+
+[[health]]
+name = "HQ reaches the internet ($public_ip)"
+node = "hq-pc"
+run = "ping -c 1 -W 2 $public_ip"
+
+[[health]]
+name = "the branch reaches the internet ($public_ip)"
+node = "br-pc"
+run = "ping -c 1 -W 2 $public_ip"
+
+[[health]]
+name = "HQ support reaches the branch PC"
+node = "hq-pc"
+run = "ping -c 1 -W 2 $br_pc_ip"
+
+[[health]]
+name = "OSPF between HQ and the branch is Full"
+node = "hq-r"
+run = "vtysh -c 'show ip ospf neighbor'"
+contains = "Full"

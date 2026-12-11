@@ -1,0 +1,63 @@
+# Nightshift Corp. topology template. The run placeholder is replaced with the run folder path.
+name: outage-nightshift-corp
+
+topology:
+  nodes:
+    hq-r:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.1
+      binds:
+        - $run/hq-r/daemons:/etc/frr/daemons
+        - $run/hq-r/frr.conf:/etc/frr/frr.conf
+        - $run/hq-r/vtysh.conf:/etc/frr/vtysh.conf
+    br-r:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.1
+      binds:
+        - $run/br-r/daemons:/etc/frr/daemons
+        - $run/br-r/frr.conf:/etc/frr/frr.conf
+        - $run/br-r/vtysh.conf:/etc/frr/vtysh.conf
+    hq-sw:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    br-sw:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    intranet:
+      kind: linux
+      image: nginx:1.27-alpine
+      cmd: sh -c "nginx && tail -f /dev/null"
+      binds:
+        - $run/intranet/conf.d:/etc/nginx/conf.d
+        - $run/intranet/html:/usr/share/nginx/html
+    hq-pc:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    br-pc:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    isp:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+
+  # Real offices and leased lines use MTU 1500 (containerlab defaults to 9500).
+  links:
+    - endpoints: ["hq-r:eth1", "hq-sw:eth1"]      # trunk: staff + server VLANs
+      mtu: 1500
+    - endpoints: ["hq-pc:eth1", "hq-sw:eth2"]     # access: staff VLAN
+      mtu: 1500
+    - endpoints: ["intranet:eth1", "hq-sw:eth3"]  # access: server VLAN
+      mtu: 1500
+    - endpoints: ["hq-r:eth2", "br-r:eth2"]       # private line HQ <-> branch
+      mtu: 1500
+    - endpoints: ["br-r:eth1", "br-sw:eth1"]
+      mtu: 1500
+    - endpoints: ["br-pc:eth1", "br-sw:eth2"]
+      mtu: 1500
+    - endpoints: ["hq-r:eth3", "isp:eth1"]        # internet uplink
+      mtu: 1500
