@@ -24,6 +24,8 @@
 | `./outage bench --pick` | tick up to 10 models and let them play |
 | `./outage bench --model <name> --scenario e1 --seeds 1,2,3` | run chosen models, scenarios and seeds |
 | `./outage mcp` | serve the four tools over MCP for outside agents |
+| `./outage web` | web screen: models, runs, results, submit (`--host 0.0.0.0` to open it from the PC that runs the VM) |
+| `./outage submit` | bundle finished games for the leaderboard (`--list` to see them first) |
 
 ### Scoring
 
@@ -56,4 +58,3 @@ Commands you run through `./outage shell` or `./outage run` are recorded in the 
 | Command | What it will do |
 |---|---|
 | `outage play --random` | random call-out: unknown company, unknown outage |
-| `outage web` | open the web screen in your browser |
