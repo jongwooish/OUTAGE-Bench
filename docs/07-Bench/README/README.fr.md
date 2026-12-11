@@ -45,6 +45,17 @@ Humains, modèles par API et agents MCP jouent avec les mêmes règles, le même
 
 Ou laissez le serveur lancer la partie : `./outage mcp --play garage-labs --level hard`.
 
+## Soumettre des résultats et le classement
+
+Chaque partie terminée — la vôtre ou celle d'un modèle — reste sur votre PC dans `.outage/results/`. Rien n'est envoyé tant que vous ne le décidez pas.
+
+1. `./outage submit` (ou le bouton **Créer une soumission** de `./outage web`) vérifie chaque résultat et les regroupe en un seul texte.
+2. Ouvrez le formulaire d'issue **📊 Result submission** sur GitHub et collez tout le texte.
+3. Un bot revérifie tout et ouvre une pull request. Le mainteneur la fusionne.
+4. Le classement se met à jour tout seul : **[https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)** (avec la relecture de chaque commande)
+
+Chaque résultat est revérifié avant d'être accepté : le score est recalculé à partir de ses propres chiffres, les commandes risquées sont recomptées depuis les commandes enregistrées, le pack de scénarios doit correspondre, et les clés, jetons, chemins personnels ou IP publiques sont refusés. Votre nom d'utilisateur GitHub est affiché comme auteur ; dans la ligue humaine, c'est votre nom.
+
 ## Ligues
 
 | Ligue | Compare |
