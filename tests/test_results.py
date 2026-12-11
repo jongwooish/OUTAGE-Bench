@@ -77,3 +77,76 @@ class TestResults(BenchDir):
         r["status"] = "running"
         f.write_text(json.dumps(r))
         self.assertEqual(tool.main([str(f)]), 1)
+
+
+class TestSubmit(BenchDir):
+    def play_and_finish(self, lab, seed):
+        self.run_cli("play", "garage-labs", "--scenario", "e1", "--seed", str(seed), lab=lab)
+        lab.nginx_up = True
+        self.run_cli("check", lab=lab)
+
+    def test_submit_bundles_new_results_once(self):
+        from engine import submit
+        lab = BenchLab()
+        self.play_and_finish(lab, 1)
+        self.play_and_finish(lab, 2)
+        rc, out = self.run_cli("submit", lab=lab)
+        self.assertEqual(rc, 0)
+        self.assertIn("2 result(s) checked and bundled", out)
+        files = list((paths.STATE / "submissions").glob("*.json"))
+        data = json.loads(files[0].read_text())
+        self.assertEqual(len(data["results"]), 2)
+        self.assertEqual(submit.pending(), [])                  # nothing left to send
+        rc, out = self.run_cli("submit", lab=lab)
+        self.assertIn("Nothing new", out)
+
+    def test_broken_results_are_left_out(self):
+        from engine import submit
+        lab = BenchLab()
+        self.play_and_finish(lab, 1)
+        f, r = results.local()[0]
+        r["points"] = 5
+        f.write_text(json.dumps(r))
+        with self.assertRaises(submit.SubmitError):
+            submit.write(submit.pending())
+
+
+class TestIntake(BenchDir):
+    def setUp(self):
+        super().setUp()
+        spec = importlib.util.spec_from_file_location("intake", paths.REPO / "tools" / "intake_submission.py")
+        self.intake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.intake)
+        self.out = paths.STATE / "data"
+
+    def bundle_text(self):
+        from engine import submit
+        lab = BenchLab()
+        self.run_cli("play", "garage-labs", "--scenario", "e1", "--seed", "3", lab=lab)
+        lab.nginx_up = True
+        self.run_cli("check", lab=lab)
+        return submit.bundle(submit.pending())[0]
+
+    def test_issue_body_becomes_files_under_the_author(self):
+        body = "### Submission\n\n```json\n" + self.bundle_text() + "\n```\n\n### Notes\n\n_No response_"
+        written, lines = self.intake.intake(body, "octo-cat", data_dir=self.out)
+        self.assertEqual(len(written), 1)
+        saved = json.loads(written[0].read_text())
+        self.assertEqual(saved["player"]["name"], "octo-cat")       # people are named by their GitHub login
+        self.assertEqual(saved["submitted_by"], "octo-cat")
+        self.assertIn("/human/octo-cat/", str(written[0]))
+        again, lines = self.intake.intake(body, "octo-cat", data_dir=self.out)
+        self.assertEqual(again, [])                                  # duplicates are not added twice
+
+    def test_one_bad_result_blocks_the_whole_submission(self):
+        data = json.loads(self.bundle_text())
+        bad = dict(data["results"][0], points=1)
+        data["results"].append(bad)
+        written, lines = self.intake.intake(json.dumps(data), "octo-cat", data_dir=self.out)
+        self.assertEqual(written, [])
+        self.assertIn("failed the checks", lines[0])
+        self.assertFalse(self.out.exists())
+
+    def test_garbage_and_bad_names(self):
+        self.assertEqual(self.intake.intake("hello", "octo-cat", data_dir=self.out)[0], [])
+        self.assertIn("Invalid", self.intake.intake("{}", "bad name; rm", data_dir=self.out)[1][0])
