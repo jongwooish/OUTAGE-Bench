@@ -254,6 +254,40 @@ def _game_on(c):
     return s if s and s.status == "running" and s.company == c.name else None
 
 
+# --- submit ------------------------------------------------------------------
+def cmd_submit(args, runner):
+    from . import submit
+    if args.list:
+        items = submit.pending(limit=100)
+        if not items:
+            say("Nothing new to submit. Finish a game or a bench run first.")
+            return 0
+        for i, (f, r) in enumerate(items, 1):
+            p = r["player"]
+            who = p["name"] if p["kind"] == "human" else f"{p['name']} ({p.get('id', '')})"
+            mark = "RECOVERED" if r["recovered"] else "not recovered"
+            say(f"  {i:>2}) {r['company']}/{r['scenario']} seed {r['seed']:<7} {who:<32} {mark:<13} {r['points']:>4} pts")
+        return 0
+    items = submit.pending(limit=args.latest)
+    if not items:
+        say("Nothing new to submit. Finish a game or a bench run first.")
+        return 0
+    try:
+        path, text, problems = submit.write(items)
+    except submit.SubmitError as exc:
+        say(f"Cannot submit: {exc}")
+        return 1
+    for name, errors in problems:
+        say(f"  left out {name}: {'; '.join(errors)}")
+    say(f"\n{len(items) - len(problems)} result(s) checked and bundled ({len(text)} characters):")
+    say(f"  {path}")
+    say("\nTo send it:")
+    say(f"  1. Open {submit.FORM_URL}")
+    say("  2. Paste the whole file into the 'Submission' box (cat the file, or use ./outage web)")
+    say("  3. Create the issue. A bot checks it again and opens a pull request for the leaderboard.")
+    return 0
+
+
 # --- AI models ---------------------------------------------------------------
 def cmd_model(args, runner):
     from bench import models, wizard
@@ -387,6 +421,11 @@ def build_parser():
     run.add_argument("command", nargs=argparse.REMAINDER)
     run.add_argument("--company")
     run.set_defaults(fn=cmd_run)
+
+    su = sub.add_parser("submit", help="bundle finished games for the leaderboard")
+    su.add_argument("--latest", type=int, default=20, help="how many new results to include (default 20)")
+    su.add_argument("--list", action="store_true", help="only list what would be submitted")
+    su.set_defaults(fn=cmd_submit)
 
     mo = sub.add_parser("model", help="add, list or remove AI models")
     mo.add_argument("action", choices=["add", "list", "remove"], nargs="?", default="list")
