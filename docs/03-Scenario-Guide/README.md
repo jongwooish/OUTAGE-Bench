@@ -29,11 +29,11 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
-| 🟢 | "Only newly started laptops have no internet." |
-| 🟢 | "The whole third floor is offline." |
-| 🟡 | "Teacher accounts can't log in." |
-| 🟡 | "The whole school is extremely slow." |
-| 🔴 | "Online class videos keep freezing." |
+| 🟢 e1 | "Laptops that were switched on this morning in the third-floor computer room have no internet …" |
+| 🟢 e2 | "The whole third floor is offline: no portal, no internet, teachers cannot sign in. …" |
+| 🟡 n1 | "Since the weekend server move, no teacher can sign in to the gradebook. …" |
+| 🟡 n2 | "The whole school is extremely slow today. …" |
+| 🔴 h1 | "Online classes on the third floor keep freezing. …" |
 
 ## 🖥 CloudNine Hosting
 | | Ticket |

@@ -29,11 +29,11 @@ Cada empresa tiene cinco escenarios: 🟢 2 fáciles, 🟡 2 normales, 🔴 1 di
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
-| 🟢 | "Solo los portátiles recién encendidos no tienen Internet." |
-| 🟢 | "Toda la tercera planta está sin conexión." |
-| 🟡 | "Las cuentas del profesorado no pueden iniciar sesión." |
-| 🟡 | "Todo el instituto va lentísimo." |
-| 🔴 | "Los vídeos de las clases en línea se congelan sin parar." |
+| 🟢 e1 | "Los portátiles encendidos esta mañana en el aula de informática del tercer piso no tienen Internet …" |
+| 🟢 e2 | "Todo el tercer piso está sin conexión: ni portal, ni Internet, los profesores no pueden iniciar sesión. …" |
+| 🟡 n1 | "Desde el traslado de servidores del fin de semana, ningún profesor puede entrar en el cuaderno de notas. …" |
+| 🟡 n2 | "Hoy todo el instituto va lentísimo. …" |
+| 🔴 h1 | "Las clases en línea del tercer piso se congelan una y otra vez. …" |
 
 ## 🖥 CloudNine Hosting
 | | Ticket |

@@ -29,11 +29,11 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
-| 🟢 | « Seuls les portables qu'on vient d'allumer n'ont pas Internet. » |
-| 🟢 | « Tout le troisième étage est hors ligne. » |
-| 🟡 | « Les comptes des enseignants ne peuvent pas se connecter. » |
-| 🟡 | « Tout le lycée est extrêmement lent. » |
-| 🔴 | « Les vidéos des cours en ligne se figent sans arrêt. » |
+| 🟢 e1 | « Les portables allumés ce matin dans la salle informatique du 3e étage n'ont pas Internet … » |
+| 🟢 e2 | « Tout le 3e étage est coupé : ni portail, ni Internet, les enseignants ne peuvent pas se connecter. … » |
+| 🟡 n1 | « Depuis le déménagement des serveurs ce week-end, aucun enseignant ne peut se connecter au carnet de notes. … » |
+| 🟡 n2 | « Toute l'école est extrêmement lente aujourd'hui. … » |
+| 🔴 h1 | « Les cours en ligne du 3e étage n'arrêtent pas de se figer. … » |
 
 ## 🖥 CloudNine Hosting
 | | Ticket |
