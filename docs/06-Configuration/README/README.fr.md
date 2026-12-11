@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 Ouvrez ensuite **VM Settings → Processors** et activez **Virtualize Intel VT-x/EPT or AMD-V/RVI**. Ce n'est pas encore nécessaire, mais les futurs nœuds Windows Server s'en serviront.
 
+**Voici ce que vous devez voir :**
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## Étape 2 · Installer Debian 13
 
 - **Laissez le mot de passe root vide.** Le premier utilisateur reçoit alors `sudo` automatiquement.
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # l'adresse IP de la VM
 ```
 
+**Voici ce que vous devez voir :**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## Étape 3 · Récupérer OUTAGE-Bench
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > Astuce : vous pouvez travailler depuis votre PC en SSH : `ssh <utilisateur>@<IP-de-la-VM>`
+
+**Voici ce que vous devez voir :**
+
+![git clone](../../assets/screenshots/m1-00-03-git-clone.png)
 
 ## Étape 4 · Installer Docker et containerlab
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # fonctionne sans sudo
 containerlab version
 ```
+
+**Voici ce que vous devez voir :**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## Étape 5 · Test de fumée (deux routeurs, OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**Voici ce que vous devez voir :**
+
+![smoke test deploy](../../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## Étape 6 · Votre première panne
 
 ```bash
@@ -114,6 +136,10 @@ Repartir d'un état propre : `bash lab/02-smoke-test/deploy.sh` (il redéploie a
 ```bash
 bash lab/02-smoke-test/destroy.sh
 ```
+
+**Voici ce que vous devez voir :**
+
+![smoke test destroyed](../../assets/screenshots/m1-00-07-destroy.png)
 
 ## Étape 8 · Votre première entreprise : Garage Labs
 
@@ -142,3 +168,7 @@ Jouez un scénario. Lancez les commandes **une à la fois** et attendez la fin d
 ```
 
 Un problème ? → [08 Dépannage](../../../docs/08-Troubleshooting/README/README.fr.md)
+
+**Voici ce que vous devez voir :**
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)

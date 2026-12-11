@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 만든 뒤 **VM Settings → Processors**에서 **Virtualize Intel VT-x/EPT or AMD-V/RVI**를 켜요. 지금은 안 써도 되지만, 나중에 Windows Server 노드가 이 기능을 써요.
 
+**이렇게 보이면 돼요:**
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## 2단계 · Debian 13 설치
 
 - **root 비밀번호는 비워 두세요.** 그러면 처음 만드는 사용자가 자동으로 `sudo`를 쓸 수 있어요.
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # VM의 IP 주소
 ```
 
+**이렇게 보이면 돼요:**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## 3단계 · OUTAGE-Bench 받기
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > 팁: 내 PC에서 SSH로 접속해서 작업해도 돼요: `ssh <사용자>@<VM-IP>`
+
+**이렇게 보이면 돼요:**
+
+![git clone](../../assets/screenshots/m1-00-03-git-clone.png)
 
 ## 4단계 · Docker와 containerlab 설치
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # sudo 없이 되면 OK
 containerlab version
 ```
+
+**이렇게 보이면 돼요:**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## 5단계 · 스모크 테스트 (라우터 2대, OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**이렇게 보이면 돼요:**
+
+![smoke test deploy](../../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## 6단계 · 첫 장애
 
 ```bash
@@ -115,7 +137,11 @@ bash lab/03-first-outage/check.sh   # 복구됐나? 얼마나 걸렸나?
 bash lab/02-smoke-test/destroy.sh
 ```
 
-## Step 8 · 첫 회사: Garage Labs
+**이렇게 보이면 돼요:**
+
+![smoke test destroyed](../../assets/screenshots/m1-00-07-destroy.png)
+
+## 8단계 · 첫 회사: Garage Labs
 
 ```
 [pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
@@ -142,3 +168,7 @@ bash lab/02-smoke-test/destroy.sh
 ```
 
 문제가 생겼나요? → [08 트러블슈팅](../../../docs/08-Troubleshooting/README/README.ko.md)
+
+**이렇게 보이면 돼요:**
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)

@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 然后打开 **VM Settings → Processors**，启用 **Virtualize Intel VT-x/EPT or AMD-V/RVI**。现在还用不到，但以后的 Windows Server 节点会用到。
 
+**看到这样就对了：**
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## 第 2 步 · 安装 Debian 13
 
 - **root 密码留空。** 这样第一个创建的用户会自动获得 `sudo` 权限。
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # 虚拟机的 IP 地址
 ```
 
+**看到这样就对了：**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## 第 3 步 · 获取 OUTAGE-Bench
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > 提示：也可以在自己的电脑上通过 SSH 操作：`ssh <用户>@<虚拟机IP>`
+
+**看到这样就对了：**
+
+![git clone](../../assets/screenshots/m1-00-03-git-clone.png)
 
 ## 第 4 步 · 安装 Docker 和 containerlab
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # 不用 sudo 也能运行就 OK
 containerlab version
 ```
+
+**看到这样就对了：**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## 第 5 步 · 冒烟测试 (两台路由器，OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**看到这样就对了：**
+
+![smoke test deploy](../../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## 第 6 步 · 你的第一个故障
 
 ```bash
@@ -115,7 +137,11 @@ bash lab/03-first-outage/check.sh   # 恢复了吗？用了多久？
 bash lab/02-smoke-test/destroy.sh
 ```
 
-## Step 8 · 第一家公司：Garage Labs
+**看到这样就对了：**
+
+![smoke test destroyed](../../assets/screenshots/m1-00-07-destroy.png)
+
+## 第 8 步 · 第一家公司：Garage Labs
 
 ```
 [pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
@@ -142,3 +168,7 @@ bash lab/02-smoke-test/destroy.sh
 ```
 
 遇到问题？ → [08 故障排除](../../../docs/08-Troubleshooting/README/README.zh-CN.md)
+
+**看到这样就对了：**
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)

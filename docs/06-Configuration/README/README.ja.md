@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 作成後、**VM Settings → Processors** で **Virtualize Intel VT-x/EPT or AMD-V/RVI** を有効にします。今は使いませんが、後で Windows Server ノードが使います。
 
+**このように表示されれば OK：**
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## ステップ2 · Debian 13 をインストール
 
 - **root のパスワードは空のままにします。** すると最初に作るユーザーが自動的に `sudo` を使えます。
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # VM の IP アドレス
 ```
 
+**このように表示されれば OK：**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## ステップ3 · OUTAGE-Bench を取得
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > ヒント: 自分の PC から SSH で作業することもできます: `ssh <ユーザー>@<VM-IP>`
+
+**このように表示されれば OK：**
+
+![git clone](../../assets/screenshots/m1-00-03-git-clone.png)
 
 ## ステップ4 · Docker と containerlab をインストール
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # sudo なしで動けば OK
 containerlab version
 ```
+
+**このように表示されれば OK：**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## ステップ5 · スモークテスト (ルーター2台、OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**このように表示されれば OK：**
+
+![smoke test deploy](../../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## ステップ6 · 最初の障害
 
 ```bash
@@ -115,7 +137,11 @@ bash lab/03-first-outage/check.sh   # 復旧した？ どれくらいかかっ�
 bash lab/02-smoke-test/destroy.sh
 ```
 
-## Step 8 · 最初の会社: Garage Labs
+**このように表示されれば OK：**
+
+![smoke test destroyed](../../assets/screenshots/m1-00-07-destroy.png)
+
+## ステップ8 · 最初の会社: Garage Labs
 
 ```
 [pc1] 10.0.1.10 ── [gw] ── [sw] ──┬── [web] 10.0.2.10  nginx
@@ -142,3 +168,7 @@ bash lab/02-smoke-test/destroy.sh
 ```
 
 うまくいかない？ → [08 トラブルシューティング](../../../docs/08-Troubleshooting/README/README.ja.md)
+
+**このように表示されれば OK：**
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)

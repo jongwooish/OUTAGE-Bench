@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 Then open **VM Settings → Processors** and enable **Virtualize Intel VT-x/EPT or AMD-V/RVI**. It is not needed yet, but later Windows Server nodes will use it.
 
+**What you should see:**
+
+![VMware VM settings](../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## Step 2 · Install Debian 13
 
 - **Leave the root password empty.** The first user then gets `sudo` automatically.
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # the VM's IP address
 ```
 
+**What you should see:**
+
+![Debian 13 login with nproc and free](../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## Step 3 · Get OUTAGE-Bench
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > Tip: you can work from your own PC over SSH: `ssh <user>@<VM-IP>`.
+
+**What you should see:**
+
+![git clone](../assets/screenshots/m1-00-03-git-clone.png)
 
 ## Step 4 · Install Docker and containerlab
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # works without sudo
 containerlab version
 ```
+
+**What you should see:**
+
+![setup-host.sh summary](../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## Step 5 · Smoke test (two routers, OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**What you should see:**
+
+![smoke test deploy](../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## Step 6 · Your first outage
 
 ```bash
@@ -114,6 +136,10 @@ Start again from a clean state: `bash lab/02-smoke-test/deploy.sh` (it redeploys
 ```bash
 bash lab/02-smoke-test/destroy.sh
 ```
+
+**What you should see:**
+
+![smoke test destroyed](../assets/screenshots/m1-00-07-destroy.png)
 
 ## Step 8 · Your first company: Garage Labs
 
@@ -142,3 +168,7 @@ Play one scenario. Run the commands **one at a time** — wait until each one fi
 ```
 
 Something went wrong? → [08 Troubleshooting](../../docs/08-Troubleshooting/README.md)
+
+**What you should see:**
+
+![lab up garage-labs Health 4/4](../assets/screenshots/m1-01-03-lab-up-health-4of4.png)

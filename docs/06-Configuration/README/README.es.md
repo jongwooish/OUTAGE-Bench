@@ -18,6 +18,10 @@ VMware Workstation → **Create a New Virtual Machine**
 
 Después abre **VM Settings → Processors** y activa **Virtualize Intel VT-x/EPT or AMD-V/RVI**. Todavía no hace falta, pero los futuros nodos Windows Server lo usarán.
 
+**Esto es lo que deberías ver:**
+
+![VMware VM settings](../../assets/screenshots/m1-00-01-vm-resources.png)
+
 ## Paso 2 · Instalar Debian 13
 
 - **Deja vacía la contraseña de root.** Así el primer usuario recibe `sudo` automáticamente.
@@ -33,6 +37,10 @@ sudo whoami                                             # root
 ip -br a                                                # la dirección IP de la VM
 ```
 
+**Esto es lo que deberías ver:**
+
+![Debian 13 login with nproc and free](../../assets/screenshots/m1-00-02-vm-specs.png)
+
 ## Paso 3 · Obtener OUTAGE-Bench
 
 ```bash
@@ -42,6 +50,10 @@ cd OUTAGE-Bench
 ```
 
 > Consejo: puedes trabajar desde tu PC por SSH: `ssh <usuario>@<IP-de-la-VM>`
+
+**Esto es lo que deberías ver:**
+
+![git clone](../../assets/screenshots/m1-00-03-git-clone.png)
 
 ## Paso 4 · Instalar Docker y containerlab
 
@@ -66,6 +78,10 @@ bash lab/01-host-setup/setup-host.sh
 docker run --rm hello-world   # funciona sin sudo
 containerlab version
 ```
+
+**Esto es lo que deberías ver:**
+
+![setup-host.sh summary](../../assets/screenshots/m1-00-04-setup-rerun.png)
 
 ## Paso 5 · Prueba de humo (dos routers, OSPF)
 
@@ -97,6 +113,12 @@ show ip ospf neighbor
 show ip route
 ```
 
+**Esto es lo que deberías ver:**
+
+![smoke test deploy](../../assets/screenshots/m1-00-05-deploy.png)
+
+![verify.sh PASS 6 / FAIL 0](../../assets/screenshots/m1-00-06-verify-pass.png)
+
 ## Paso 6 · Tu primera avería
 
 ```bash
@@ -114,6 +136,10 @@ Empezar de nuevo desde un estado limpio: `bash lab/02-smoke-test/deploy.sh` (vue
 ```bash
 bash lab/02-smoke-test/destroy.sh
 ```
+
+**Esto es lo que deberías ver:**
+
+![smoke test destroyed](../../assets/screenshots/m1-00-07-destroy.png)
 
 ## Paso 8 · Tu primera empresa: Garage Labs
 
@@ -142,3 +168,7 @@ Juega un escenario. Ejecuta los comandos **de uno en uno** y espera a que termin
 ```
 
 ¿Algo salió mal? → [08 Solución de problemas](../../../docs/08-Troubleshooting/README/README.es.md)
+
+**Esto es lo que deberías ver:**
+
+![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
