@@ -5,7 +5,9 @@
 ### Son las 3 de la madrugada. El buscapersonas no para de sonar. ¿Quién lo arregla primero?
 
 > 🚧 **En desarrollo — preparando la v0.1.**
-> Ya puedes montar la base del laboratorio y probar una primera avería de práctica. Mira **Inicio rápido** más abajo.
+> Hoy puedes jugar a Garage Labs (5 escenarios difíciles), hacer que modelos de IA resuelvan las mismas averías y enviar los resultados a la clasificación. Mira el **inicio rápido** más abajo.
+
+🏆 **Clasificación:** [https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)
 
 **OUTAGE-Bench** es un **simulador de averías de infraestructura y un benchmark para IA**.
 Construye la red de una empresa virtual, **rompe algo a propósito** y deja que personas y modelos de IA intenten repararlo en las mismas condiciones.
@@ -81,7 +83,7 @@ Guía paso a paso: [Configuration](../docs/06-Configuration/README/README.es.md)
 | M1 | Motor del laboratorio + Garage Labs + CLI para personas | ✅ terminado |
 | M2 | Formato de escenarios, semillas, puntuación, post-mortem + 5 escenarios | ✅ terminado |
 | M3 | Conexión de IA (MCP), asistente de configuración, detección de IA local, hasta 10 modelos | 🟢 en curso |
-| M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | ⬜ |
+| M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | 🟢 en curso |
 | M5 | Las otras 3 empresas + 15 escenarios + alertas reales | ⬜ |
 | M6 | Automatización de nuevos modelos, primera ejecución oficial → **lanzamiento v0.1** | ⬜ |
 
