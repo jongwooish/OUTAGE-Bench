@@ -115,6 +115,40 @@ class TestCompany(StateDir):
         nginx = (c.run_dir / "web" / "conf.d" / "default.conf").read_text()
         self.assertIn("try_files $uri $uri/ =404;", nginx)
 
+    def test_nightshift_renders(self):
+        c = company.load("nightshift-corp")
+        text = c.render().read_text()
+        self.assertIn("name: outage-nightshift-corp", text)
+        self.assertNotIn("$", text)
+        self.assertEqual(text.count("mtu: 1500"), 7)
+        hq = (c.run_dir / "hq-r" / "frr.conf").read_text()
+        self.assertIn("ip route 0.0.0.0/0 100.64.0.2", hq)
+        self.assertIn("network 10.20.20.0/24 area 0", hq)
+        self.assertIn("default-information originate", hq)
+        br = (c.run_dir / "br-r" / "frr.conf").read_text()
+        self.assertIn("network 10.20.30.0/24 area 0", br)
+        self.assertIn("ospfd=yes", (c.run_dir / "br-r" / "daemons").read_text())
+        nginx = (c.run_dir / "intranet" / "conf.d" / "default.conf").read_text()
+        self.assertIn("# access rules", nginx)
+        self.assertIn("try_files $uri $uri/ =404;", nginx)
+
+    def test_nightshift_seed_changes_plan(self):
+        a = company.load("nightshift-corp").values()
+        seen = {company.load("nightshift-corp").use_seed(s).values()["staff_vlan"] for s in range(30)}
+        self.assertEqual(a["staff_vlan"], "10")
+        self.assertGreater(len(seen), 1)
+        sw = next(st for st in company.load("nightshift-corp").setup if st["node"] == "hq-sw")
+        self.assertIn("vlan_filtering 1", sw["run"])
+
+    def test_nodes_are_described(self):
+        c = company.load("nightshift-corp")
+        self.assertIn("hq-r (HQ router, FRR: use vtysh)", c.describe_nodes())
+        self.assertTrue(c.is_router("br-r"))
+        self.assertFalse(c.is_router("hq-sw"))
+        for node in c.shell_nodes:
+            self.assertIn(node, c.roles)
+        self.assertEqual(set(c.shell_nodes), {s["node"] for s in c.setup})
+
     def test_render_restores_permissions(self):
         c = company.load("garage-labs")
         c.render()
