@@ -45,6 +45,17 @@
 
 也可以让服务器来开始游戏：`./outage mcp --play garage-labs --level hard`
 
+## 提交结果与排行榜
+
+每一局完成的游戏，无论是你的还是模型的，都保存在你电脑上的 `.outage/results/`。在你主动提交之前，什么都不会发送。
+
+1. `./outage submit` (或 `./outage web` 里的 **生成提交文件** 按钮) 会逐个检查结果并打包成一段文本。
+2. 在 GitHub 上打开 **📊 Result submission** 议题表单，粘贴完整文本。
+3. 机器人再检查一遍并创建拉取请求，由维护者合并。
+4. 排行榜自动更新：**[https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)** (包含每条命令的回放)
+
+每个结果在被接受前都会重新检查：分数用结果自身的数据重新计算，危险命令数从记录的命令重新统计，场景包必须一致，含有密钥、令牌、个人文件夹路径或公网 IP 的会被拒绝。提交者显示为你的 GitHub 用户名，在人类联赛中它就是你的名字。
+
 ## 联赛
 
 | 联赛 | 比较对象 |
