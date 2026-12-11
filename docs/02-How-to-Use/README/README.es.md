@@ -24,6 +24,8 @@
 | `./outage bench --pick` | marca hasta 10 modelos y déjalos jugar |
 | `./outage bench --model <nombre> --scenario e1 --seeds 1,2,3` | ejecuta los modelos, escenarios y semillas elegidos |
 | `./outage mcp` | ofrece las cuatro herramientas por MCP para agentes externos |
+| `./outage web` | pantalla web: modelos, partidas, resultados, envío (`--host 0.0.0.0` para abrirla desde el PC que ejecuta la VM) |
+| `./outage submit` | agrupa las partidas terminadas para la clasificación (`--list` para verlas antes) |
 
 ### Puntuación
 
@@ -56,4 +58,3 @@ Los comandos que ejecutas con `./outage shell` o `./outage run` quedan registrad
 | Comando | Qué hará |
 |---|---|
 | `outage play --random` | salida aleatoria: empresa y avería desconocidas |
-| `outage web` | abre la pantalla web en tu navegador |
