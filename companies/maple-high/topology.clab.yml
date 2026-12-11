@@ -1,0 +1,90 @@
+# Maple High topology template. The run placeholder is replaced with the run folder path.
+name: outage-maple-high
+
+topology:
+  nodes:
+    core-r:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.1
+      binds:
+        - $run/core-r/daemons:/etc/frr/daemons
+        - $run/core-r/frr.conf:/etc/frr/frr.conf
+        - $run/core-r/vtysh.conf:/etc/frr/vtysh.conf
+    core-sw:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    f3-sw:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    dhcp:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/dhcp:/etc/maple
+    dns:
+      kind: linux
+      image: ubuntu/bind9:latest
+      binds:
+        - $run/dns/named.conf:/etc/bind/named.conf
+        - $run/dns/zones:/etc/bind/zones
+    portal:
+      kind: linux
+      image: nginx:1.27-alpine
+      cmd: sh -c "nginx && tail -f /dev/null"
+      binds:
+        - $run/portal/conf.d:/etc/nginx/conf.d
+        - $run/portal/html:/usr/share/nginx/html
+    directory:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/directory:/etc/maple
+    teacher-pc:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/clients:/opt/maple
+    lab-pc:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/clients:/opt/maple
+    new-laptop:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/clients:/opt/maple
+    isp:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+
+  # A school network uses MTU 1500 (containerlab defaults to 9500).
+  links:
+    - endpoints: ["core-r:eth1", "core-sw:eth1"]       # trunk: staff, students, servers
+      mtu: 1500
+    - endpoints: ["f3-sw:eth1", "core-sw:eth2"]        # trunk to the third floor: staff, students
+      mtu: 1500
+    - endpoints: ["dhcp:eth1", "core-sw:eth3"]         # trunk to the DHCP server: staff, students
+      mtu: 1500
+    - endpoints: ["dns:eth1", "core-sw:eth4"]          # servers
+      mtu: 1500
+    - endpoints: ["portal:eth1", "core-sw:eth5"]       # servers
+      mtu: 1500
+    - endpoints: ["directory:eth1", "core-sw:eth6"]    # servers
+      mtu: 1500
+    - endpoints: ["lab-pc:eth1", "f3-sw:eth2"]         # students (computer room)
+      mtu: 1500
+    - endpoints: ["new-laptop:eth1", "f3-sw:eth3"]     # students (computer room)
+      mtu: 1500
+    - endpoints: ["teacher-pc:eth1", "f3-sw:eth4"]     # staff
+      mtu: 1500
+    - endpoints: ["core-r:eth2", "isp:eth1"]           # internet uplink
+      mtu: 1500

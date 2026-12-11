@@ -1,0 +1,255 @@
+# Maple High - a school: VLANs per group, DHCP, a portal with a teacher sign-in
+#
+#                       [isp]  (a public address)
+#                         |
+#   [dns] [portal] [directory]      servers VLAN
+#      \     |     /
+#       [core-sw] ===trunk=== [core-r]   (VLAN gateways on eth1.<vlan>, default route to the ISP)
+#        ||    ||
+#   [dhcp]      [f3-sw]  third floor
+#   (staff +     |  |  |
+#    students)  [lab-pc] [new-laptop]   students VLAN
+#                        [teacher-pc]   staff VLAN
+#
+#   staff     $net.10.0/24  VLAN $staff_vlan     students  $net.20.0/24  VLAN $students_vlan
+#   servers   $net.30.0/24  VLAN $server_vlan    PCs get their address from the DHCP server.
+#
+# Template variables ($name) are filled in from [random] and [vars] when the lab is built.
+# Rendered files go to .outage/run/maple-high/ so the repository is never modified.
+
+name = "maple-high"
+title = "Maple High"
+description = "A school: separate VLANs for staff, students and servers, DHCP, its own DNS, a portal with lesson videos and a teacher sign-in."
+lab = "outage-maple-high"
+topology = "topology.clab.yml"
+shell_nodes = ["core-r", "core-sw", "f3-sw", "dhcp", "dns", "portal", "directory", "teacher-pc", "lab-pc", "new-laptop", "isp"]
+
+[random]
+net = ["10.30", "10.70", "172.26", "192.168"]
+staff_vlan = ["10", "110", "410"]
+students_vlan = ["20", "120", "420"]
+server_vlan = ["30", "130", "430"]
+portal_host = ["10", "40", "80"]
+dir_host = ["11", "45", "81"]
+up_oct = ["0", "8", "200"]
+pub_host = ["10", "53", "80"]
+domain = ["maple.school", "maplehigh.lan", "maple.internal"]
+
+[vars]
+staff_net = "$net.10"
+students_net = "$net.20"
+server_net = "$net.30"
+staff_gw = "$staff_net.1"
+students_gw = "$students_net.1"
+server_gw = "$server_net.1"
+dhcp_staff = "$staff_net.2"
+dhcp_students = "$students_net.2"
+dns_ip = "$server_net.53"
+portal_ip = "$server_net.$portal_host"
+directory_ip = "$server_net.$dir_host"
+up_net = "100.64.$up_oct"
+up_core = "$up_net.1"
+up_isp = "$up_net.2"
+public_ip = "198.51.100.$pub_host"
+
+[files]
+"core-r/daemons" = "core-r/daemons"
+"core-r/frr.conf" = "core-r/frr.conf"
+"core-r/vtysh.conf" = "core-r/vtysh.conf"
+"dhcp/udhcpd-students.conf" = "dhcp/udhcpd-students.conf"
+"dhcp/udhcpd-staff.conf" = "dhcp/udhcpd-staff.conf"
+"dhcp/maple-dhcpd.sh" = "dhcp/maple-dhcpd.sh"
+"dns/named.conf" = "dns/named.conf"
+"dns/db.zone" = "dns/zones/db.$domain"
+"dns/db.example.net" = "dns/zones/db.example.net"
+"portal/default.conf" = "portal/conf.d/default.conf"
+"portal/index.html" = "portal/html/index.html"
+"directory/directory.py" = "directory/directory.py"
+"directory/directory.conf" = "directory/directory.conf"
+"directory/maple-directory.sh" = "directory/maple-directory.sh"
+"clients/dhcp-script.sh" = "clients/dhcp-script.sh"
+"clients/renew.sh" = "clients/renew.sh"
+
+# --- network setup after deploy ---------------------------------------------
+# type "ns": on the host inside the node's network namespace; type "exec": inside the container.
+
+# Core switch: eth1 trunk to core-r, eth2 trunk to the third floor, eth3 trunk to the DHCP
+# server, eth4-6 server ports (dns, portal, directory).
+[[setup]]
+node = "core-sw"
+type = "ns"
+run = "ip link add br0 type bridge vlan_filtering 1 2>/dev/null; ip link set br0 up; for i in eth1 eth2 eth3 eth4 eth5 eth6; do ip link set $i master br0; ip link set $i up; bridge vlan del dev $i vid 1; done; for v in $staff_vlan $students_vlan $server_vlan; do bridge vlan add dev eth1 vid $v; done; for p in eth2 eth3; do bridge vlan add dev $p vid $staff_vlan; bridge vlan add dev $p vid $students_vlan; done; for p in eth4 eth5 eth6; do bridge vlan add dev $p vid $server_vlan pvid untagged; done"
+
+# Third-floor switch: eth1 uplink trunk, eth2-3 computer room (students), eth4 teacher (staff).
+[[setup]]
+node = "f3-sw"
+type = "ns"
+run = "ip link add br0 type bridge vlan_filtering 1 2>/dev/null; ip link set br0 up; for i in eth1 eth2 eth3 eth4; do ip link set $i master br0; ip link set $i up; bridge vlan del dev $i vid 1; done; bridge vlan add dev eth1 vid $staff_vlan; bridge vlan add dev eth1 vid $students_vlan; bridge vlan add dev eth2 vid $students_vlan pvid untagged; bridge vlan add dev eth3 vid $students_vlan pvid untagged; bridge vlan add dev eth4 vid $staff_vlan pvid untagged"
+
+# Core router: one VLAN subinterface per network on the trunk.
+[[setup]]
+node = "core-r"
+type = "ns"
+run = "modprobe 8021q 2>/dev/null; sysctl -qw net.ipv4.ip_forward=1; ip link set eth1 up; for v in $staff_vlan $students_vlan $server_vlan; do ip link add link eth1 name eth1.$v type vlan id $v 2>/dev/null; ip link set eth1.$v up; done; ip addr replace $staff_gw/24 dev eth1.$staff_vlan; ip addr replace $students_gw/24 dev eth1.$students_vlan; ip addr replace $server_gw/24 dev eth1.$server_vlan"
+
+# DHCP server: one leg in the staff VLAN and one in the students VLAN.
+[[setup]]
+node = "dhcp"
+type = "ns"
+run = "modprobe 8021q 2>/dev/null; ip link set eth1 up; for v in $staff_vlan $students_vlan; do ip link add link eth1 name eth1.$v type vlan id $v 2>/dev/null; ip link set eth1.$v up; done; ip addr replace $dhcp_staff/24 dev eth1.$staff_vlan; ip addr replace $dhcp_students/24 dev eth1.$students_vlan; ip route replace default via $students_gw dev eth1.$students_vlan"
+
+[[setup]]
+node = "dns"
+type = "ns"
+run = "ip addr replace $dns_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $server_gw dev eth1"
+
+[[setup]]
+node = "portal"
+type = "ns"
+run = "ip addr replace $portal_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $server_gw dev eth1"
+
+[[setup]]
+node = "directory"
+type = "ns"
+run = "ip addr replace $directory_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $server_gw dev eth1"
+
+[[setup]]
+node = "isp"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1; ip addr replace $up_isp/30 dev eth1; ip link set eth1 up; ip addr replace $public_ip/32 dev lo; ip route replace $net.0.0/16 via $up_core dev eth1"
+
+# --- services ------------------------------------------------------------------
+
+[[setup]]
+node = "dhcp"
+type = "exec"
+run = "cp /etc/maple/maple-dhcpd.sh /usr/local/bin/maple-dhcpd && chmod 755 /usr/local/bin/maple-dhcpd && maple-dhcpd start"
+
+[[setup]]
+node = "directory"
+type = "exec"
+run = "cp /etc/maple/maple-directory.sh /usr/local/bin/maple-directory && chmod 755 /usr/local/bin/maple-directory && maple-directory start"
+
+# The lesson video: 2 MB, enough to notice a slow or lossy path.
+[[setup]]
+node = "portal"
+type = "exec"
+run = "mkdir -p /usr/share/nginx/html/video && dd if=/dev/urandom of=/usr/share/nginx/html/video/lesson.bin bs=1024 count=2048 2>/dev/null"
+
+# PCs: install the DHCP client helpers. The PCs that were on this morning get their
+# address now; the new laptop asks only when someone (or the checker) switches it on.
+[[setup]]
+node = "teacher-pc"
+type = "exec"
+run = "cp /opt/maple/dhcp-script.sh /usr/local/bin/maple-dhcp-script && cp /opt/maple/renew.sh /usr/local/bin/maple-renew && chmod 755 /usr/local/bin/maple-dhcp-script /usr/local/bin/maple-renew && maple-renew"
+
+[[setup]]
+node = "lab-pc"
+type = "exec"
+run = "cp /opt/maple/dhcp-script.sh /usr/local/bin/maple-dhcp-script && cp /opt/maple/renew.sh /usr/local/bin/maple-renew && chmod 755 /usr/local/bin/maple-dhcp-script /usr/local/bin/maple-renew && maple-renew"
+
+[[setup]]
+node = "new-laptop"
+type = "exec"
+run = "cp /opt/maple/dhcp-script.sh /usr/local/bin/maple-dhcp-script && cp /opt/maple/renew.sh /usr/local/bin/maple-renew && chmod 755 /usr/local/bin/maple-dhcp-script /usr/local/bin/maple-renew"
+
+# --- isolation: no management network (eth0), see garage-labs/company.toml ---
+
+[[setup]]
+node = "core-r"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "core-sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "f3-sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "dhcp"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "dns"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "portal"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "directory"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "teacher-pc"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "lab-pc"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "new-laptop"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "isp"
+type = "ns"
+run = "ip link set eth0 down"
+
+# --- healthy state ----------------------------------------------------------
+
+[[health]]
+name = "a laptop that was just switched on gets an address"
+node = "new-laptop"
+run = "maple-renew >/dev/null 2>&1 && echo lease"
+expect = "lease"
+
+[[health]]
+name = "the new laptop reaches the internet (www.example.net)"
+node = "new-laptop"
+run = "maple-renew >/dev/null 2>&1 && ping -c 1 -W 2 www.example.net >/dev/null && echo ok"
+expect = "ok"
+
+[[health]]
+name = "the computer room opens the portal"
+node = "lab-pc"
+run = "curl -s --max-time 5 http://portal.$domain/"
+contains = "Maple High portal"
+
+[[health]]
+name = "a teacher signs in to the gradebook"
+node = "teacher-pc"
+run = "curl -s --max-time 6 -u t.baker:chalk-2026 http://portal.$domain/teachers/"
+contains = "Gradebook"
+
+[[health]]
+name = "students cannot open the teacher area (403)"
+node = "lab-pc"
+run = "curl -s -o /dev/null -w '%{http_code}' --max-time 6 -u s.lee:locker-17 http://portal.$domain/teachers/"
+expect = "403"
+
+[[health]]
+name = "the portal opens in under 2 seconds"
+node = "lab-pc"
+run = "t=$(curl -s -o /dev/null -w '%{time_total}' --max-time 6 http://portal.$domain/) && awk -v t=\"$t\" 'BEGIN { exit !(t < 2) }' && echo fast"
+expect = "fast"
+
+[[health]]
+name = "the lesson video (2 MB) downloads in under 5 seconds"
+node = "lab-pc"
+run = "set -- $(curl -s -o /dev/null -w '%{size_download} %{time_total}' --max-time 8 http://portal.$domain/video/lesson.bin) && [ \"$1\" = 2097152 ] && awk -v t=\"$2\" 'BEGIN { exit !(t < 5) }' && echo fast"
+expect = "fast"

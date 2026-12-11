@@ -1,0 +1,14 @@
+# What each node is, shown to players and AI agents.
+# Descriptions only: this file is not part of the scenario pack fingerprint,
+# so wording can be improved without making earlier results incomparable.
+core-r = "core router, FRR: use vtysh (VLAN gateways on eth1.<vlan>)"
+core-sw = "core switch with VLANs (Linux bridge: use bridge vlan, bridge link)"
+f3-sw = "third-floor switch with VLANs (Linux bridge)"
+dhcp = "DHCP server for staff and students (busybox udhcpd: maple-dhcpd)"
+dns = "DNS server, BIND9"
+portal = "school portal and lesson videos, nginx"
+directory = "sign-in service for the teacher area (maple-directory)"
+teacher-pc = "teacher PC on the third floor"
+lab-pc = "computer-room PC on the third floor (running since this morning)"
+new-laptop = "a laptop just switched on in the computer room (gets its address by DHCP: maple-renew)"
+isp = "the internet provider's router (not ours, but you may look)"
