@@ -5,7 +5,9 @@
 ### It's 3 AM. The pager is screaming. Who fixes it first?
 
 > 🚧 **Under development — preparing v0.1.**
-> Right now you can build the lab foundation and try a first practice outage. See [Quick start](#-quick-start-available-now).
+> Today you can play Garage Labs (5 hard scenarios), let AI models play the same outages, and submit results to the leaderboard. See [Quick start](#-quick-start-available-now).
+
+🏆 **Leaderboard:** [https://jongwooish.github.io/OUTAGE-Bench/](https://jongwooish.github.io/OUTAGE-Bench/)
 
 **OUTAGE-Bench** is an **infrastructure outage simulator and AI benchmark**.
 It builds a virtual company network, **breaks something on purpose**, and lets people and AI models try to fix it under the same conditions.
@@ -81,7 +83,7 @@ Step-by-step guide: [Configuration](docs/06-Configuration/README.md)
 | M1 | Lab engine + Garage Labs + CLI for people | ✅ done |
 | M2 | Scenario format, seeds, scoring, postmortem + 5 scenarios | ✅ done |
 | M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | 🟢 in progress |
-| M4 | Web screen, result submission, leaderboard, replay viewer | ⬜ |
+| M4 | Web screen, result submission, leaderboard, replay viewer | 🟢 in progress |
 | M5 | Remaining 3 companies + 15 scenarios + real alerts | ⬜ |
 | M6 | Automation for new models, first official run → **v0.1 release** | ⬜ |
 
