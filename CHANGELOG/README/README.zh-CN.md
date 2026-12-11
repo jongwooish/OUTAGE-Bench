@@ -18,3 +18,4 @@
 - 命令记录器(`outage shell`、`outage run`)及危险命令 −100 分。
 - `tools/check_scenarios.py` 和 `examples/custom-scenario`。
 - AI 基准：四个工具、代理循环、OpenAI 兼容 / Anthropic / Gemini 连接、模型向导、本地 AI 检测、`bench --pick`(最多 10 个)、结果 JSON、MCP 服务器。
+- 排行榜：统一的结果格式、`outage submit`、提交机器人 (议题 → 已检查的拉取请求)、6 种语言的 GitHub Pages 排行榜和回放、`outage web`。
