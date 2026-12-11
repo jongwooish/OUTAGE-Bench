@@ -18,3 +18,4 @@
 - 명령 기록기(`outage shell`, `outage run`)와 위험한 명령 −100점.
 - `tools/check_scenarios.py`와 `examples/custom-scenario`.
 - AI 벤치: 도구 4개, 에이전트 루프, OpenAI 호환 / Anthropic / Gemini 연결, 모델 마법사, 로컬 AI 감지, `bench --pick`(최대 10개), 결과 JSON, MCP 서버.
+- 리더보드: 하나로 통일한 결과 형식, `outage submit`, 제출 봇(이슈 → 검사된 PR), 6개국어 GitHub Pages 리더보드와 리플레이, `outage web`.
