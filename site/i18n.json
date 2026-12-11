@@ -38,7 +38,9 @@
   "pack": "Scenario pack",
   "noCommands": "No commands were recorded.",
   "updated": "Updated",
-  "duration": "Time"
+  "duration": "Time",
+  "reference": "Designer record (reference)",
+  "referenceNote": "The scenario designer knows every answer, so these games are shown for reference and are not ranked."
  },
  "ko": {
   "title": "OUTAGE-Bench 리더보드",
@@ -79,7 +81,9 @@
   "pack": "시나리오 팩",
   "noCommands": "기록된 명령이 없어요.",
   "updated": "갱신",
-  "duration": "걸린 시간"
+  "duration": "걸린 시간",
+  "reference": "설계자 기록 (참고용)",
+  "referenceNote": "시나리오 설계자는 모든 정답을 알고 있어서, 이 기록은 참고용으로만 보여 주고 순위에는 넣지 않아요."
  },
  "ja": {
   "title": "OUTAGE-Bench リーダーボード",
@@ -120,7 +124,9 @@
   "pack": "シナリオパック",
   "noCommands": "記録されたコマンドはありません。",
   "updated": "更新",
-  "duration": "所要時間"
+  "duration": "所要時間",
+  "reference": "設計者の記録 (参考)",
+  "referenceNote": "シナリオの設計者はすべての答えを知っているため、この記録は参考として表示し、順位には含めません。"
  },
  "zh-CN": {
   "title": "OUTAGE-Bench 排行榜",
@@ -161,7 +167,9 @@
   "pack": "场景包",
   "noCommands": "没有记录到命令。",
   "updated": "更新",
-  "duration": "用时"
+  "duration": "用时",
+  "reference": "设计者记录 (仅供参考)",
+  "referenceNote": "场景设计者知道所有答案，所以这些记录仅供参考，不参与排名。"
  },
  "fr": {
   "title": "Classement OUTAGE-Bench",
@@ -202,7 +210,9 @@
   "pack": "Pack de scénarios",
   "noCommands": "Aucune commande enregistrée.",
   "updated": "Mis à jour",
-  "duration": "Temps"
+  "duration": "Temps",
+  "reference": "Record du concepteur (référence)",
+  "referenceNote": "Le concepteur des scénarios connaît toutes les réponses : ces parties sont affichées pour référence et ne sont pas classées."
  },
  "es": {
   "title": "Clasificación de OUTAGE-Bench",
@@ -243,6 +253,8 @@
   "pack": "Paquete de escenarios",
   "noCommands": "No se registraron comandos.",
   "updated": "Actualizado",
-  "duration": "Tiempo"
+  "duration": "Tiempo",
+  "reference": "Récord del diseñador (referencia)",
+  "referenceNote": "El diseñador de los escenarios conoce todas las respuestas, así que estas partidas se muestran como referencia y no entran en la clasificación."
  }
 }
