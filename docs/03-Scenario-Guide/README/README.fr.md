@@ -20,11 +20,11 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 ## 🏢 Nightshift Corp.
 | | Ticket |
 |---|---|
-| 🟢 | « Il n'y a que mon poste qui n'a pas Internet. » |
-| 🟢 | « Je n'arrive pas à joindre la salle des serveurs. » |
-| 🟡 | « L'agence ne voit plus les serveurs du siège. » |
-| 🟡 | « Toute l'entreprise est sans Internet. » |
-| 🔴 | « La connexion de l'agence n'arrête pas de tomber et revenir. » |
+| 🟢 e1 | « Depuis le déménagement des bureaux hier soir, le PC de l'accueil au siège n'ouvre plus rien … » |
+| 🟢 e2 | « Personne n'arrive à ouvrir l'intranet, ni au siège ni à l'agence. … » |
+| 🟡 n1 | « Depuis hier soir, l'agence n'atteint plus rien au siège … » |
+| 🟡 n2 | « Plus personne dans l'entreprise n'a Internet depuis que le fournisseur a changé notre modem ce matin. … » |
+| 🔴 h1 | « Depuis la mise à niveau de la ligne vers l'agence, la connexion de l'agence n'arrête pas de tomber et revenir. … » |
 
 ## 🏫 Maple High
 | | Ticket |

@@ -20,11 +20,11 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 ## 🏢 Nightshift Corp.
 | | Ticket |
 |---|---|
-| 🟢 | "Only my desk has no internet." |
-| 🟢 | "I can't reach the server room." |
-| 🟡 | "The branch can't see the HQ servers." |
-| 🟡 | "The whole company has no internet." |
-| 🔴 | "The branch connection keeps going up and down." |
+| 🟢 e1 | "Since the desks were moved last night, the reception PC at HQ cannot open anything …" |
+| 🟢 e2 | "Nobody can open the intranet, not at HQ and not at the branch. …" |
+| 🟡 n1 | "Since yesterday evening the branch office cannot reach anything at HQ …" |
+| 🟡 n2 | "Nobody in the whole company can reach the internet since the provider replaced our modem this morning. …" |
+| 🔴 h1 | "Since the private line to the branch was upgraded, the branch connection keeps going up and down. …" |
 
 ## 🏫 Maple High
 | | Ticket |
