@@ -3,11 +3,12 @@ import importlib.util
 import json
 
 from engine import game, paths, results, session
+from engine import validate as vr
 from tests.test_bench import BenchDir, BenchLab
 
 spec = importlib.util.spec_from_file_location("validate_results", paths.REPO / "tools" / "validate_results.py")
-vr = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(vr)
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
 
 
 class TestResults(BenchDir):
@@ -72,7 +73,7 @@ class TestResults(BenchDir):
         r = self.finished()
         f = paths.STATE / "bundle.json"
         f.write_text(json.dumps({"format": 1, "results": [r, r]}))
-        self.assertEqual(vr.main([str(f)]), 0)
+        self.assertEqual(tool.main([str(f)]), 0)
         r["status"] = "running"
         f.write_text(json.dumps(r))
-        self.assertEqual(vr.main([str(f)]), 1)
+        self.assertEqual(tool.main([str(f)]), 1)
