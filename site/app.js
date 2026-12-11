@@ -2,7 +2,7 @@
 let T = {}, DATA = null, LANG = pickLang();
 const state = {tab: "overall", community: false, company: ""};
 const TABS = ["overall", "company", "value", "human", "community", "versions"];
-const BADGE = {official: "✅", reproduced: "🔁", community: "🟡", human: "🧑‍💻"};
+const BADGE = {official: "✅", reproduced: "🔁", community: "🟡", human: "🧑‍💻", reference: "📐"};
 
 async function start() {
   const [i18n, data] = await Promise.all([fetch("i18n.json").then(r => r.json()), loadData()]);
@@ -86,7 +86,13 @@ function render() {
   const view = document.getElementById("view"); let out;
   if (state.tab === "overall") out = leagueTable(models(), T.model);
   else if (state.tab === "company") out = leagueTable(models().filter(r => !state.company || r.company === state.company), T.model);
-  else if (state.tab === "human") out = leagueTable(DATA.results.filter(r => r.player.kind === "human"), T.player);
+  else if (state.tab === "human") {
+    const ranked = DATA.results.filter(r => r.player.kind === "human" && r.badge !== "reference");
+    const ref = DATA.results.filter(r => r.badge === "reference");
+    out = el("div", {}, leagueTable(ranked, T.player),
+      ref.length ? el("h3", {}, "📐 ", T.reference) : null, ref.length ? el("p", {class: "muted"}, T.referenceNote) : null,
+      ref.length ? leagueTable(ref, T.player) : null);
+  }
   else if (state.tab === "community") out = runList(DATA.results.filter(r => r.badge === "community" || r.player.kind === "human"));
   else if (state.tab === "value") {
     const agg = aggregate(models().filter(r => (r.tokens_in || 0) + (r.tokens_out || 0) > 0), r => r.player.id, r => `${r.player.name} (${r.player.id})`)

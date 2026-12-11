@@ -17,6 +17,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from engine import paths, recorder, scenario  # noqa: E402
 from engine.submit import REPO_URL  # noqa: E402
 
+# The scenario designer knows every answer, so their own games are shown as a reference
+# record next to the human league, never ranked in it.
+DESIGNERS = {"jongwooish"}
+
 KEEP = ["player", "company", "scenario", "difficulty", "seed", "scenario_pack", "status", "recovered",
         "seconds", "hints", "risky", "points", "rank", "commands", "outage_version", "tested_at",
         "submitted_by", "steps", "tokens_in", "tokens_out", "stop"]
@@ -27,7 +31,7 @@ def badge(rel, r):
     if top == "official":
         return "official"
     if top == "human":
-        return "human"
+        return "reference" if str(r.get("submitted_by", "")).lower() in DESIGNERS else "human"
     return "reproduced" if r.get("reproduced") else "community"
 
 
