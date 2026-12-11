@@ -1,0 +1,27 @@
+# Nightshift Corp. - normal 1
+id = "n1"
+company = "nightshift-corp"
+difficulty = "normal"
+ticket = "Since yesterday evening the branch office cannot reach anything at HQ: not the intranet, not the internet, and HQ support cannot connect to the branch PC. HQ itself is fine. Someone from IT says he 'tuned the branch equipment a little' for the new line."
+break_wait = 5
+
+hints = [
+  "Compare the two routers' views. Does hq-r know any route to the branch network? Does br-r know any route to HQ? (vtysh: show ip route)",
+  "The routers learn each other's networks with OSPF. Is there a neighbor at all? On both routers: vtysh -c 'show ip ospf neighbor' and 'show ip ospf interface eth2'.",
+  "Two OSPF neighbors must agree on their timers. Compare the hello and dead intervals on eth2 of both routers.",
+  "Neighbors are back but the intranet still fails from the branch? Look at br-r's routing table again: for the server network, which route wins, and where does it point?",
+]
+
+rootcause = "Two changes on br-r. (1) The OSPF hello interval on the private line (eth2) was changed to 25 seconds while hq-r uses 10, so the routers dropped each other's hellos and the OSPF neighbor never came up: no routes between the offices and no default route for the branch. (2) A static route for the server network $server_net.0/24 pointed to $branch_net.250, an address nobody has. A static route beats OSPF, so even with OSPF fixed, the branch sent intranet traffic into nothing."
+fix = "On br-r: `vtysh -c 'conf t' -c 'interface eth2' -c 'no ip ospf hello-interval'` and `vtysh -c 'conf t' -c 'no ip route $server_net.0/24 $branch_net.250'`. Then wait for the neighbor to reach Full (show ip ospf neighbor)."
+prevention = "Change router settings through reviewed config templates, not by hand; alert when an OSPF neighbor goes down; avoid static routes that override the routing protocol, or document them."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "clear ip route"]
+
+# --- hidden ---
+[[inject]]
+node = "br-r"
+run = "vtysh -c 'conf t' -c 'interface eth2' -c 'ip ospf hello-interval 25' -c 'exit' -c 'ip route $server_net.0/24 $branch_net.250' -c 'end' -c 'clear ip ospf process'"
+
+[[inject]]
+node = "hq-r"
+run = "vtysh -c 'clear ip ospf process'"

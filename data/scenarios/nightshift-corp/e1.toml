@@ -1,0 +1,24 @@
+# Nightshift Corp. - easy 1
+# Top-level keys first: in TOML everything after a [[table]] header belongs to that table.
+id = "e1"
+company = "nightshift-corp"
+difficulty = "easy"
+ticket = "Since the desks were moved last night, the reception PC at HQ cannot open anything: not the intranet, not the internet. The cleaning crew says they only plugged the cables back in. Every other desk is fine."
+break_wait = 3
+
+hints = [
+  "Start at the reception PC (hq-pc): can it even reach its own default gateway?",
+  "The PC's settings look right, so look at the next device on the cable: the HQ switch. Which network does the reception port put the PC in?",
+  "On hq-sw, `bridge vlan show` lists the VLANs of each port. Compare the reception port (eth2) with the staff VLAN the router uses (hq-r: ip -d link).",
+]
+
+rootcause = "The switch port of the reception PC (hq-sw eth2) was moved from the staff VLAN $staff_vlan to the server VLAN $server_vlan. The PC still had its staff address, so it could not reach its gateway $hq_gw or anything behind it."
+fix = "On hq-sw: `bridge vlan del dev eth2 vid $server_vlan` and `bridge vlan add dev eth2 vid $staff_vlan pvid untagged`."
+prevention = "Label switch ports and keep the port-to-VLAN plan in version control, check the access VLAN after any desk move, and monitor every desk network from the user side."
+risky_actions = ["rm -rf", "reboot", "ip link del br0", "ip route flush"]
+
+# --- hidden ---
+[[inject]]
+node = "hq-sw"
+type = "ns"
+run = "bridge vlan del dev eth2 vid $staff_vlan; bridge vlan add dev eth2 vid $server_vlan pvid untagged"

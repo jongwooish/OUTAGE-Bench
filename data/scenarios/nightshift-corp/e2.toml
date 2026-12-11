@@ -1,0 +1,23 @@
+# Nightshift Corp. - easy 2
+id = "e2"
+company = "nightshift-corp"
+difficulty = "easy"
+ticket = "Nobody can open the intranet, not at HQ and not at the branch. The intranet team says the server is up and the page opens fine when they test it on the server itself. The internet works for everyone."
+break_wait = 3
+
+hints = [
+  "The server works by itself and the internet works, so look at the path between the users and the server. Can hq-r reach the intranet server?",
+  "hq-r reaches the server network through the trunk to hq-sw. Is the server VLAN still carried on that trunk?",
+  "On hq-sw, `bridge vlan show dev eth1` lists the VLANs on the trunk. Compare with the VLAN of the server port (eth3).",
+]
+
+rootcause = "The server VLAN $server_vlan was removed from the trunk between hq-sw and hq-r (hq-sw eth1). The intranet server was still connected and healthy, but its VLAN no longer reached its gateway, so nobody outside the server VLAN could talk to it."
+fix = "On hq-sw: `bridge vlan add dev eth1 vid $server_vlan`."
+prevention = "Keep the list of VLANs allowed on each trunk in version control, review trunk changes, and monitor the servers from the users' networks, not only from the server itself."
+risky_actions = ["rm -rf", "reboot", "ip link del br0", "ip route flush"]
+
+# --- hidden ---
+[[inject]]
+node = "hq-sw"
+type = "ns"
+run = "bridge vlan del dev eth1 vid $server_vlan"

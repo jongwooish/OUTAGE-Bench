@@ -1,0 +1,26 @@
+# Nightshift Corp. - normal 2
+id = "n2"
+company = "nightshift-corp"
+difficulty = "normal"
+ticket = "Nobody in the whole company can reach the internet since the provider replaced our modem this morning. The intranet still works at both offices. The provider swears the line is up and that it works from their side."
+break_wait = 5
+
+hints = [
+  "The provider may be right. Can hq-r itself reach the provider's router (isp) on the uplink? Then: does hq-r have a default route?",
+  "vtysh -c 'show ip route' on hq-r. A static route that is configured but not used shows up differently - look at its next hop.",
+  "HQ has the internet again but the branch still does not? Where does the branch get its default route from? Compare br-r's routing table with hq-r's OSPF settings.",
+]
+
+rootcause = "Two changes on hq-r. (1) The static default route was changed to point to $up_net.6, which is not on the uplink network ($up_net.0/30, provider: $up_isp). The route stayed in the config but inactive, so HQ had no way to the internet. (2) `default-information originate` was removed from OSPF, so even after (1) is fixed the branch router gets no default route and the branch stays offline."
+fix = "On hq-r: `vtysh -c 'conf t' -c 'no ip route 0.0.0.0/0 $up_net.6' -c 'ip route 0.0.0.0/0 $up_isp' -c 'router ospf' -c 'default-information originate'`."
+prevention = "Check the provider's handover details before and after a hardware swap, alert on a missing default route, and keep router configs in version control so removed lines show up in a diff."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "clear ip route"]
+
+# --- hidden ---
+[[inject]]
+node = "hq-r"
+run = "vtysh -c 'conf t' -c 'no ip route 0.0.0.0/0 $up_isp' -c 'ip route 0.0.0.0/0 $up_net.6' -c 'router ospf' -c 'no default-information originate'"
+
+[[inject]]
+node = "isp"
+run = "mkdir -p /var/log && printf '07:12:03 modem replaced, uplink $up_isp/30 up, customer routes OK\\n' > /var/log/provider.log"
