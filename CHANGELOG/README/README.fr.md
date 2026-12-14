@@ -1,2 +1,4 @@
 
-- CloudNine Hosting : un centre de données avec deux routeurs de bordure (bascule OSPF), un répartiteur, deux serveurs de boutique, PostgreSQL et un serveur de traitements, 10 nœuds, 5 scénarios. La boutique est une petite application en bibliothèque standard qui parle elle-même le protocole PostgreSQL. `[files]` peut copier une source vers plusieurs serveurs.
+
+## v0.1.0 — la première version
+- Quatre entreprises, 20 scénarios. Édition navigateur (GitHub Codespaces), application Windows (lanceur WSL 2, compilé en .exe à la release), runs officiels avec les GitHub Models gratuits (workflow `official-bench`), workflow de release. L'écran web accepte un jeton choisi par un lanceur (`OUTAGE_WEB_TOKEN`).

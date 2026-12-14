@@ -1,2 +1,4 @@
 
-- CloudNine Hosting: a data center with two edge routers (OSPF failover), a load balancer, two shop servers, PostgreSQL and a batch server, 10 nodes, 5 scenarios. The shop is a small standard-library app that speaks the PostgreSQL protocol itself. `[files]` can copy one source to several servers.
+
+## v0.1.0 - the first release
+- Four companies, 20 scenarios. Browser edition (GitHub Codespaces), Windows app (WSL 2 launcher, built into an .exe on release), official runs with free GitHub Models (`official-bench` workflow), release workflow. The web screen accepts a token chosen by a launcher (`OUTAGE_WEB_TOKEN`).

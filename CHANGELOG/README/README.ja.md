@@ -1,2 +1,4 @@
 
-- CloudNine Hosting：エッジルーター 2 台（OSPF 冗長）、ロードバランサー、ショップサーバー 2 台、PostgreSQL、バッチサーバーのあるデータセンター、ノード 10 台、シナリオ 5 つ。ショップは PostgreSQL プロトコルを自分で話す標準ライブラリのアプリ。`[files]` で 1 つのファイルを複数サーバーへコピー可能
+
+## v0.1.0 — 最初のリリース
+- 4 社、シナリオ 20 個。ブラウザ版（GitHub Codespaces）、Windows アプリ（WSL 2 ランチャー、リリース時に .exe に）、無料の GitHub Models による公式実行（`official-bench` ワークフロー）、リリースワークフロー。Web 画面はランチャーが決めたトークンを受け付ける（`OUTAGE_WEB_TOKEN`）
