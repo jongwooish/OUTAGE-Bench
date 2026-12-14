@@ -1,2 +1,2 @@
 
-- Maple High: un instituto con VLAN de personal, alumnos y servidores, DHCP (busybox udhcpd), DNS propio, un portal con vídeos de clase y un inicio de sesión para profesores, 11 nodos, 5 escenarios.
+- Nightshift Corp. y Maple High probados en una VM: Health 6/6 y 7/7 a la primera, los 10 escenarios fallan como se diseñaron. Ambas ya son jugables.

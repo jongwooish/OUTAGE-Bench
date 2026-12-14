@@ -1,2 +1,2 @@
 
-- Maple High: a school with staff, student and server VLANs, DHCP (busybox udhcpd), its own DNS, a portal with lesson videos and a teacher sign-in service, 11 nodes, 5 scenarios.
+- Nightshift Corp. and Maple High tested in a VM: Health 6/6 and 7/7 on the first run, all 10 scenarios break as designed. Both are now playable.

@@ -15,7 +15,7 @@
 </div>
 
 > 🚧 **Under development — preparing v0.1.**
-> Today you can play Garage Labs (5 hard scenarios), let AI models play the same outages, and send results to the leaderboard.
+> Today you can play three companies - Garage Labs, Nightshift Corp. and Maple High (15 hard scenarios) - let AI models play the same outages, and send results to the leaderboard.
 
 ## Contents
 
@@ -82,8 +82,8 @@
 | Company | Size | Focus | Status |
 |---|---|---|---|
 | 🏠 Garage Labs | small startup | servers and services | ✅ playable |
-| 🏢 Nightshift Corp. | HQ + branch office | routing and switching | 🧪 in testing |
-| 🏫 Maple High | school | DHCP, VLANs, directory | 🧪 in testing |
+| 🏢 Nightshift Corp. | HQ + branch office | routing and switching | ✅ playable |
+| 🏫 Maple High | school | DHCP, VLANs, directory | ✅ playable |
 | 🖥 CloudNine Hosting | data center | redundancy and cascading failures | ⬜ M5 |
 
 Five scenarios per company (2 easy, 2 normal, 1 hard), **20 in total**. The structure of each company is fixed; details such as IP ranges, host names and the exact fault location change with a **seed**, so answers cannot be memorized.
