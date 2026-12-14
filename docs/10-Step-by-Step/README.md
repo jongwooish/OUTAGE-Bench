@@ -291,6 +291,35 @@ Try `--level normal` and `--level hard` next. `./outage list` shows all scenario
 
 ![a ticket arrives](../assets/screenshots/m1-02-02-e1-ticket.png)
 
+<details>
+<summary><b>Spoiler:</b> a full game, screen by screen (Garage Labs h1)</summary>
+
+The ticket arrives.
+
+![The ticket arrives](../assets/screenshots/m1-02-08-h1-ticket.png)
+
+`./outage check`: 3 of 5 checks pass.
+
+![/outage check`: 3 of 5 checks pass](../assets/screenshots/m1-02-09-h1-check-3of5.png)
+
+One fault fixed: 4 of 5.
+
+![One fault fixed: 4 of 5](../assets/screenshots/m1-02-10-h1-mtu-fixed.png)
+
+Second fault fixed - still 4 of 5, there is a third.
+
+![Second fault fixed - still 4 of 5, there is a third](../assets/screenshots/m1-02-11-h1-dns-fixed.png)
+
+All fixed: RECOVERED, with time and points.
+
+![All fixed: RECOVERED, with time and points](../assets/screenshots/m1-02-12-h1-recovered.png)
+
+The postmortem and `lab down`.
+
+![The postmortem and `lab down](../assets/screenshots/m1-02-13-h1-report-lab-down.png)
+
+</details>
+
 ✅ **Check:** you saw **RECOVERED!** (or gave up) and `./outage report` shows the postmortem.
 
 ---

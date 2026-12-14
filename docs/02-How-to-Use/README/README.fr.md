@@ -48,6 +48,10 @@ Un ticket arrive, et `./outage check` montre les contrôles encore rouges :
 
 ![À quoi ressemble une partie](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+Et quand tout est vert - temps, indices et points :
+
+![RECOVERED](../../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## Bases du laboratoire (v0.0)
 
 | Commande | Ce qu'elle fait |

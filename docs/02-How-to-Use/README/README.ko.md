@@ -48,6 +48,10 @@
 
 ![게임 화면](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+모든 검사가 초록색이 되면 — 시간, 힌트, 점수:
+
+![RECOVERED](../../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## 랩 기초 (v0.0)
 
 | 명령 | 하는 일 |

@@ -48,6 +48,10 @@
 
 ![ゲームの画面](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+すべてのチェックが緑になると — 時間、ヒント、点数：
+
+![RECOVERED](../../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## ラボの基本 (v0.0)
 
 | コマンド | 内容 |

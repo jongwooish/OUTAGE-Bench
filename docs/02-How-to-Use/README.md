@@ -48,6 +48,10 @@ A ticket arrives, and `./outage check` shows which checks are still red:
 
 ![What a game looks like](../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+And when every check is green - time, hints and points:
+
+![RECOVERED](../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## Lab basics (v0.0)
 
 | Command | What it does |

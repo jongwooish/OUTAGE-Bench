@@ -48,6 +48,10 @@
 
 ![游戏画面](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+所有检查都变绿时——时间、提示和分数：
+
+![RECOVERED](../../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## 实验环境基础 (v0.0)
 
 | 命令 | 作用 |

@@ -291,6 +291,35 @@ bash lab/02-smoke-test/destroy.sh
 
 ![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
 
+<details>
+<summary><b>剧透:</b> 用截图跟完整一局 (Garage Labs h1)</summary>
+
+工单到达。
+
+![工单到达。](../../assets/screenshots/m1-02-08-h1-ticket.png)
+
+`./outage check`：5 项中通过 3 项。
+
+![/outage check`：5 项中通过 3 项。](../../assets/screenshots/m1-02-09-h1-check-3of5.png)
+
+修好一个故障：4/5。
+
+![修好一个故障：4/5。](../../assets/screenshots/m1-02-10-h1-mtu-fixed.png)
+
+修好第二个仍是 4/5——还有第三个。
+
+![修好第二个仍是 4/5——还有第三个。](../../assets/screenshots/m1-02-11-h1-dns-fixed.png)
+
+全部修好：RECOVERED，显示时间和分数。
+
+![全部修好：RECOVERED，显示时间和分数。](../../assets/screenshots/m1-02-12-h1-recovered.png)
+
+事后复盘和 `lab down`。
+
+![事后复盘和 `lab down`。](../../assets/screenshots/m1-02-13-h1-report-lab-down.png)
+
+</details>
+
 ✅ **检查：** 你看到了 **RECOVERED!**（或放弃了），并且 `./outage report` 显示了事后复盘。
 
 ---

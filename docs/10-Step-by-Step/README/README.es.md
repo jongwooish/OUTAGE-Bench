@@ -291,6 +291,35 @@ Después prueba `--level normal` y `--level hard`. `./outage list` muestra todos
 
 ![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
 
+<details>
+<summary><b>Spoiler:</b> una partida completa, pantalla a pantalla (Garage Labs h1)</summary>
+
+Llega el ticket.
+
+![Llega el ticket](../../assets/screenshots/m1-02-08-h1-ticket.png)
+
+`./outage check`: pasan 3 de 5 comprobaciones.
+
+![/outage check`: pasan 3 de 5 comprobaciones](../../assets/screenshots/m1-02-09-h1-check-3of5.png)
+
+Una avería arreglada: 4 de 5.
+
+![Una avería arreglada: 4 de 5](../../assets/screenshots/m1-02-10-h1-mtu-fixed.png)
+
+Segunda avería arreglada: sigue en 4 de 5, hay una tercera.
+
+![Segunda avería arreglada: sigue en 4 de 5, hay una tercera](../../assets/screenshots/m1-02-11-h1-dns-fixed.png)
+
+Todo arreglado: RECOVERED, con tiempo y puntos.
+
+![Todo arreglado: RECOVERED, con tiempo y puntos](../../assets/screenshots/m1-02-12-h1-recovered.png)
+
+El postmortem y `lab down`.
+
+![El postmortem y `lab down](../../assets/screenshots/m1-02-13-h1-report-lab-down.png)
+
+</details>
+
 ✅ **Comprobación:** viste **RECOVERED!** (o te rendiste) y `./outage report` muestra el postmortem.
 
 ---

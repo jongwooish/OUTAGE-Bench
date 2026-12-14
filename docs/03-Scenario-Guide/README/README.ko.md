@@ -30,6 +30,31 @@
 
 ![Nightshift Corp.](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
 
+<details>
+<summary>시나리오마다 시작할 때 `./outage check`가 보여 주는 화면 (약한 힌트)</summary>
+
+**e1**
+
+![e1 check](../../assets/screenshots/m5-02-01-nightshift-e1-check.png)
+
+**e2**
+
+![e2 check](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
+**n1**
+
+![n1 check](../../assets/screenshots/m5-02-03-nightshift-n1-check.png)
+
+**n2**
+
+![n2 check](../../assets/screenshots/m5-02-04-nightshift-n2-check.png)
+
+**h1**
+
+![h1 check](../../assets/screenshots/m5-02-05-nightshift-h1-check.png)
+
+</details>
+
 ## 🏫 Maple High
 | | 민원 |
 |---|---|
@@ -42,6 +67,31 @@
 **설치가 끝나고 정상인 모습:**
 
 ![Maple High](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+<details>
+<summary>시나리오마다 시작할 때 `./outage check`가 보여 주는 화면 (약한 힌트)</summary>
+
+**e1**
+
+![e1 check](../../assets/screenshots/m5-03-02-maple-e1-check.png)
+
+**e2**
+
+![e2 check](../../assets/screenshots/m5-03-03-maple-e2-check.png)
+
+**n1**
+
+![n1 check](../../assets/screenshots/m5-03-04-maple-n1-check.png)
+
+**n2**
+
+![n2 check](../../assets/screenshots/m5-03-05-maple-n2-check.png)
+
+**h1**
+
+![h1 check](../../assets/screenshots/m5-03-06-maple-h1-check.png)
+
+</details>
 
 ## 🖥 CloudNine Hosting
 | | 민원 |

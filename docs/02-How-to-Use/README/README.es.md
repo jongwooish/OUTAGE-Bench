@@ -48,6 +48,10 @@ Llega un ticket y `./outage check` muestra las comprobaciones que siguen en rojo
 
 ![Así se ve una partida](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
 
+Y cuando todo está en verde: tiempo, pistas y puntos:
+
+![RECOVERED](../../assets/screenshots/m1-01-07-recovered-score.png)
+
 ## Bases del laboratorio (v0.0)
 
 | Comando | Qué hace |

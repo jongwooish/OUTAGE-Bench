@@ -291,6 +291,35 @@ bash lab/02-smoke-test/destroy.sh
 
 ![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
 
+<details>
+<summary><b>ネタバレ:</b> 1 ゲームを画面で追う (Garage Labs h1)</summary>
+
+チケットが届きます。
+
+![チケットが届きます。](../../assets/screenshots/m1-02-08-h1-ticket.png)
+
+`./outage check`：5 つ中 3 つが合格。
+
+![/outage check`：5 つ中 3 つが合格。](../../assets/screenshots/m1-02-09-h1-check-3of5.png)
+
+1 つ目の障害を直すと 4/5。
+
+![1 つ目の障害を直すと 4/5。](../../assets/screenshots/m1-02-10-h1-mtu-fixed.png)
+
+2 つ目を直してもまだ 4/5 — 3 つ目があります。
+
+![2 つ目を直してもまだ 4/5 — 3 つ目があります。](../../assets/screenshots/m1-02-11-h1-dns-fixed.png)
+
+すべて直すと RECOVERED、時間と点数が出ます。
+
+![すべて直すと RECOVERED、時間と点数が出ます。](../../assets/screenshots/m1-02-12-h1-recovered.png)
+
+ポストモーテムと `lab down`。
+
+![ポストモーテムと `lab down`。](../../assets/screenshots/m1-02-13-h1-report-lab-down.png)
+
+</details>
+
 ✅ **確認：** **RECOVERED!** を見た（または降参した）、そして `./outage report` がポストモーテムを表示する。
 
 ---

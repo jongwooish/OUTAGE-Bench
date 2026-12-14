@@ -291,6 +291,35 @@ bash lab/02-smoke-test/destroy.sh
 
 ![a ticket arrives](../../assets/screenshots/m1-02-02-e1-ticket.png)
 
+<details>
+<summary><b>스포일러:</b> 한 게임을 화면으로 따라가기 (Garage Labs h1)</summary>
+
+민원(티켓)이 도착해요.
+
+![민원(티켓)이 도착해요](../../assets/screenshots/m1-02-08-h1-ticket.png)
+
+`./outage check`: 5개 중 3개 통과.
+
+![/outage check`: 5개 중 3개 통과](../../assets/screenshots/m1-02-09-h1-check-3of5.png)
+
+장애 하나를 고치면 4/5.
+
+![장애 하나를 고치면 4/5](../../assets/screenshots/m1-02-10-h1-mtu-fixed.png)
+
+두 번째 장애를 고쳐도 아직 4/5 — 세 번째가 있어요.
+
+![두 번째 장애를 고쳐도 아직 4/5 — 세 번째가 있어요](../../assets/screenshots/m1-02-11-h1-dns-fixed.png)
+
+전부 고치면 RECOVERED, 시간과 점수가 나와요.
+
+![전부 고치면 RECOVERED, 시간과 점수가 나와요](../../assets/screenshots/m1-02-12-h1-recovered.png)
+
+포스트모템과 `lab down`.
+
+![포스트모템과 `lab down](../../assets/screenshots/m1-02-13-h1-report-lab-down.png)
+
+</details>
+
 ✅ **확인:** **RECOVERED!**를 봤고(또는 포기했고), `./outage report`가 포스트모템을 보여 줘요.
 
 ---
