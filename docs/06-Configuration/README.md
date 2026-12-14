@@ -172,3 +172,41 @@ Something went wrong? → [08 Troubleshooting](../../docs/08-Troubleshooting/REA
 **What you should see:**
 
 ![lab up garage-labs Health 4/4](../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
+## Step 9 · Every company, and staying up to date
+
+Build each company once to see that it comes up healthy. Only one needs to run at a time: `./outage lab down <company>` frees the memory.
+
+```bash
+./outage lab up nightshift-corp
+```
+
+![Nightshift Corp. Health 6/6](../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
+```bash
+./outage lab down nightshift-corp
+```
+
+```bash
+./outage lab up maple-high
+```
+
+![Maple High Health 7/7](../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+Later, `git pull` brings new companies and fixes:
+
+```bash
+git pull
+```
+
+![git pull](../assets/screenshots/m1-01-02-pull-31-files.png)
+
+![git pull, new scenarios](../assets/screenshots/m1-02-01-pull-harder-scenarios.png)
+
+Check free disk space now and then - images and labs need room:
+
+```bash
+df -h /
+```
+
+![df -h](../assets/screenshots/m1-00-08-disk.png)

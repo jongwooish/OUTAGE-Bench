@@ -172,3 +172,41 @@ bash lab/02-smoke-test/destroy.sh
 **이렇게 보이면 돼요:**
 
 ![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
+## 9단계 · 모든 회사 띄워 보기, 최신 상태 유지
+
+회사마다 한 번씩 띄워서 정상으로 올라오는지 보세요. 한 번에 하나만 돌리면 돼요. `./outage lab down <회사>`로 메모리를 비워요.
+
+```bash
+./outage lab up nightshift-corp
+```
+
+![Nightshift Corp. Health 6/6](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
+```bash
+./outage lab down nightshift-corp
+```
+
+```bash
+./outage lab up maple-high
+```
+
+![Maple High Health 7/7](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+나중에 `git pull`을 하면 새 회사와 수정 사항을 받아요:
+
+```bash
+git pull
+```
+
+![git pull](../../assets/screenshots/m1-01-02-pull-31-files.png)
+
+![git pull, new scenarios](../../assets/screenshots/m1-02-01-pull-harder-scenarios.png)
+
+가끔 남은 디스크 공간을 확인하세요. 이미지와 랩이 공간을 차지해요:
+
+```bash
+df -h /
+```
+
+![df -h](../../assets/screenshots/m1-00-08-disk.png)

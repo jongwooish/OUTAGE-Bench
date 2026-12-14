@@ -172,3 +172,41 @@ Un problème ? → [08 Dépannage](../../../docs/08-Troubleshooting/README/READM
 **Voici ce que vous devez voir :**
 
 ![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
+## Étape 9 · Toutes les entreprises, et rester à jour
+
+Construisez chaque entreprise une fois pour vérifier qu'elle démarre en bonne santé. Une seule à la fois suffit : `./outage lab down <entreprise>` libère la mémoire.
+
+```bash
+./outage lab up nightshift-corp
+```
+
+![Nightshift Corp. Health 6/6](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
+```bash
+./outage lab down nightshift-corp
+```
+
+```bash
+./outage lab up maple-high
+```
+
+![Maple High Health 7/7](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+Plus tard, `git pull` apporte les nouvelles entreprises et corrections :
+
+```bash
+git pull
+```
+
+![git pull](../../assets/screenshots/m1-01-02-pull-31-files.png)
+
+![git pull, new scenarios](../../assets/screenshots/m1-02-01-pull-harder-scenarios.png)
+
+Vérifiez de temps en temps l'espace disque : images et labos prennent de la place :
+
+```bash
+df -h /
+```
+
+![df -h](../../assets/screenshots/m1-00-08-disk.png)

@@ -172,3 +172,41 @@ bash lab/02-smoke-test/destroy.sh
 **このように表示されれば OK：**
 
 ![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
+## ステップ9 · すべての会社と最新化
+
+会社ごとに一度起動して、正常に立ち上がることを確認します。同時に動かすのは 1 社だけで十分です。`./outage lab down <会社>` でメモリを空けます。
+
+```bash
+./outage lab up nightshift-corp
+```
+
+![Nightshift Corp. Health 6/6](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
+```bash
+./outage lab down nightshift-corp
+```
+
+```bash
+./outage lab up maple-high
+```
+
+![Maple High Health 7/7](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+あとで `git pull` すると新しい会社と修正が届きます：
+
+```bash
+git pull
+```
+
+![git pull](../../assets/screenshots/m1-01-02-pull-31-files.png)
+
+![git pull, new scenarios](../../assets/screenshots/m1-02-01-pull-harder-scenarios.png)
+
+ときどき空きディスクを確認してください。イメージとラボが場所を使います：
+
+```bash
+df -h /
+```
+
+![df -h](../../assets/screenshots/m1-00-08-disk.png)

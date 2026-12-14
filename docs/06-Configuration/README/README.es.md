@@ -172,3 +172,41 @@ Juega un escenario. Ejecuta los comandos **de uno en uno** y espera a que termin
 **Esto es lo que deberías ver:**
 
 ![lab up garage-labs Health 4/4](../../assets/screenshots/m1-01-03-lab-up-health-4of4.png)
+
+## Paso 9 · Todas las empresas, y mantenerse al día
+
+Construye cada empresa una vez para ver que arranca sana. Basta con una a la vez: `./outage lab down <empresa>` libera la memoria.
+
+```bash
+./outage lab up nightshift-corp
+```
+
+![Nightshift Corp. Health 6/6](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
+```bash
+./outage lab down nightshift-corp
+```
+
+```bash
+./outage lab up maple-high
+```
+
+![Maple High Health 7/7](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
+
+Más adelante, `git pull` trae nuevas empresas y arreglos:
+
+```bash
+git pull
+```
+
+![git pull](../../assets/screenshots/m1-01-02-pull-31-files.png)
+
+![git pull, new scenarios](../../assets/screenshots/m1-02-01-pull-harder-scenarios.png)
+
+Revisa de vez en cuando el espacio libre: las imágenes y los laboratorios ocupan sitio:
+
+```bash
+df -h /
+```
+
+![df -h](../../assets/screenshots/m1-00-08-disk.png)
