@@ -42,4 +42,80 @@ nginx se arrancó una segunda vez cuando ya estaba en marcha.
 
 ![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
 
+## Problemas encontrados al crear los escenarios
+
+> ⚠️ Estos casos muestran las respuestas de escenarios de Garage Labs. Ábrelos solo después de jugar, o si te encuentras el mismo problema en tu propio escenario.
+
+<details>
+<summary><b>Spoiler:</b> El arreglo correcto no funcionaba: la MTU por defecto de containerlab es 9500 (Garage Labs h1)</summary>
+
+Se aplicó la respuesta (`ip link set eth2 mtu 1500`), pero la comprobación se quedó en 4/5. containerlab crea los enlaces con MTU **9500** si no se indica otra, así que un puerto a 1500 entre puertos a 9500 seguía tirando las tramas grandes.
+
+![stuck at 4/5](../../assets/screenshots/m1-02-05-h1-not-recovered-error.png)
+
+![eth1/3/4 MTU 9500](../../assets/screenshots/m1-02-06-h1-mtu-9500-cause.png)
+
+Ahora cada enlace de cada topología fija `mtu: 1500`. Haz lo mismo si creas tu propia empresa.
+
+</details>
+
+<details>
+<summary><b>Spoiler:</b> Recuperado demasiado pronto: un camino que rodeaba el laboratorio por la red de gestión (Garage Labs n2)</summary>
+
+El juego decía RECOVERED antes del arreglo real. Los contenedores tenían también una interfaz de gestión (eth0) de containerlab, y el tráfico simplemente rodeaba el camino roto por ahí.
+
+![3/4 before the fix](../../assets/screenshots/m2-01-04-n2-check-3of4-error.png)
+
+![recovered too early](../../assets/screenshots/m2-01-05-n2-recovered-too-early-error.png)
+
+![traffic left through eth0](../../assets/screenshots/m2-01-06-n2-curl-via-mgmt-cause.png)
+
+![isolated lab, 4/4](../../assets/screenshots/m2-01-08-lab-up-isolated-4of4.png)
+
+El arreglo real después, paso a paso:
+
+![n2-check-2of4](../../assets/screenshots/m2-01-09-n2-check-2of4.png)
+
+![n2-arp-permanent](../../assets/screenshots/m2-01-07-n2-arp-permanent.png)
+
+![n2-arp-fixed-3of4](../../assets/screenshots/m2-01-10-n2-arp-fixed-3of4.png)
+
+![n2-recovered](../../assets/screenshots/m2-01-11-n2-recovered.png)
+
+Ahora el eth0 de cada nodo se apaga después de construir el laboratorio, así que los nodos solo hablan por la red de la empresa. La última imagen muestra el laboratorio aislado y sano.
+
+</details>
+
+<details>
+<summary><b>Spoiler:</b> Corregí el archivo, pero la comprobación sigue en rojo (Garage Labs e2)</summary>
+
+Se corrigió un archivo de configuración, pero nada cambió. Los servicios leen sus archivos al arrancar o al recargar: un archivo editado no hace nada hasta entonces.
+
+![3/5 at the start](../../assets/screenshots/m2-01-01-e2-check-3of5.png)
+
+![file edited, still 3/5](../../assets/screenshots/m2-01-02-e2-file-only-still-3of5.png)
+
+![recovered after the reload](../../assets/screenshots/m2-01-03-e2-recovered.png)
+
+La misma lección en Garage Labs n1, y el postmortem que escribe el registro:
+
+![n1: rndc reload, recovered](../../assets/screenshots/m1-02-04-n1-verified.png)
+
+![postmortem](../../assets/screenshots/m2-02-01-e2-seed7-report-recorder.png)
+
+Después de editar una configuración, recarga o reinicia el servicio (`rndc reload`, `nginx -s reload`, `maple-dhcpd restart` …) y vuelve a ejecutar `./outage check`.
+
+</details>
+
+<details>
+<summary><b>Spoiler:</b> Pantallas completas de los dos problemas anteriores</summary>
+
+Las pantallas completas de la recuperación en 0 segundos y del error de nginx, con los comandos ejecutados.
+
+![0-second recovery, full screen](../../assets/screenshots/m1-02-07-h1-zero-seconds-error.png)
+
+![nginx Address in use, full screen](../../assets/screenshots/m1-02-03-e1-not-broken-error.png)
+
+</details>
+
 ¿Sigues atascado? Abre un 🐞 Bug report: [guía de issues](../../../.github/issue-guide/README/README.es.md)

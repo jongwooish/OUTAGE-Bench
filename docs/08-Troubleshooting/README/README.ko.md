@@ -42,4 +42,80 @@ nginx가 이미 실행 중인데 한 번 더 시작했어요.
 
 ![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
 
+## 시나리오를 만들면서 겪은 문제
+
+> ⚠️ 아래 사례에는 Garage Labs 시나리오의 정답이 나와요. 직접 풀어 본 뒤에, 또는 내 시나리오에서 같은 문제를 만났을 때 열어 보세요.
+
+<details>
+<summary><b>스포일러:</b> 맞는 해결책이 안 먹힘: containerlab 기본 MTU는 9500 (Garage Labs h1)</summary>
+
+정답(`ip link set eth2 mtu 1500`)을 넣었는데도 4/5에서 멈췄어요. containerlab은 따로 정하지 않으면 링크 MTU를 **9500**으로 만들어서, 9500 포트들 사이에 1500 포트 하나가 끼어 큰 프레임이 계속 버려졌어요.
+
+![stuck at 4/5](../../assets/screenshots/m1-02-05-h1-not-recovered-error.png)
+
+![eth1/3/4 MTU 9500](../../assets/screenshots/m1-02-06-h1-mtu-9500-cause.png)
+
+이제 모든 토폴로지의 모든 링크에 `mtu: 1500`을 적어요. 직접 회사를 만들 때도 똑같이 하세요.
+
+</details>
+
+<details>
+<summary><b>스포일러:</b> 너무 일찍 복구됨: 관리망으로 랩을 우회한 경로 (Garage Labs n2)</summary>
+
+진짜로 고치기도 전에 RECOVERED가 나왔어요. 컨테이너에는 containerlab이 만든 관리용 인터페이스(eth0)가 있었고, 트래픽이 고장 난 경로 대신 그쪽으로 돌아갔어요.
+
+![3/4 before the fix](../../assets/screenshots/m2-01-04-n2-check-3of4-error.png)
+
+![recovered too early](../../assets/screenshots/m2-01-05-n2-recovered-too-early-error.png)
+
+![traffic left through eth0](../../assets/screenshots/m2-01-06-n2-curl-via-mgmt-cause.png)
+
+![isolated lab, 4/4](../../assets/screenshots/m2-01-08-lab-up-isolated-4of4.png)
+
+그 뒤 진짜 해결 과정:
+
+![n2-check-2of4](../../assets/screenshots/m2-01-09-n2-check-2of4.png)
+
+![n2-arp-permanent](../../assets/screenshots/m2-01-07-n2-arp-permanent.png)
+
+![n2-arp-fixed-3of4](../../assets/screenshots/m2-01-10-n2-arp-fixed-3of4.png)
+
+![n2-recovered](../../assets/screenshots/m2-01-11-n2-recovered.png)
+
+이제 랩을 만든 뒤 모든 노드의 eth0을 꺼서, 노드끼리는 회사 네트워크로만 통신해요. 마지막 사진은 격리된 뒤에도 랩이 정상인 모습이에요.
+
+</details>
+
+<details>
+<summary><b>스포일러:</b> 파일을 고쳤는데 검사가 계속 빨간색 (Garage Labs e2)</summary>
+
+설정 파일은 고쳤는데 아무것도 바뀌지 않았어요. 서비스는 시작하거나 다시 읽을 때만 파일을 읽어서, 파일만 고치면 그때까지 아무 효과가 없어요.
+
+![3/5 at the start](../../assets/screenshots/m2-01-01-e2-check-3of5.png)
+
+![file edited, still 3/5](../../assets/screenshots/m2-01-02-e2-file-only-still-3of5.png)
+
+![recovered after the reload](../../assets/screenshots/m2-01-03-e2-recovered.png)
+
+Garage Labs n1에서도 같은 교훈, 그리고 기록기가 쓴 포스트모템:
+
+![n1: rndc reload, recovered](../../assets/screenshots/m1-02-04-n1-verified.png)
+
+![postmortem](../../assets/screenshots/m2-02-01-e2-seed7-report-recorder.png)
+
+설정을 고친 뒤에는 서비스를 다시 읽게 하거나 재시작하고(`rndc reload`, `nginx -s reload`, `maple-dhcpd restart` …) `./outage check`를 다시 실행하세요.
+
+</details>
+
+<details>
+<summary><b>스포일러:</b> 위 두 문제의 전체 화면</summary>
+
+0초 복구와 nginx 에러의 전체 화면이에요. 실행한 명령까지 보여요.
+
+![0-second recovery, full screen](../../assets/screenshots/m1-02-07-h1-zero-seconds-error.png)
+
+![nginx Address in use, full screen](../../assets/screenshots/m1-02-03-e1-not-broken-error.png)
+
+</details>
+
 그래도 막히면 🐞 Bug report를 올려 주세요: [이슈 가이드](../../../.github/issue-guide/README/README.ko.md)

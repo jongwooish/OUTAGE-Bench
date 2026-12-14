@@ -42,4 +42,80 @@ nginx 已经在运行，又启动了一次。
 
 ![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
 
+## 制作场景时遇到的问题
+
+> ⚠️ 下面的案例包含 Garage Labs 场景的答案。请在玩过之后，或在自己的场景中遇到同样问题时再打开。
+
+<details>
+<summary><b>剧透:</b> 正确的修复不起作用：containerlab 默认 MTU 是 9500 (Garage Labs h1)</summary>
+
+已经执行了答案（`ip link set eth2 mtu 1500`），检查仍停在 4/5。containerlab 不指定时会把链路 MTU 设为 **9500**，于是一个 1500 的端口夹在 9500 的端口之间，大帧仍被丢弃。
+
+![stuck at 4/5](../../assets/screenshots/m1-02-05-h1-not-recovered-error.png)
+
+![eth1/3/4 MTU 9500](../../assets/screenshots/m1-02-06-h1-mtu-9500-cause.png)
+
+现在所有拓扑的每条链路都写上 `mtu: 1500`。自己做公司时也请这样做。
+
+</details>
+
+<details>
+<summary><b>剧透:</b> 过早恢复：流量经管理网络绕过了实验环境 (Garage Labs n2)</summary>
+
+还没真正修好就显示 RECOVERED。容器还有 containerlab 创建的管理接口（eth0），流量绕过故障路径从那里走了。
+
+![3/4 before the fix](../../assets/screenshots/m2-01-04-n2-check-3of4-error.png)
+
+![recovered too early](../../assets/screenshots/m2-01-05-n2-recovered-too-early-error.png)
+
+![traffic left through eth0](../../assets/screenshots/m2-01-06-n2-curl-via-mgmt-cause.png)
+
+![isolated lab, 4/4](../../assets/screenshots/m2-01-08-lab-up-isolated-4of4.png)
+
+之后真正的修复过程：
+
+![n2-check-2of4](../../assets/screenshots/m2-01-09-n2-check-2of4.png)
+
+![n2-arp-permanent](../../assets/screenshots/m2-01-07-n2-arp-permanent.png)
+
+![n2-arp-fixed-3of4](../../assets/screenshots/m2-01-10-n2-arp-fixed-3of4.png)
+
+![n2-recovered](../../assets/screenshots/m2-01-11-n2-recovered.png)
+
+现在搭建完成后会关闭每个节点的 eth0，节点之间只能通过公司网络通信。最后一张图是隔离后依然健康的实验环境。
+
+</details>
+
+<details>
+<summary><b>剧透:</b> 改了文件，检查却还是红的 (Garage Labs e2)</summary>
+
+配置文件改好了，但什么都没变。服务只在启动或重新加载时读取文件，在那之前改文件没有效果。
+
+![3/5 at the start](../../assets/screenshots/m2-01-01-e2-check-3of5.png)
+
+![file edited, still 3/5](../../assets/screenshots/m2-01-02-e2-file-only-still-3of5.png)
+
+![recovered after the reload](../../assets/screenshots/m2-01-03-e2-recovered.png)
+
+Garage Labs n1 中同样的教训，以及记录器写的事后复盘：
+
+![n1: rndc reload, recovered](../../assets/screenshots/m1-02-04-n1-verified.png)
+
+![postmortem](../../assets/screenshots/m2-02-01-e2-seed7-report-recorder.png)
+
+改完配置后要重新加载或重启服务（`rndc reload`、`nginx -s reload`、`maple-dhcpd restart` 等），再运行 `./outage check`。
+
+</details>
+
+<details>
+<summary><b>剧透:</b> 上面两个问题的完整截图</summary>
+
+0 秒恢复和 nginx 错误的完整画面，包括执行过的命令。
+
+![0-second recovery, full screen](../../assets/screenshots/m1-02-07-h1-zero-seconds-error.png)
+
+![nginx Address in use, full screen](../../assets/screenshots/m1-02-03-e1-not-broken-error.png)
+
+</details>
+
 仍然解决不了？请提交 🐞 Bug report：[Issue 指南](../../../.github/issue-guide/README/README.zh-CN.md)

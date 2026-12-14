@@ -42,4 +42,80 @@ nginx がすでに動いているのに、もう一度起動しました。
 
 ![bind() ... failed (98: Address in use)](../../assets/screenshots/m1-02-03-nginx-address-in-use.png)
 
+## シナリオ作成中に出会った問題
+
+> ⚠️ 以下には Garage Labs のシナリオの答えが出てきます。遊んだ後か、自分のシナリオで同じ問題に出会ったときに開いてください。
+
+<details>
+<summary><b>ネタバレ:</b> 正しい修正が効かない：containerlab の既定 MTU は 9500 (Garage Labs h1)</summary>
+
+答え（`ip link set eth2 mtu 1500`）を入れても 4/5 で止まりました。containerlab は指定しないとリンクの MTU を **9500** で作るため、9500 のポートの間に 1500 のポートが 1 つあり、大きなフレームが捨てられ続けました。
+
+![stuck at 4/5](../../assets/screenshots/m1-02-05-h1-not-recovered-error.png)
+
+![eth1/3/4 MTU 9500](../../assets/screenshots/m1-02-06-h1-mtu-9500-cause.png)
+
+今はすべてのトポロジーのすべてのリンクに `mtu: 1500` を書いています。自分で会社を作るときも同じようにしてください。
+
+</details>
+
+<details>
+<summary><b>ネタバレ:</b> 早すぎる復旧：管理ネットワーク経由でラボを迂回していた (Garage Labs n2)</summary>
+
+本当に直す前に RECOVERED と出ました。コンテナには containerlab が作った管理用インターフェース（eth0）があり、通信が壊れた経路を避けてそちらを通っていました。
+
+![3/4 before the fix](../../assets/screenshots/m2-01-04-n2-check-3of4-error.png)
+
+![recovered too early](../../assets/screenshots/m2-01-05-n2-recovered-too-early-error.png)
+
+![traffic left through eth0](../../assets/screenshots/m2-01-06-n2-curl-via-mgmt-cause.png)
+
+![isolated lab, 4/4](../../assets/screenshots/m2-01-08-lab-up-isolated-4of4.png)
+
+その後の本当の修正の流れ：
+
+![n2-check-2of4](../../assets/screenshots/m2-01-09-n2-check-2of4.png)
+
+![n2-arp-permanent](../../assets/screenshots/m2-01-07-n2-arp-permanent.png)
+
+![n2-arp-fixed-3of4](../../assets/screenshots/m2-01-10-n2-arp-fixed-3of4.png)
+
+![n2-recovered](../../assets/screenshots/m2-01-11-n2-recovered.png)
+
+今はラボ構築後にすべてのノードの eth0 を落とすので、ノード間は会社のネットワークだけで通信します。最後の画像は隔離後も正常なラボです。
+
+</details>
+
+<details>
+<summary><b>ネタバレ:</b> ファイルを直したのにチェックが赤いまま (Garage Labs e2)</summary>
+
+設定ファイルは直したのに何も変わりませんでした。サービスは起動時か再読み込み時にしかファイルを読まないので、それまでは効果がありません。
+
+![3/5 at the start](../../assets/screenshots/m2-01-01-e2-check-3of5.png)
+
+![file edited, still 3/5](../../assets/screenshots/m2-01-02-e2-file-only-still-3of5.png)
+
+![recovered after the reload](../../assets/screenshots/m2-01-03-e2-recovered.png)
+
+Garage Labs n1 でも同じ教訓、そして記録係が書くポストモーテム：
+
+![n1: rndc reload, recovered](../../assets/screenshots/m1-02-04-n1-verified.png)
+
+![postmortem](../../assets/screenshots/m2-02-01-e2-seed7-report-recorder.png)
+
+設定を直したらサービスを再読み込み・再起動し（`rndc reload`、`nginx -s reload`、`maple-dhcpd restart` など）、もう一度 `./outage check` を実行します。
+
+</details>
+
+<details>
+<summary><b>ネタバレ:</b> 上の 2 つの問題の全画面</summary>
+
+0 秒復旧と nginx エラーの全画面です。実行したコマンドも見えます。
+
+![0-second recovery, full screen](../../assets/screenshots/m1-02-07-h1-zero-seconds-error.png)
+
+![nginx Address in use, full screen](../../assets/screenshots/m1-02-03-e1-not-broken-error.png)
+
+</details>
+
 それでも解決しない場合は 🐞 Bug report を投稿してください: [Issue ガイド](../../../.github/issue-guide/README/README.ja.md)
