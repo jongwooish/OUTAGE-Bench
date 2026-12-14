@@ -26,6 +26,10 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 | 🟡 n2 | « Plus personne dans l'entreprise n'a Internet depuis que le fournisseur a changé notre modem ce matin. … » |
 | 🔴 h1 | « Depuis la mise à niveau de la ligne vers l'agence, la connexion de l'agence n'arrête pas de tomber et revenir. … » |
 
+**Construit et en bonne santé :**
+
+![Nightshift Corp.](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
@@ -34,6 +38,10 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 | 🟡 n1 | « Depuis le déménagement des serveurs ce week-end, aucun enseignant ne peut se connecter au carnet de notes. … » |
 | 🟡 n2 | « Toute l'école est extrêmement lente aujourd'hui. … » |
 | 🔴 h1 | « Les cours en ligne du 3e étage n'arrêtent pas de se figer. … » |
+
+**Construit et en bonne santé :**
+
+![Maple High](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
 
 ## 🖥 CloudNine Hosting
 | | Ticket |

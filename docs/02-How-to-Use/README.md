@@ -42,6 +42,12 @@ If the lab is rebuilt during a game (`lab up` / `lab reset`), the run does not c
 
 Commands you run through `./outage shell` or `./outage run` are recorded in the postmortem timeline. Every game picks its own address plan and domain from the seed; use `--seed` to replay the same game.
 
+## What a game looks like
+
+A ticket arrives, and `./outage check` shows which checks are still red:
+
+![What a game looks like](../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
 ## Lab basics (v0.0)
 
 | Command | What it does |

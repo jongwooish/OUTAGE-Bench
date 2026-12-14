@@ -42,6 +42,12 @@ Si el laboratorio se reconstruye durante una partida (`lab up` / `lab reset`), l
 
 Los comandos que ejecutas con `./outage shell` o `./outage run` quedan registrados en la cronología del postmortem. Cada partida elige su plan de direcciones y su dominio con la semilla; usa `--seed` para repetir la misma partida.
 
+## Así se ve una partida
+
+Llega un ticket y `./outage check` muestra las comprobaciones que siguen en rojo:
+
+![Así se ve una partida](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
 ## Bases del laboratorio (v0.0)
 
 | Comando | Qué hace |

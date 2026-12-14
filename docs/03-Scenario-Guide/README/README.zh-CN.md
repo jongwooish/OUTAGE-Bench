@@ -26,6 +26,10 @@
 | 🟡 n2 | "今天早上运营商换了调制解调器之后，整个公司都上不了网。…" |
 | 🔴 h1 | "分部专线升级之后，分部的连接时断时续。…" |
 
+**搭建完成且正常：**
+
+![Nightshift Corp.](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
 ## 🏫 Maple High
 | | 工单 |
 |---|---|
@@ -34,6 +38,10 @@
 | 🟡 n1 | "周末迁移服务器之后，老师们都登录不了成绩系统。…" |
 | 🟡 n2 | "今天整个学校都慢得要命。…" |
 | 🔴 h1 | "三楼的网课视频一直卡住。…" |
+
+**搭建完成且正常：**
+
+![Maple High](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
 
 ## 🖥 CloudNine Hosting
 | | 工单 |

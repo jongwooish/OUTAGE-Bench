@@ -42,6 +42,12 @@ Si le laboratoire est reconstruit pendant une partie (`lab up` / `lab reset`), l
 
 Les commandes lancées via `./outage shell` ou `./outage run` sont enregistrées dans la chronologie du postmortem. Chaque partie tire son plan d'adressage et son domaine de la graine ; utilisez `--seed` pour rejouer la même partie.
 
+## À quoi ressemble une partie
+
+Un ticket arrive, et `./outage check` montre les contrôles encore rouges :
+
+![À quoi ressemble une partie](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
 ## Bases du laboratoire (v0.0)
 
 | Commande | Ce qu'elle fait |

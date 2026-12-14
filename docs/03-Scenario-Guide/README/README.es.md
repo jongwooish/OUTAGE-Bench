@@ -26,6 +26,10 @@ Cada empresa tiene cinco escenarios: 🟢 2 fáciles, 🟡 2 normales, 🔴 1 di
 | 🟡 n2 | "Nadie en toda la empresa tiene Internet desde que el proveedor cambió nuestro módem esta mañana. …" |
 | 🔴 h1 | "Desde que mejoraron la línea a la sucursal, la conexión de la sucursal no para de caerse y volver. …" |
 
+**Construido y sano:**
+
+![Nightshift Corp.](../../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
@@ -34,6 +38,10 @@ Cada empresa tiene cinco escenarios: 🟢 2 fáciles, 🟡 2 normales, 🔴 1 di
 | 🟡 n1 | "Desde el traslado de servidores del fin de semana, ningún profesor puede entrar en el cuaderno de notas. …" |
 | 🟡 n2 | "Hoy todo el instituto va lentísimo. …" |
 | 🔴 h1 | "Las clases en línea del tercer piso se congelan una y otra vez. …" |
+
+**Construido y sano:**
+
+![Maple High](../../assets/screenshots/m5-03-01-maple-high-lab-up.png)
 
 ## 🖥 CloudNine Hosting
 | | Ticket |

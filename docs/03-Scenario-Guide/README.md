@@ -26,6 +26,10 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 | 🟡 n2 | "Nobody in the whole company can reach the internet since the provider replaced our modem this morning. …" |
 | 🔴 h1 | "Since the private line to the branch was upgraded, the branch connection keeps going up and down. …" |
 
+**Built and healthy:**
+
+![Nightshift Corp.](../assets/screenshots/m5-01-01-nightshift-lab-up.png)
+
 ## 🏫 Maple High
 | | Ticket |
 |---|---|
@@ -34,6 +38,10 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 | 🟡 n1 | "Since the weekend server move, no teacher can sign in to the gradebook. …" |
 | 🟡 n2 | "The whole school is extremely slow today. …" |
 | 🔴 h1 | "Online classes on the third floor keep freezing. …" |
+
+**Built and healthy:**
+
+![Maple High](../assets/screenshots/m5-03-01-maple-high-lab-up.png)
 
 ## 🖥 CloudNine Hosting
 | | Ticket |

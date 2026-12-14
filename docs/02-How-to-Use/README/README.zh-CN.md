@@ -42,6 +42,12 @@
 
 通过 `./outage shell` 或 `./outage run` 执行的命令会记录在事后复盘的时间线中。每局游戏的地址段和域名由种子决定；用 `--seed` 可以重玩同一局。
 
+## 游戏画面
+
+工单到达，`./outage check` 显示仍然是红色的检查：
+
+![游戏画面](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
 ## 实验环境基础 (v0.0)
 
 | 命令 | 作用 |

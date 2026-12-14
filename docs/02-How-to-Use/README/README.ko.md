@@ -42,6 +42,12 @@
 
 `./outage shell`이나 `./outage run`으로 실행한 명령은 포스트모템 타임라인에 기록돼요. 게임마다 시드로 IP 대역과 도메인이 바뀌어요. 같은 게임을 다시 하려면 `--seed`를 쓰세요.
 
+## 게임 화면
+
+민원(티켓)이 도착하고, `./outage check`가 아직 빨간 항목을 보여 줘요:
+
+![게임 화면](../../assets/screenshots/m5-02-02-nightshift-e2-ticket-check.png)
+
 ## 랩 기초 (v0.0)
 
 | 명령 | 하는 일 |
