@@ -1,0 +1,51 @@
+# Release: pushing a tag like v0.1.0 builds the Windows app and publishes a GitHub Release.
+# Versions live only in Releases (no version folders in the repository).
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build OUTAGE-Bench.exe from the PowerShell launcher
+        shell: powershell
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module ps2exe -Scope CurrentUser -Force
+          $v = "${{ github.ref_name }}".TrimStart('v') -replace '[^0-9.]', ''
+          Invoke-ps2exe -inputFile windows\OUTAGE-Bench.ps1 -outputFile OUTAGE-Bench.exe `
+            -title 'OUTAGE-Bench' -product 'OUTAGE-Bench' -version $v -copyright 'MIT License, Jongwoo Yun'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: OUTAGE-Bench.exe
+
+  release:
+    needs: windows-app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-app
+      - name: Collect files and checksums
+        run: |
+          mkdir dist
+          mv OUTAGE-Bench.exe dist/
+          cp windows/OUTAGE-Bench.ps1 dist/
+          git archive --format=zip --prefix=OUTAGE-Bench/ -o "dist/OUTAGE-Bench-${GITHUB_REF_NAME}.zip" HEAD
+          (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          [ -f "$notes" ] || notes=/dev/null
+          cp "$notes" "$RUNNER_TEMP/notes.md"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "OUTAGE-Bench $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
