@@ -171,6 +171,30 @@ class TestCompany(StateDir):
         self.assertEqual(len(names), 7)
         self.assertIn("students cannot open the teacher area (403)", names)
 
+    def test_cloudnine_renders(self):
+        c = company.load("cloudnine-hosting")
+        text = c.render().read_text()
+        self.assertIn("name: outage-cloudnine-hosting", text)
+        self.assertNotIn("$", text)
+        self.assertEqual(text.count("mtu: 1500"), 10)
+        run = c.run_dir
+        # one source, one copy per server, so each server's settings can be changed alone
+        for server in ["web1", "web2", "batch"]:
+            self.assertIn("db_host = 203.0.113.31", (run / server / "app.conf").read_text())
+            self.assertTrue((run / server / "cloud_app.py").exists())
+        self.assertFalse((run / "batch" / "cloud-app.sh").exists())
+        self.assertIn("ip route 0.0.0.0/0 100.64.0.6", (run / "edge2" / "frr.conf").read_text())
+        self.assertIn("default-information originate", (run / "edge1" / "frr.conf").read_text())
+        self.assertIn("app       203.0.113.0/24", (run / "db" / "pg_hba.conf").read_text())
+        self.assertIn("server 203.0.113.22:8080;", (run / "lb" / "conf.d" / "default.conf").read_text())
+
+    def test_cloudnine_nodes_and_checks(self):
+        c = company.load("cloudnine-hosting")
+        self.assertEqual(set(c.shell_nodes), {s["node"] for s in c.setup})
+        for node in c.shell_nodes:
+            self.assertIn(node, c.roles)
+        self.assertEqual(len(c.checks()), 7)
+
     def test_nodes_are_described(self):
         c = company.load("nightshift-corp")
         self.assertIn("hq-r (HQ router, FRR: use vtysh)", c.describe_nodes())
