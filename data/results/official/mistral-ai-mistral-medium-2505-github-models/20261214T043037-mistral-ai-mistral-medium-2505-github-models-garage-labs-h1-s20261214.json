@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "outage_version": "0.1.0",
+  "tested_at": "2026-12-14T04:30:37+00:00",
+  "player": {
+    "kind": "model",
+    "name": "mistral-ai/mistral-medium-2505 (GitHub Models)",
+    "id": "mistral-ai/mistral-medium-2505",
+    "style": "openai",
+    "endpoint": "models.github.ai",
+    "settings": {}
+  },
+  "company": "garage-labs",
+  "scenario": "h1",
+  "difficulty": "hard",
+  "seed": 20261214,
+  "scenario_pack": "640ea6f2f9a2b55c",
+  "status": "gave_up",
+  "recovered": false,
+  "seconds": 8,
+  "grace": 900,
+  "hints": 0,
+  "risky": 0,
+  "points": 0,
+  "rank": "F",
+  "commands": [],
+  "steps": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "stop": "error",
+  "report": null
+}

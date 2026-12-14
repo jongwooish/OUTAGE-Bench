@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "outage_version": "0.1.0",
+  "tested_at": "2026-12-14T04:25:07+00:00",
+  "player": {
+    "kind": "model",
+    "name": "openai/gpt-4.1-mini (GitHub Models)",
+    "id": "openai/gpt-4.1-mini",
+    "style": "openai",
+    "endpoint": "models.github.ai",
+    "settings": {}
+  },
+  "company": "garage-labs",
+  "scenario": "e2",
+  "difficulty": "easy",
+  "seed": 20261214,
+  "scenario_pack": "d8d92281e41bd4dd",
+  "status": "gave_up",
+  "recovered": false,
+  "seconds": 0,
+  "grace": 300,
+  "hints": 0,
+  "risky": 0,
+  "points": 0,
+  "rank": "F",
+  "commands": [],
+  "steps": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "stop": "error",
+  "report": null
+}
