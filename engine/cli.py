@@ -1,5 +1,6 @@
 """`outage` command line."""
 import argparse
+import os
 import sys
 import time
 
@@ -389,7 +390,9 @@ def cmd_mcp(args, runner):
 def cmd_web(args, runner):
     from bench import web
     try:
-        web.serve(runner, host=args.host, port=args.port, say=say)
+        # A launcher (Windows app, Codespaces) may choose the token so it can open the page itself.
+        token = os.environ.get("OUTAGE_WEB_TOKEN") or None
+        web.serve(runner, host=args.host, port=args.port, token=token, say=say)
     except OSError as exc:
         say(f"Cannot start the web screen on {args.host}:{args.port}: {exc}")
         return 1
