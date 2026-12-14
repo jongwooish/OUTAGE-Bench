@@ -30,13 +30,24 @@ CATALOG = "https://models.github.ai/catalog/models"
 
 
 def catalog(token):
-    req = urllib.request.Request(CATALOG, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+    """The live GitHub Models catalog, or [] if it cannot be read (then the list is used as is)."""
+    req = urllib.request.Request(CATALOG, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
+            raw = r.read()
     except OSError as exc:
         print(f"catalog not reachable: {exc}")
         return []
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        print(f"catalog answer is not JSON (first bytes: {raw[:120]!r}) - using bench/official.toml as is")
+        return []
+    return data if isinstance(data, list) else data.get("models", []) if isinstance(data, dict) else []
 
 
 def pick_models(wanted):
@@ -46,7 +57,7 @@ def pick_models(wanted):
         cat = catalog(token)
         ids = {m.get("id", "").lower(): m for m in cat}
         listed = tomllib.loads((ROOT / "bench" / "official.toml").read_text())["github_models"]
-        gh = [i for i in listed if i.lower() in ids]
+        gh = [i for i in listed if i.lower() in ids] if cat else list(listed)
         if not gh and cat:
             gh = [m["id"] for m in cat if "tool-calling" in (m.get("capabilities") or [])][:3]
         for mid in gh:
