@@ -66,6 +66,12 @@ class Company:
     def topo_file(self):
         return self.run_dir / "topology.clab.yml"
 
+    def _copies(self):
+        """[files] maps a source to one destination or a list of them (one copy per server)."""
+        for src, dst in self.files.items():
+            for one in (dst if isinstance(dst, list) else [dst]):
+                yield src, one
+
     def describe_nodes(self):
         """'pc1 (office PC), gw (router, FRR: vtysh), ...' - names alone when no roles are given."""
         return ", ".join(f"{n} ({self.roles[n]})" if n in self.roles else n for n in self.shell_nodes)
@@ -112,7 +118,7 @@ class Company:
         self.run_dir.mkdir(parents=True, exist_ok=True)
         topo = (self.folder / self.topology).read_text(encoding="utf-8")
         self.topo_file.write_text(fill(topo, values, strict=True), encoding="utf-8")
-        for src, dst in self.files.items():
+        for src, dst in self._copies():
             text = (self.folder / "config" / src).read_text(encoding="utf-8")
             target = self.run_dir / fill(dst, values, strict=True)
             target.parent.mkdir(parents=True, exist_ok=True)
