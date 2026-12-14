@@ -1,0 +1,233 @@
+# CloudNine Hosting - a small data center with two of everything that matters
+#
+#   [customer] -- [isp] ==uplink 1== [edge1] --+
+#                   \\==uplink 2== [edge2] ----+-- [dc-sw] -- [lb] -> [web1] [web2] -> [db]
+#                                                       \-- [batch]
+#
+#   data center  $dc_net.0/24   edge1 .2  edge2 .3  lb .<random>  web1 .21  web2 .22  db .31  batch .41
+#   uplinks      $up_net.0/30 (edge1 .1, isp .2)  and  $up_net.4/30 (edge2 .5, isp .6)
+#   Both edges have their own default route to the provider and share it over OSPF, so the
+#   data center keeps working when one edge is down. Servers send traffic to both edges.
+#
+# Template variables ($name) are filled in from [random] and [vars] when the lab is built.
+# Rendered files go to .outage/run/cloudnine-hosting/ so the repository is never modified.
+
+name = "cloudnine-hosting"
+title = "CloudNine Hosting"
+description = "A data center: two edge routers with OSPF failover, a load balancer, two shop servers, PostgreSQL and a batch server."
+lab = "outage-cloudnine-hosting"
+topology = "topology.clab.yml"
+shell_nodes = ["edge1", "edge2", "dc-sw", "lb", "web1", "web2", "db", "batch", "isp", "customer"]
+
+[random]
+dc_net = ["203.0.113", "198.18.20", "198.19.80"]
+lb_host = ["10", "80", "100"]
+up_oct = ["0", "12", "40"]
+cust_host = ["20", "77", "150"]
+
+[vars]
+edge1_ip = "$dc_net.2"
+edge2_ip = "$dc_net.3"
+lb_ip = "$dc_net.$lb_host"
+web1_ip = "$dc_net.21"
+web2_ip = "$dc_net.22"
+old_web = "$dc_net.23"
+db_ip = "$dc_net.31"
+batch_ip = "$dc_net.41"
+up_net = "100.64.$up_oct"
+edge1_up = "$up_net.1"
+isp_up1 = "$up_net.2"
+edge2_up = "$up_net.5"
+isp_up2 = "$up_net.6"
+customer_ip = "198.51.100.$cust_host"
+isp_cust = "198.51.100.1"
+
+[files]
+"edge1/daemons" = "edge1/daemons"
+"edge1/frr.conf" = "edge1/frr.conf"
+"edge1/vtysh.conf" = "edge1/vtysh.conf"
+"edge2/daemons" = "edge2/daemons"
+"edge2/frr.conf" = "edge2/frr.conf"
+"edge2/vtysh.conf" = "edge2/vtysh.conf"
+"lb/default.conf" = "lb/conf.d/default.conf"
+# One copy per server, so each server's settings can differ.
+"app/cloud_app.py" = ["web1/cloud_app.py", "web2/cloud_app.py", "batch/cloud_app.py"]
+"app/app.conf" = ["web1/app.conf", "web2/app.conf", "batch/app.conf"]
+"app/cloud-app.sh" = ["web1/cloud-app.sh", "web2/cloud-app.sh"]
+"app/nightly-report.sh" = "batch/nightly-report.sh"
+"db/init.sql" = "db/init.sql"
+"db/pg_hba.conf" = "db/pg_hba.conf"
+
+# --- network setup after deploy ---------------------------------------------
+# type "ns": on the host inside the node's network namespace; type "exec": inside the container.
+
+[[setup]]
+node = "dc-sw"
+type = "ns"
+run = "ip link add br0 type bridge 2>/dev/null; ip link set br0 up; for i in eth1 eth2 eth3 eth4 eth5 eth6 eth7; do ip link set $i master br0; ip link set $i up; done"
+
+[[setup]]
+node = "edge1"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1"
+
+[[setup]]
+node = "edge2"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1"
+
+# The provider: two uplinks to us (a dead one is skipped), one customer network.
+[[setup]]
+node = "isp"
+type = "ns"
+run = "sysctl -qw net.ipv4.ip_forward=1; sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1; ip addr replace $isp_up1/30 dev eth1; ip addr replace $isp_up2/30 dev eth2; ip addr replace $isp_cust/24 dev eth3; ip link set eth1 up; ip link set eth2 up; ip link set eth3 up; ip route replace $dc_net.0/24 nexthop via $edge1_up dev eth1 nexthop via $edge2_up dev eth2"
+
+[[setup]]
+node = "customer"
+type = "ns"
+run = "ip addr replace $customer_ip/24 dev eth1; ip link set eth1 up; ip route replace default via $isp_cust dev eth1"
+
+# Servers: one address each, and a default route that uses both edge routers.
+[[setup]]
+node = "lb"
+type = "ns"
+run = "ip addr replace $lb_ip/24 dev eth1; ip link set eth1 up; ip route replace default nexthop via $edge1_ip dev eth1 nexthop via $edge2_ip dev eth1"
+
+[[setup]]
+node = "web1"
+type = "ns"
+run = "ip addr replace $web1_ip/24 dev eth1; ip link set eth1 up; ip route replace default nexthop via $edge1_ip dev eth1 nexthop via $edge2_ip dev eth1"
+
+[[setup]]
+node = "web2"
+type = "ns"
+run = "ip addr replace $web2_ip/24 dev eth1; ip link set eth1 up; ip route replace default nexthop via $edge1_ip dev eth1 nexthop via $edge2_ip dev eth1"
+
+[[setup]]
+node = "db"
+type = "ns"
+run = "ip addr replace $db_ip/24 dev eth1; ip link set eth1 up; ip route replace default nexthop via $edge1_ip dev eth1 nexthop via $edge2_ip dev eth1"
+
+[[setup]]
+node = "batch"
+type = "ns"
+run = "ip addr replace $batch_ip/24 dev eth1; ip link set eth1 up; ip route replace default nexthop via $edge1_ip dev eth1 nexthop via $edge2_ip dev eth1"
+
+# --- services ------------------------------------------------------------------
+
+# Database: wait for the server (the image restarts it once after first start), create the
+# shop, then allow the app account from the data center network only.
+[[setup]]
+node = "db"
+type = "exec"
+run = "for i in $(seq 1 50); do psql -U postgres -h 127.0.0.1 -c 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done; psql -U postgres -h 127.0.0.1 -v ON_ERROR_STOP=1 -q -f /etc/cloud/init.sql && cp /etc/cloud/pg_hba.conf /var/lib/postgresql/data/pg_hba.conf && psql -U postgres -h 127.0.0.1 -q -c 'SELECT pg_reload_conf()'"
+
+[[setup]]
+node = "web1"
+type = "exec"
+run = "cp /etc/cloud/cloud-app.sh /usr/local/bin/cloud-app && chmod 755 /usr/local/bin/cloud-app && cloud-app start"
+
+[[setup]]
+node = "web2"
+type = "exec"
+run = "cp /etc/cloud/cloud-app.sh /usr/local/bin/cloud-app && chmod 755 /usr/local/bin/cloud-app && cloud-app start"
+
+[[setup]]
+node = "customer"
+type = "exec"
+run = "printf '$lb_ip www.cloudnine.example\n' >> /etc/hosts"
+
+# --- isolation: no management network (eth0), see garage-labs/company.toml ---
+
+[[setup]]
+node = "edge1"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "edge2"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "dc-sw"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "lb"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "web1"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "web2"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "db"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "batch"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "isp"
+type = "ns"
+run = "ip link set eth0 down"
+
+[[setup]]
+node = "customer"
+type = "ns"
+run = "ip link set eth0 down"
+
+# --- healthy state ----------------------------------------------------------
+
+[[health]]
+name = "customers open the shop with its products"
+node = "customer"
+run = "curl -s --max-time 6 http://www.cloudnine.example/"
+contains = "Products"
+
+[[health]]
+name = "the shop answers 10 times in a row"
+node = "customer"
+run = "for i in 1 2 3 4 5 6 7 8 9 10; do curl -sf -o /dev/null --max-time 3 http://www.cloudnine.example/ || exit 1; done; echo ok"
+expect = "ok"
+
+[[health]]
+name = "web1 serves the shop"
+node = "lb"
+run = "wget -qO- -T 5 http://$web1_ip:8080/"
+contains = "Products"
+
+[[health]]
+name = "web2 serves the shop"
+node = "lb"
+run = "wget -qO- -T 5 http://$web2_ip:8080/"
+contains = "Products"
+
+[[health]]
+name = "OSPF between edge1 and edge2 is Full"
+node = "edge1"
+run = "vtysh -c 'show ip ospf neighbor'"
+contains = "Full"
+
+[[health]]
+name = "edge2 reaches the internet on its own uplink"
+node = "edge2"
+run = "ping -c 1 -W 2 $customer_ip"
+
+[[health]]
+name = "every server in the load balancer pool is alive"
+node = "lb"
+run = "for s in $(nginx -T 2>/dev/null | sed -n 's/^ *server \\([0-9.]*:[0-9]*\\);.*/\\1/p'); do wget -qO- -T 3 http://$s/health >/dev/null || exit 1; done; echo ok"
+expect = "ok"

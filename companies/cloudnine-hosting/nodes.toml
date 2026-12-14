@@ -1,0 +1,13 @@
+# What each node is, shown to players and AI agents.
+# Descriptions only: this file is not part of the scenario pack fingerprint,
+# so wording can be improved without making earlier results incomparable.
+edge1 = "edge router 1, FRR: use vtysh (uplink 1 to the provider)"
+edge2 = "edge router 2, FRR: use vtysh (uplink 2 to the provider)"
+dc-sw = "data center switch (Linux bridge)"
+lb = "load balancer in front of the shop, nginx"
+web1 = "shop server 1 (cloud-app; settings in /etc/cloud/app.conf)"
+web2 = "shop server 2 (cloud-app; settings in /etc/cloud/app.conf)"
+db = "database server, PostgreSQL 16 (psql -U postgres)"
+batch = "batch server for reports and jobs"
+isp = "the internet provider's router (not ours, but you may look)"
+customer = "a customer somewhere on the internet"

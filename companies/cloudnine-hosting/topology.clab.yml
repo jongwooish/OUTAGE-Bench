@@ -1,0 +1,85 @@
+# CloudNine Hosting topology template. The run placeholder is replaced with the run folder path.
+name: outage-cloudnine-hosting
+
+topology:
+  nodes:
+    edge1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.1
+      binds:
+        - $run/edge1/daemons:/etc/frr/daemons
+        - $run/edge1/frr.conf:/etc/frr/frr.conf
+        - $run/edge1/vtysh.conf:/etc/frr/vtysh.conf
+    edge2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.4.1
+      binds:
+        - $run/edge2/daemons:/etc/frr/daemons
+        - $run/edge2/frr.conf:/etc/frr/frr.conf
+        - $run/edge2/vtysh.conf:/etc/frr/vtysh.conf
+    dc-sw:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    lb:
+      kind: linux
+      image: nginx:1.27-alpine
+      cmd: sh -c "nginx && tail -f /dev/null"
+      binds:
+        - $run/lb/conf.d:/etc/nginx/conf.d
+    web1:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/web1:/etc/cloud
+    web2:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/web2:/etc/cloud
+    db:
+      kind: linux
+      image: postgres:16-alpine
+      env:
+        POSTGRES_PASSWORD: lab-admin-only
+      binds:
+        - $run/db:/etc/cloud
+    batch:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+      binds:
+        - $run/batch:/etc/cloud
+    isp:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+    customer:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      cmd: sleep infinity
+
+  # A data center network here uses MTU 1500 (containerlab defaults to 9500).
+  links:
+    - endpoints: ["edge1:eth1", "isp:eth1"]        # uplink 1
+      mtu: 1500
+    - endpoints: ["edge2:eth1", "isp:eth2"]        # uplink 2
+      mtu: 1500
+    - endpoints: ["customer:eth1", "isp:eth3"]     # a customer on the internet
+      mtu: 1500
+    - endpoints: ["edge1:eth2", "dc-sw:eth1"]
+      mtu: 1500
+    - endpoints: ["edge2:eth2", "dc-sw:eth2"]
+      mtu: 1500
+    - endpoints: ["lb:eth1", "dc-sw:eth3"]
+      mtu: 1500
+    - endpoints: ["web1:eth1", "dc-sw:eth4"]
+      mtu: 1500
+    - endpoints: ["web2:eth1", "dc-sw:eth5"]
+      mtu: 1500
+    - endpoints: ["db:eth1", "dc-sw:eth6"]
+      mtu: 1500
+    - endpoints: ["batch:eth1", "dc-sw:eth7"]
+      mtu: 1500
