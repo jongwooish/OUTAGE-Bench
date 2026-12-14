@@ -96,11 +96,11 @@ Chaque entreprise a cinq scénarios : 🟢 2 faciles, 🟡 2 normaux, 🔴 1 dif
 ## 🖥 CloudNine Hosting
 | | Ticket |
 |---|---|
-| 🟢 | « Les sites clients affichent une erreur de base de données. » |
-| 🟢 | « Tous les sites clients renvoient une erreur 502. » |
-| 🟡 | « Ça marche à certains rafraîchissements et pas à d'autres. » |
-| 🟡 | « On a arrêté un routeur pour maintenance et tout est tombé. » |
-| 🔴 | « Les services meurent les uns après les autres. » |
+| 🟢 e1 | « Depuis que l'équipe réseau a nettoyé les anciennes règles d'accès hier soir, les clients voient une erreur de base de données sur chaque page … » |
+| 🟢 e2 | « Chaque page de la boutique affiche une page d'erreur 502 depuis la mise à jour du répartiteur ce matin. … » |
+| 🟡 n1 | « Environ un rafraîchissement sur deux de la boutique échoue … » |
+| 🟡 n2 | « edge1 est en maintenance planifiée depuis 09:00 … depuis, toute la boutique est hors ligne pour les clients. … » |
+| 🔴 h1 | « Ça a commencé par des erreurs de base de données, puis le serveur 1 a cessé de répondre, et maintenant plus rien ne marche. … » |
 
 ## Parties fixes et parties aléatoires
 

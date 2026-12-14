@@ -96,11 +96,11 @@ Every company has five scenarios: 🟢 2 easy, 🟡 2 normal, 🔴 1 hard.
 ## 🖥 CloudNine Hosting
 | | Ticket |
 |---|---|
-| 🟢 | "Customer sites show a database error." |
-| 🟢 | "Every customer site returns 502." |
-| 🟡 | "It works on some refreshes and fails on others." |
-| 🟡 | "We took one router down for maintenance and everything dropped." |
-| 🔴 | "Services are dying one by one." |
+| 🟢 e1 | "Since the network team cleaned up old access rules last night, customers see a database error on every page …" |
+| 🟢 e2 | "Every page of the shop shows an error page with the number 502 since this morning's load balancer update. …" |
+| 🟡 n1 | "Roughly every other refresh of the shop fails …" |
+| 🟡 n2 | "edge1 went into planned maintenance at 09:00 … since then the whole shop is offline for customers. …" |
+| 🔴 h1 | "It started with the shop showing database errors, then shop server 1 stopped answering, and now nothing works. …" |
 
 ## Fixed and random parts
 

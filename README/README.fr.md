@@ -84,7 +84,7 @@
 | 🏠 Garage Labs | petite start-up | serveurs et services | ✅ jouable |
 | 🏢 Nightshift Corp. | siège + agence | routage et commutation | ✅ jouable |
 | 🏫 Maple High | lycée | DHCP, VLAN, annuaire | ✅ jouable |
-| 🖥 CloudNine Hosting | centre de données | redondance et pannes en cascade | ⬜ M5 |
+| 🖥 CloudNine Hosting | centre de données | redondance et pannes en cascade | 🧪 en test |
 
 Cinq scénarios par entreprise (2 easy, 2 normal, 1 hard), **20 au total**. La structure de chaque entreprise est fixe ; les détails comme les plages IP, les noms d'hôtes et l'emplacement exact de la panne changent avec une **graine** : impossible d'apprendre les réponses par cœur.
 

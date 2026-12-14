@@ -1,2 +1,2 @@
 
-- Nightshift Corp. et Maple High testés dans une VM : Health 6/6 et 7/7 dès le premier lancement, les 10 scénarios cassent comme prévu. Les deux sont jouables.
+- CloudNine Hosting : un centre de données avec deux routeurs de bordure (bascule OSPF), un répartiteur, deux serveurs de boutique, PostgreSQL et un serveur de traitements, 10 nœuds, 5 scénarios. La boutique est une petite application en bibliothèque standard qui parle elle-même le protocole PostgreSQL. `[files]` peut copier une source vers plusieurs serveurs.

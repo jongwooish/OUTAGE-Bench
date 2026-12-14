@@ -1,2 +1,2 @@
 
-- Nightshift Corp.와 Maple High를 VM에서 테스트: 첫 실행에서 Health 6/6, 7/7, 시나리오 10개 모두 설계대로 고장. 두 회사 모두 플레이 가능
+- CloudNine Hosting: 에지 라우터 2대(OSPF 이중화), 로드밸런서, 쇼핑몰 서버 2대, PostgreSQL, 배치 서버가 있는 데이터센터, 노드 10개, 시나리오 5개. 쇼핑몰은 PostgreSQL 프로토콜을 직접 쓰는 표준 라이브러리 앱. `[files]`로 한 파일을 여러 서버에 복사 가능
