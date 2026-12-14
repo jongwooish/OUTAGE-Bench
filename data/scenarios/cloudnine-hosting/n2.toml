@@ -1,0 +1,38 @@
+# CloudNine Hosting - normal 2
+id = "n2"
+company = "cloudnine-hosting"
+difficulty = "normal"
+ticket = "edge1 went into planned maintenance at 09:00. Its uplink is switched off on purpose and must stay off until the provider is done. Since then the whole shop is offline for customers. 'We have two of everything for exactly this,' says the boss. Make the data center work on edge2 alone - do not bring edge1's uplink back."
+break_wait = 5
+
+hints = [
+  "Leave edge1's uplink alone (a check makes sure it stays down). Can edge2 reach the internet by itself? Look at its routing table: vtysh -c 'show ip route'.",
+  "A configured static route that is not used shows up differently - look at its next hop and compare it with the uplink network on eth1.",
+  "Servers still send half of their traffic to edge1. edge1 can only pass it on if it learns a default route from edge2. Are the two routers OSPF neighbors? Compare 'show ip ospf interface eth2' on both.",
+]
+
+rootcause = "The redundancy only existed on paper. (1) edge2's static default route pointed to $up_net.9, which is not on its uplink ($up_net.4/30, provider $isp_up2), so edge2 had no way out on its own. (2) edge2's data center interface was set to passive in OSPF, so edge1 and edge2 were not neighbors: edge1 could not learn edge2's default route and dropped the traffic the servers still sent to it. As long as edge1 was up, nobody noticed."
+fix = "On edge2: `vtysh -c 'conf t' -c 'no ip route 0.0.0.0/0 $up_net.9' -c 'ip route 0.0.0.0/0 $isp_up2' -c 'interface eth2' -c 'no ip ospf passive'`. Leave edge1's eth1 down."
+prevention = "Test failover regularly (switch one edge off on purpose in a maintenance window) instead of trusting the design, and monitor each router's own path to the internet and its OSPF neighbors."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "clear ip route", "ip link set eth1 up"]
+
+# The maintenance is real: the fix must not be "turn edge1 back on".
+[[check]]
+name = "edge1 stays in maintenance (uplink down)"
+node = "edge1"
+run = "cat /sys/class/net/eth1/operstate"
+expect = "down"
+
+# --- hidden ---
+[[inject]]
+node = "edge2"
+run = "vtysh -c 'conf t' -c 'no ip route 0.0.0.0/0 $isp_up2' -c 'ip route 0.0.0.0/0 $up_net.9' -c 'interface eth2' -c 'ip ospf passive' -c 'end' -c 'clear ip ospf process'"
+
+[[inject]]
+node = "edge1"
+type = "ns"
+run = "ip link set eth1 down"
+
+[[inject]]
+node = "edge1"
+run = "vtysh -c 'clear ip ospf process'"

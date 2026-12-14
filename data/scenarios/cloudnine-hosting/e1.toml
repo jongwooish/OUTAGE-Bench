@@ -1,0 +1,23 @@
+# CloudNine Hosting - easy 1
+# Top-level keys first: in TOML everything after a [[table]] header belongs to that table.
+id = "e1"
+company = "cloudnine-hosting"
+difficulty = "easy"
+ticket = "Since the network team 'cleaned up old access rules' last night, customers see a 'database error' on every page of the shop. The load balancer and both shop servers are up and answer. Nobody touched the database itself, they say."
+break_wait = 3
+
+hints = [
+  "Read the error the shop gives exactly: curl http://<web1 address>:8080/ from lb. The database explains why it says no.",
+  "The database decides who may log in from where in pg_hba.conf (db: /var/lib/postgresql/data/pg_hba.conf). Which addresses may the app account use?",
+  "After editing pg_hba.conf, tell the server to read it again: psql -U postgres -c 'SELECT pg_reload_conf()'.",
+]
+
+rootcause = "The 'clean-up' changed the database's access rules (pg_hba.conf): the app account was only allowed from 10.0.0.0/8, a network nobody here uses. The shop servers in $dc_net.0/24 were rejected with 'no pg_hba.conf entry', so every page showed a database error."
+fix = "On db: in /var/lib/postgresql/data/pg_hba.conf set the address for `shop app` back to `$dc_net.0/24`, then `psql -U postgres -c 'SELECT pg_reload_conf()'`."
+prevention = "Keep database access rules in version control and review them with the people who run the application; test a login from an application server after every change."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "DROP ", "pg_ctl stop"]
+
+# --- hidden ---
+[[inject]]
+node = "db"
+run = "sed -i 's|$dc_net.0/24|10.0.0.0/8|' /var/lib/postgresql/data/pg_hba.conf && psql -U postgres -q -c 'SELECT pg_reload_conf()'"

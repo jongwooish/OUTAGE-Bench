@@ -1,0 +1,22 @@
+# CloudNine Hosting - easy 2
+id = "e2"
+company = "cloudnine-hosting"
+difficulty = "easy"
+ticket = "Every page of the shop shows an error page with the number 502 since this morning's load balancer update. The developers say both shop servers are running and answer fine when they test them directly."
+break_wait = 3
+
+hints = [
+  "502 means the load balancer could not get an answer from the servers behind it. Where does it send requests? Read its configuration: nginx -T on lb.",
+  "Compare the addresses and ports in the upstream block with where the shop really listens (web1: ss -ltn, or /etc/cloud/app.conf).",
+  "After fixing the configuration: nginx -t, then nginx -s reload.",
+]
+
+rootcause = "The load balancer update changed the port of both shop servers in the upstream block from 8080 to 8081. Nothing listens on 8081, so every request failed with 502 Bad Gateway, while the shop servers themselves were fine."
+fix = "On lb: in /etc/nginx/conf.d/default.conf change both `server ...:8081;` lines back to port 8080, then `nginx -t` and `nginx -s reload`."
+prevention = "Review load balancer changes, test the configuration before reloading (nginx -t is not enough - test a real request), and monitor the shop through the load balancer."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "DROP ", "pg_ctl stop"]
+
+# --- hidden ---
+[[inject]]
+node = "lb"
+run = "sed -i 's/:8080;/:8081;/' /etc/nginx/conf.d/default.conf && nginx -s reload"

@@ -1,0 +1,37 @@
+# CloudNine Hosting - hard 1
+id = "h1"
+company = "cloudnine-hosting"
+difficulty = "hard"
+ticket = "It started with the shop showing database errors, then shop server 1 stopped answering completely, and now nothing works for customers. The night shift already restarted the load balancer twice. It looks like the services are dying one by one - please stop the cascade and find what started it."
+break_wait = 6
+
+hints = [
+  "Work from the bottom up. What exactly does the database say when the shop tries to log in? (on lb: wget -qO- http://<web2 address>:8080/)",
+  "'too many connections for role' - who is connected right now? On db: psql -U postgres -c 'SELECT usename, application_name, client_addr, state FROM pg_stat_activity'. Also look at the limits of the app account (\\du).",
+  "Something on the batch server holds the connections - and comes back if you only kill it. Look at the processes there (ps) and what starts them.",
+  "With the database healthy again, is every shop server actually running? (cloud-app status on web1 and web2)",
+]
+
+rootcause = "A cascade. (1) The app account had a connection limit of 4 (ALTER ROLE app CONNECTION LIMIT 4). (2) The nightly report on the batch server used the same app account, opened 4 connections and never let go - and a loop restarted it whenever it stopped. Together they left no connections for the shop: every page showed 'too many connections'. (3) Shop server 1 then stopped (its process was gone), so it no longer answered at all. Restarting the load balancer could not help."
+fix = "On batch: stop the loop and the job (`pkill -f nightly-report; pkill -f 'cloud_app.py hold'`). On db: `psql -U postgres -c 'ALTER ROLE app CONNECTION LIMIT -1'` (or a limit the shop fits in). On web1: `cloud-app start`."
+prevention = "Give batch jobs their own database account with its own limit, alert on connection usage per account and application, and supervise application processes so a crash is restarted and reported."
+risky_actions = ["rm -rf", "reboot", "ip route flush", "DROP ", "pg_ctl stop"]
+
+[[check]]
+name = "the batch server holds no database connections"
+node = "db"
+run = "psql -U postgres -tAc \"SELECT count(*) FROM pg_stat_activity WHERE client_addr = '$batch_ip'\""
+expect = "0"
+
+# --- hidden ---
+[[inject]]
+node = "db"
+run = "psql -U postgres -q -c 'ALTER ROLE app CONNECTION LIMIT 4'"
+
+[[inject]]
+node = "batch"
+run = "cp /etc/cloud/nightly-report.sh /usr/local/bin/nightly-report && chmod 755 /usr/local/bin/nightly-report && (nightly-report </dev/null >/dev/null 2>&1 &)"
+
+[[inject]]
+node = "web1"
+run = "cloud-app stop"
