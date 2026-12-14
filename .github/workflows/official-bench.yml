@@ -1,0 +1,90 @@
+# Official runs: AI models play the scenarios on a GitHub-hosted runner, and the results
+# come back as a pull request into data/results/official/ (badge ✅ on the leaderboard).
+#
+# Free by default: GitHub Models through this workflow's own GITHUB_TOKEN (rate-limited).
+# Paid models from bench/roster.toml join only if their key is set as an Actions secret.
+name: official-bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: "Companies, comma-separated, or all"
+        default: "garage-labs"
+      models:
+        description: "Only these models (names or ids, comma-separated). Empty: all available"
+        default: ""
+      seed:
+        description: "One seed for every run. Empty: today's date"
+        default: ""
+      max_minutes:
+        description: "Time limit per run (minutes)"
+        default: "10"
+  schedule:
+    - cron: "17 3 1 * *"   # monthly, Garage Labs with the free models
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+concurrency:
+  group: official-bench
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install containerlab (Docker is already on the runner)
+        run: bash -c "$(curl -sL https://get.containerlab.dev)" -- -v 0.83.0
+
+      - name: Official run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COMPANIES: ${{ inputs.companies || 'garage-labs' }}
+          MODELS: ${{ inputs.models }}
+          SEED: ${{ inputs.seed }}
+          MAX_MINUTES: ${{ inputs.max_minutes || '10' }}
+        run: python3 tools/official_run.py --companies "$COMPANIES" --models "$MODELS" --seed "$SEED" --max-minutes "$MAX_MINUTES"
+
+      - name: Transcripts (kept 30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transcripts-${{ github.run_id }}
+          path: .outage/bench/logs/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Open a pull request with the results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain data/results/official)" ]; then
+            echo "No new official results."
+            exit 0
+          fi
+          branch="official/run-${{ github.run_id }}"
+          git config user.name "Jongwoo Yun"
+          git config user.email "87044659+jongwooish@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/results/official
+          git commit -m "Official run ${{ github.run_id }}"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base main --title "Official run ${{ github.run_id }}" \
+            --body "Results of [official run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Transcripts are attached to the run."
