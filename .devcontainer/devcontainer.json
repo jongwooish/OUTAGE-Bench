@@ -1,0 +1,20 @@
+{
+    // OUTAGE-Bench in the browser: GitHub Codespaces runs this on a cloud machine.
+    // containerlab's own Dev Container image brings Docker (in Docker) and containerlab.
+    "name": "OUTAGE-Bench",
+    "image": "ghcr.io/srl-labs/containerlab/devcontainer-dind-slim:0.68.0",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+    },
+    "hostRequirements": {
+        "cpus": 4,
+        "memory": "16gb",
+        "storage": "32gb"
+    },
+    "forwardPorts": [8765],
+    "portsAttributes": {
+        "8765": { "label": "OUTAGE-Bench web screen", "onAutoForward": "notify" }
+    },
+    "postCreateCommand": "bash .devcontainer/welcome.sh --check",
+    "postAttachCommand": "bash .devcontainer/welcome.sh"
+}
