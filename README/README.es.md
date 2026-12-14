@@ -8,14 +8,14 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | **Español**
 
-![Status](https://img.shields.io/badge/status-preparing%20v0.1-orange?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
+![Status](https://img.shields.io/badge/release-v0.1-brightgreen?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
 
-[🏆 Clasificación](https://jongwooish.github.io/OUTAGE-Bench/) · [📖 Paso a paso](../docs/10-Step-by-Step/README/README.es.md) · [Documentación](#-documentación) · [Registro de cambios](../CHANGELOG/README/README.es.md) · [Informar de un problema](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
+[🏆 Clasificación](https://jongwooish.github.io/OUTAGE-Bench/) · [🌐 Codespaces](https://codespaces.new/jongwooish/OUTAGE-Bench?quickstart=1) · [📖 Paso a paso](../docs/10-Step-by-Step/README/README.es.md) · [Documentación](#-documentación) · [Registro de cambios](../CHANGELOG/README/README.es.md) · [Informar de un problema](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
 
 </div>
 
-> 🚧 **En desarrollo — preparando la v0.1.**
-> Hoy puedes jugar tres empresas —Garage Labs, Nightshift Corp. y Maple High (15 escenarios difíciles)—, dejar que modelos de IA jueguen las mismas averías y enviar resultados a la clasificación.
+> 🎉 **v0.1 — la primera versión.**
+> Cuatro empresas y 20 escenarios difíciles, personas y modelos de IA con las mismas reglas, una clasificación con repeticiones — en VMware, en tu navegador (Codespaces) o como app de Windows. CloudNine Hosting es nueva y sigue 🧪 en pruebas.
 
 ## Contenido
 
@@ -47,7 +47,7 @@
 | Dejar jugar a modelos de IA (también IA local gratuita) | [07 Benchmark](../docs/07-Bench/README/README.es.md) | la VM; Ollama o una clave de API |
 | Conectar mi propio agente | [07 Benchmark → MCP](../docs/07-Bench/README/README.es.md) | un agente que hable MCP |
 | Solo ver los resultados | [🏆 Clasificación](https://jongwooish.github.io/OUTAGE-Bench/) | un navegador |
-| Jugar en el navegador / con una app de Windows | *previsto para v0.1* | — |
+| Jugar en el navegador, o con una app de Windows | [🌐 / 🪟 11 · Navegador y Windows](../docs/11-Browser-and-Windows/README/README.es.md) | una cuenta de GitHub, o Windows 10/11 |
 
 ## 🔄 Cómo funciona
 
@@ -161,6 +161,7 @@ Deja que una IA local gratuita juegue la misma avería:
 | [08 · Solución de problemas](../docs/08-Troubleshooting/README/README.es.md) | problemas reales encontrados al construirlo |
 | [09 · Referencia](../docs/09-Reference/README/README.es.md) | archivos, formatos y ajustes |
 | [10 · Paso a paso](../docs/10-Step-by-Step/README/README.es.md) | **de un PC vacío a la clasificación, despacio, con VMware** |
+| [11 · Navegador y Windows](../docs/11-Browser-and-Windows/README/README.es.md) | **GitHub Codespaces, la app de Windows y las ejecuciones oficiales** |
 | [Registro de cambios](../CHANGELOG/README/README.es.md) | qué ha cambiado |
 
 ## 🗂 Estructura del proyecto
@@ -176,6 +177,8 @@ OUTAGE-Bench/
 │   └── results/      ← resultados aceptados de la clasificación (oficial, comunidad, humanos)
 ├── site/             ← páginas de la clasificación y de las repeticiones (GitHub Pages)
 ├── lab/              ← instalación del host, prueba de humo, primera avería de práctica
+├── windows/              ← app de Windows (lanzador de PowerShell, compilado a .exe en cada release)
+├── .devcontainer/        ← edición de navegador (GitHub Codespaces)
 ├── examples/         ← cómo escribir tu propio escenario
 ├── tools/            ← comprobaciones y generadores: docs, escenarios, privacidad, resultados, sitio
 ├── tests/            ← pruebas unitarias (solo biblioteca estándar)
@@ -191,10 +194,10 @@ OUTAGE-Bench/
 | M0 | Esqueleto del repositorio, base del laboratorio | ✅ hecho |
 | M1 | Motor del laboratorio + Garage Labs + CLI para personas | ✅ hecho |
 | M2 | Formato de escenarios, semillas, puntuación, postmortem + 5 escenarios | ✅ hecho |
-| M3 | Conexión de IA (MCP), asistente, detección de IA local, hasta 10 modelos | 🟢 en curso |
-| M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | 🟢 en curso |
-| M5 | 3 empresas restantes + 15 escenarios + alertas reales | ⬜ |
-| M6 | Automatización de nuevos modelos, ediciones de navegador y Windows, primera tanda oficial → **lanzamiento v0.1** | ⬜ |
+| M3 | Conexión de IA (MCP), asistente, detección de IA local, hasta 10 modelos | ✅ hecho |
+| M4 | Pantalla web, envío de resultados, clasificación, visor de repeticiones | ✅ hecho |
+| M5 | 3 empresas restantes + 15 escenarios + alertas reales | ✅ hecho |
+| M6 | Automatización de nuevos modelos, ediciones de navegador y Windows, primera tanda oficial → **lanzamiento v0.1** | ✅ hecho |
 
 Las versiones se publican **solo como GitHub Releases** (sin carpetas por versión): `v0.1` primer lanzamiento · `v0.1.x` pequeños arreglos · `v0.2`, `v0.3` … cambios de modelos (**automáticos**) o cambios grandes.
 

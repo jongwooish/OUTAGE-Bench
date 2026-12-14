@@ -8,14 +8,14 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [Français](README.fr.md) | [Español](README.es.md)
 
-![Status](https://img.shields.io/badge/status-preparing%20v0.1-orange?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
+![Status](https://img.shields.io/badge/release-v0.1-brightgreen?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
 
-[🏆 排行榜](https://jongwooish.github.io/OUTAGE-Bench/) · [📖 一步一步](../docs/10-Step-by-Step/README/README.zh-CN.md) · [文档](#-文档) · [更新日志](../CHANGELOG/README/README.zh-CN.md) · [报告问题](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
+[🏆 排行榜](https://jongwooish.github.io/OUTAGE-Bench/) · [🌐 Codespaces](https://codespaces.new/jongwooish/OUTAGE-Bench?quickstart=1) · [📖 一步一步](../docs/10-Step-by-Step/README/README.zh-CN.md) · [文档](#-文档) · [更新日志](../CHANGELOG/README/README.zh-CN.md) · [报告问题](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
 
 </div>
 
-> 🚧 **开发中——正在准备 v0.1。**
-> 现在你可以亲自解决三家公司——Garage Labs、Nightshift Corp. 和 Maple High（15 个困难场景），让 AI 模型解决同样的故障，并把结果发送到排行榜。
+> 🎉 **v0.1 —— 首个版本。**
+> 四家公司和 20 个困难场景，人和 AI 模型遵守同样的规则，带回放的排行榜——可在 VMware、浏览器（Codespaces）或 Windows 应用中使用。CloudNine Hosting 是新加入的，仍在 🧪 测试中。
 
 ## 目录
 
@@ -47,7 +47,7 @@
 | 让 AI 模型来解（包括免费的本地 AI） | [07 基准测试](../docs/07-Bench/README/README.zh-CN.md) | 虚拟机；Ollama 或 API 密钥 |
 | 接入我自己的智能体 | [07 基准测试 → MCP](../docs/07-Bench/README/README.zh-CN.md) | 支持 MCP 的智能体 |
 | 只看结果 | [🏆 排行榜](https://jongwooish.github.io/OUTAGE-Bench/) | 浏览器 |
-| 在浏览器 / Windows 应用中玩 | *计划在 v0.1 推出* | — |
+| 在浏览器中，或用 Windows 应用玩 | [🌐 / 🪟 11 · 浏览器和 Windows](../docs/11-Browser-and-Windows/README/README.zh-CN.md) | GitHub 账号，或 Windows 10/11 |
 
 ## 🔄 工作原理
 
@@ -161,6 +161,7 @@ bash lab/01-host-setup/setup-host.sh   # Docker + containerlab，然后注销并
 | [08 · 故障排除](../docs/08-Troubleshooting/README/README.zh-CN.md) | 开发过程中真实遇到的问题 |
 | [09 · 参考](../docs/09-Reference/README/README.zh-CN.md) | 文件、格式和设置 |
 | [10 · 一步一步](../docs/10-Step-by-Step/README/README.zh-CN.md) | **从空电脑到排行榜，用 VMware 慢慢来** |
+| [11 · 浏览器和 Windows](../docs/11-Browser-and-Windows/README/README.zh-CN.md) | **GitHub Codespaces、Windows 应用和官方运行** |
 | [更新日志](../CHANGELOG/README/README.zh-CN.md) | 有哪些变化 |
 
 ## 🗂 项目结构
@@ -176,6 +177,8 @@ OUTAGE-Bench/
 │   └── results/      ← 已接受的排行榜结果 (官方、社区、人类)
 ├── site/             ← 排行榜和回放页面 (GitHub Pages)
 ├── lab/              ← 主机安装、冒烟测试、第一个练习故障
+├── windows/              ← Windows 应用（PowerShell 启动器，发布时构建为 .exe）
+├── .devcontainer/        ← 浏览器版（GitHub Codespaces）
 ├── examples/         ← 如何编写自己的场景
 ├── tools/            ← 检查器和构建器：文档、场景、隐私、结果、网站
 ├── tests/            ← 单元测试 (仅标准库)
@@ -191,10 +194,10 @@ OUTAGE-Bench/
 | M0 | 仓库骨架、实验基础 | ✅ 完成 |
 | M1 | 实验引擎 + Garage Labs + 面向人的 CLI | ✅ 完成 |
 | M2 | 场景格式、种子、计分、事后复盘 + 5 个场景 | ✅ 完成 |
-| M3 | AI 连接 (MCP)、设置向导、本地 AI 检测、最多选 10 个 | 🟢 进行中 |
-| M4 | 网页界面、结果提交、排行榜、回放查看器 | 🟢 进行中 |
-| M5 | 其余 3 家公司 + 15 个场景 + 真实告警 | ⬜ |
-| M6 | 新模型自动化、浏览器版和 Windows 版、首次官方运行 → **v0.1 发布** | ⬜ |
+| M3 | AI 连接 (MCP)、设置向导、本地 AI 检测、最多选 10 个 | ✅ 完成 |
+| M4 | 网页界面、结果提交、排行榜、回放查看器 | ✅ 完成 |
+| M5 | 其余 3 家公司 + 15 个场景 + 真实告警 | ✅ 完成 |
+| M6 | 新模型自动化、浏览器版和 Windows 版、首次官方运行 → **v0.1 发布** | ✅ 完成 |
 
 版本 **只通过 GitHub Releases** 区分（没有版本文件夹）：`v0.1` 首个版本 · `v0.1.x` 小修复 · `v0.2`、`v0.3` … 模型变化（**自动**）或较大改动。
 

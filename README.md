@@ -8,14 +8,14 @@
 
 **English** | [한국어](README/README.ko.md) | [日本語](README/README.ja.md) | [简体中文](README/README.zh-CN.md) | [Français](README/README.fr.md) | [Español](README/README.es.md)
 
-![Status](https://img.shields.io/badge/status-preparing%20v0.1-orange?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
+![Status](https://img.shields.io/badge/release-v0.1-brightgreen?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
 
-[🏆 Leaderboard](https://jongwooish.github.io/OUTAGE-Bench/) · [📖 Step-by-step guide](docs/10-Step-by-Step/README.md) · [Documentation](#-documentation) · [Changelog](CHANGELOG/README.md) · [Report a problem](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
+[🏆 Leaderboard](https://jongwooish.github.io/OUTAGE-Bench/) · [🌐 Codespaces](https://codespaces.new/jongwooish/OUTAGE-Bench?quickstart=1) · [📖 Step-by-step guide](docs/10-Step-by-Step/README.md) · [Documentation](#-documentation) · [Changelog](CHANGELOG/README.md) · [Report a problem](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
 
 </div>
 
-> 🚧 **Under development — preparing v0.1.**
-> Today you can play three companies - Garage Labs, Nightshift Corp. and Maple High (15 hard scenarios) - let AI models play the same outages, and send results to the leaderboard.
+> 🎉 **v0.1 - the first release.**
+> Four companies and 20 hard scenarios, people and AI models under the same rules, a leaderboard with replays - in VMware, in your browser (Codespaces) or as a Windows app. CloudNine Hosting is new and still 🧪 in testing.
 
 ## Contents
 
@@ -47,7 +47,7 @@
 | Let AI models play (free local AI too) | [07 · Bench](docs/07-Bench/README.md) | the VM; Ollama or an API key |
 | Connect my own agent | [07 · Bench → MCP agents](docs/07-Bench/README.md#mcp-agents) | an agent that speaks MCP |
 | Just look at the results | [🏆 Leaderboard](https://jongwooish.github.io/OUTAGE-Bench/) | a browser |
-| Play in the browser / a Windows app | *planned for v0.1* | — |
+| Play in the browser, or with a Windows app | [🌐 / 🪟 11 · Browser and Windows](docs/11-Browser-and-Windows/README.md) | a GitHub account, or Windows 10/11 |
 
 ## 🔄 How it works
 
@@ -161,6 +161,7 @@ Let a free local AI play the same outage:
 | [08 · Troubleshooting](docs/08-Troubleshooting/README.md) | real problems met while building this |
 | [09 · Reference](docs/09-Reference/README.md) | files, formats and settings |
 | [10 · Step by Step](docs/10-Step-by-Step/README.md) | **from an empty PC to the leaderboard, slowly, with VMware** |
+| [11 · Browser and Windows](docs/11-Browser-and-Windows/README.md) | **GitHub Codespaces, the Windows app, and official runs** |
 | [Changelog](CHANGELOG/README.md) | what changed |
 
 ## 🗂 Project structure
@@ -176,6 +177,8 @@ OUTAGE-Bench/
 │   └── results/      ← accepted leaderboard results (official, community, human)
 ├── site/             ← the leaderboard and replay pages (GitHub Pages)
 ├── lab/              ← host setup, smoke test, first practice outage
+├── windows/          ← Windows app (PowerShell launcher, built into an .exe on release)
+├── .devcontainer/    ← browser edition (GitHub Codespaces)
 ├── examples/         ← how to write your own scenario
 ├── tools/            ← checks and builders: docs, scenarios, privacy, results, site
 ├── tests/            ← unit tests (standard library only)
@@ -191,10 +194,10 @@ OUTAGE-Bench/
 | M0 | Repository skeleton, lab foundation | ✅ done |
 | M1 | Lab engine + Garage Labs + CLI for people | ✅ done |
 | M2 | Scenario format, seeds, scoring, postmortem + 5 scenarios | ✅ done |
-| M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | 🟢 in progress |
-| M4 | Web screen, result submission, leaderboard, replay viewer | 🟢 in progress |
-| M5 | Remaining 3 companies + 15 scenarios + real alerts | ⬜ |
-| M6 | Automation for new models, browser and Windows editions, first official run → **v0.1 release** | ⬜ |
+| M3 | AI connection (MCP), setup wizard, local AI detection, pick up to 10 | ✅ done |
+| M4 | Web screen, result submission, leaderboard, replay viewer | ✅ done |
+| M5 | Remaining 3 companies + 15 scenarios + real alerts | ✅ done |
+| M6 | Automation for new models, browser and Windows editions, first official run → **v0.1 release** | ✅ done |
 
 Versions are published as **GitHub Releases only** (no version folders): `v0.1` first release · `v0.1.x` small fixes · `v0.2`, `v0.3` … model changes (**automatic**) or big changes.
 

@@ -8,14 +8,14 @@
 
 [English](../README.md) | **한국어** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Español](README.es.md)
 
-![Status](https://img.shields.io/badge/status-preparing%20v0.1-orange?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
+![Status](https://img.shields.io/badge/release-v0.1-brightgreen?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white) ![containerlab](https://img.shields.io/badge/containerlab-labs-0B7DBE?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian&logoColor=white) ![VMware](https://img.shields.io/badge/Tested%20on-VMware%20Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white) ![Languages](https://img.shields.io/badge/docs-6%20languages-8A2BE2?style=for-the-badge) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](../LICENSE)
 
-[🏆 리더보드](https://jongwooish.github.io/OUTAGE-Bench/) · [📖 처음부터 차근차근](../docs/10-Step-by-Step/README/README.ko.md) · [문서](#-문서) · [변경 기록](../CHANGELOG/README/README.ko.md) · [문제 신고](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
+[🏆 리더보드](https://jongwooish.github.io/OUTAGE-Bench/) · [🌐 Codespaces](https://codespaces.new/jongwooish/OUTAGE-Bench?quickstart=1) · [📖 처음부터 차근차근](../docs/10-Step-by-Step/README/README.ko.md) · [문서](#-문서) · [변경 기록](../CHANGELOG/README/README.ko.md) · [문제 신고](https://github.com/jongwooish/OUTAGE-Bench/issues/new/choose)
 
 </div>
 
-> 🚧 **개발 중 — v0.1 준비 중이에요.**
-> 지금은 회사 3곳 — Garage Labs, Nightshift Corp., Maple High (어려운 시나리오 15개) — 을 직접 풀고, AI 모델에게 같은 장애를 풀게 하고, 결과를 리더보드에 보낼 수 있어요.
+> 🎉 **v0.1 — 첫 릴리스.**
+> 회사 4곳과 어려운 시나리오 20개, 같은 규칙으로 겨루는 사람과 AI 모델, 리플레이가 있는 리더보드 — VMware에서, 브라우저(Codespaces)에서, Windows 앱으로. CloudNine Hosting은 새로 나와서 아직 🧪 테스트 중이에요.
 
 ## 목차
 
@@ -47,7 +47,7 @@
 | AI 모델에게 풀게 하기 (무료 로컬 AI 포함) | [07 벤치마크](../docs/07-Bench/README/README.ko.md) | VM, Ollama 또는 API 키 |
 | 내 에이전트 연결하기 | [07 벤치마크 → MCP](../docs/07-Bench/README/README.ko.md) | MCP를 쓰는 에이전트 |
 | 결과만 보기 | [🏆 리더보드](https://jongwooish.github.io/OUTAGE-Bench/) | 브라우저 |
-| 브라우저에서 / Windows 앱으로 하기 | *v0.1에서 예정* | — |
+| 브라우저에서, 또는 Windows 앱으로 하기 | [🌐 / 🪟 11 · 브라우저와 Windows](../docs/11-Browser-and-Windows/README/README.ko.md) | GitHub 계정, 또는 Windows 10/11 |
 
 ## 🔄 동작 방식
 
@@ -161,6 +161,7 @@ bash lab/01-host-setup/setup-host.sh   # Docker + containerlab, 그다음 로그
 | [08 · 트러블슈팅](../docs/08-Troubleshooting/README/README.ko.md) | 만들면서 실제로 겪은 문제 |
 | [09 · 레퍼런스](../docs/09-Reference/README/README.ko.md) | 파일, 형식, 설정 |
 | [10 · 처음부터 차근차근](../docs/10-Step-by-Step/README/README.ko.md) | **빈 PC에서 리더보드까지, VMware로 천천히** |
+| [11 · 브라우저와 Windows](../docs/11-Browser-and-Windows/README/README.ko.md) | **GitHub Codespaces, Windows 앱, 공식 시합** |
 | [변경 기록](../CHANGELOG/README/README.ko.md) | 무엇이 바뀌었나 |
 
 ## 🗂 프로젝트 구조
@@ -176,6 +177,8 @@ OUTAGE-Bench/
 │   └── results/      ← 받아들인 리더보드 결과 (공식, 커뮤니티, 사람)
 ├── site/             ← 리더보드와 리플레이 페이지 (GitHub Pages)
 ├── lab/              ← 호스트 설치, 스모크 테스트, 첫 연습 장애
+├── windows/              ← Windows 앱 (PowerShell 실행기, 릴리스 때 .exe로 빌드)
+├── .devcontainer/        ← 브라우저 버전 (GitHub Codespaces)
 ├── examples/         ← 나만의 시나리오 만드는 법
 ├── tools/            ← 검사기와 빌더: 문서, 시나리오, 개인 정보, 결과, 사이트
 ├── tests/            ← 단위 테스트 (표준 라이브러리만)
@@ -191,10 +194,10 @@ OUTAGE-Bench/
 | M0 | 레포 뼈대, 랩 기반 | ✅ 완료 |
 | M1 | 랩 엔진 + Garage Labs + 사람용 CLI | ✅ 완료 |
 | M2 | 시나리오 형식, 시드, 채점, 포스트모템 + 시나리오 5개 | ✅ 완료 |
-| M3 | AI 연결(MCP), 설정 마법사, 로컬 AI 자동 찾기, 최대 10개 선택 | 🟢 진행 중 |
-| M4 | 웹 화면, 결과 제출, 리더보드, 리플레이 뷰어 | 🟢 진행 중 |
-| M5 | 나머지 회사 3곳 + 시나리오 15개 + 진짜 알람 | ⬜ |
-| M6 | 새 모델 자동화, 브라우저·Windows 버전, 첫 공식 시합 → **v0.1 릴리스** | ⬜ |
+| M3 | AI 연결(MCP), 설정 마법사, 로컬 AI 자동 찾기, 최대 10개 선택 | ✅ 완료 |
+| M4 | 웹 화면, 결과 제출, 리더보드, 리플레이 뷰어 | ✅ 완료 |
+| M5 | 나머지 회사 3곳 + 시나리오 15개 + 진짜 알람 | ✅ 완료 |
+| M6 | 새 모델 자동화, 브라우저·Windows 버전, 첫 공식 시합 → **v0.1 릴리스** | ✅ 완료 |
 
 버전은 **GitHub Release로만** 구분해요(버전별 폴더 없음): `v0.1` 첫 릴리스 · `v0.1.x` 작은 수정 · `v0.2`, `v0.3` … 모델 변경(**자동**) 또는 큰 변경.
 
