@@ -14,6 +14,8 @@
 
 </div>
 
+<p align="center"><img src="../docs/assets/demo.gif" alt="OUTAGE-Bench 한 게임: 티켓, 확인, 수정, RECOVERED" width="760"></p>
+
 > 🎉 **v0.1 — 첫 릴리스.**
 > 회사 4곳과 어려운 시나리오 20개, 같은 규칙으로 겨루는 사람과 AI 모델, 리플레이가 있는 리더보드 — VMware에서, 브라우저(Codespaces)에서, Windows 앱으로. CloudNine Hosting은 새로 나와서 아직 🧪 테스트 중이에요.
 

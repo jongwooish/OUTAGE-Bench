@@ -14,6 +14,8 @@
 
 </div>
 
+<p align="center"><img src="docs/assets/demo.gif" alt="A game in OUTAGE-Bench: ticket, check, fix, RECOVERED" width="760"></p>
+
 > 🎉 **v0.1 - the first release.**
 > Four companies and 20 hard scenarios, people and AI models under the same rules, a leaderboard with replays - in VMware, in your browser (Codespaces) or as a Windows app. CloudNine Hosting is new and still 🧪 in testing.
 

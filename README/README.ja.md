@@ -14,6 +14,8 @@
 
 </div>
 
+<p align="center"><img src="../docs/assets/demo.gif" alt="OUTAGE-Bench の 1 ゲーム：チケット、確認、修正、RECOVERED" width="760"></p>
+
 > 🎉 **v0.1 — 最初のリリース。**
 > 4 社と難しいシナリオ 20 個、同じルールで競う人と AI モデル、リプレイ付きのリーダーボード — VMware でも、ブラウザ（Codespaces）でも、Windows アプリでも。CloudNine Hosting は新しく、まだ 🧪 テスト中です。
 

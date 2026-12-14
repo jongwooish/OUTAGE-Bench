@@ -14,6 +14,8 @@
 
 </div>
 
+<p align="center"><img src="../docs/assets/demo.gif" alt="OUTAGE-Bench 的一局：工单、检查、修复、RECOVERED" width="760"></p>
+
 > 🎉 **v0.1 —— 首个版本。**
 > 四家公司和 20 个困难场景，人和 AI 模型遵守同样的规则，带回放的排行榜——可在 VMware、浏览器（Codespaces）或 Windows 应用中使用。CloudNine Hosting 是新加入的，仍在 🧪 测试中。
 

@@ -14,6 +14,8 @@
 
 </div>
 
+<p align="center"><img src="../docs/assets/demo.gif" alt="Una partida de OUTAGE-Bench: ticket, comprobación, arreglo, RECOVERED" width="760"></p>
+
 > 🎉 **v0.1 — la primera versión.**
 > Cuatro empresas y 20 escenarios difíciles, personas y modelos de IA con las mismas reglas, una clasificación con repeticiones — en VMware, en tu navegador (Codespaces) o como app de Windows. CloudNine Hosting es nueva y sigue 🧪 en pruebas.
 
