@@ -5,21 +5,33 @@ name: release
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build, e.g. v0.1.0"
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
 
 jobs:
   windows-app:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - name: Build OUTAGE-Bench.exe from the PowerShell launcher
         shell: powershell
         run: |
           Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
           Install-Module ps2exe -Scope CurrentUser -Force
-          $v = "${{ github.ref_name }}".TrimStart('v') -replace '[^0-9.]', ''
+          $v = "$env:TAG".TrimStart('v') -replace '[^0-9.]', ''
           Invoke-ps2exe -inputFile windows\OUTAGE-Bench.ps1 -outputFile OUTAGE-Bench.exe `
             -title 'OUTAGE-Bench' -product 'OUTAGE-Bench' -version $v -copyright 'MIT License, Jongwoo Yun'
       - uses: actions/upload-artifact@v4
@@ -32,6 +44,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/download-artifact@v4
         with:
           name: windows-app
@@ -40,12 +54,19 @@ jobs:
           mkdir dist
           mv OUTAGE-Bench.exe dist/
           cp windows/OUTAGE-Bench.ps1 dist/
-          git archive --format=zip --prefix=OUTAGE-Bench/ -o "dist/OUTAGE-Bench-${GITHUB_REF_NAME}.zip" HEAD
+          git archive --format=zip --prefix=OUTAGE-Bench/ -o "dist/OUTAGE-Bench-${TAG}.zip" HEAD
           (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          notes=".github/release-notes/${TAG}.md"
           [ -f "$notes" ] || notes=/dev/null
           cp "$notes" "$RUNNER_TEMP/notes.md"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "OUTAGE-Bench $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+        # The release may already exist (created on github.com or through the API): then add the files.
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" dist/* --title "OUTAGE-Bench $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+          fi
